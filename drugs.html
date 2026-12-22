@@ -1,0 +1,23 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Drug doses · OB &amp; Newborn</title>
+<link rel="apple-touch-icon" href="icon-180.png"><link rel="stylesheet" href="site.css"></head>
+<body><nav class="bar"><a href="index.html" aria-label="All sheets"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>All</a><b>Drug doses</b><a href="index.html#find" aria-label="Search all sheets"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/></svg></a><a href="call.html" aria-label="Who to call"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h3.2l1.6 4.2-2 1.6a12 12 0 0 0 5.9 5.9l1.6-2 4.2 1.6V18a2.5 2.5 0 0 1-2.7 2.5A15.8 15.8 0 0 1 3.5 6.2 2.5 2.5 0 0 1 6 3.5z"/></svg></a></nav>
+<main><h1>Drug doses</h1>
+<p class="lede">155 drugs as printed on the sheets. A line in red limits or rules out a use.</p>
+<div class="find"><input type="search" id="dq" placeholder="Drug, brand or use" aria-label="Search drugs" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"></div>
+<p class="sub" id="dm" role="status"></p><div id="dl"></div><p class="err"><a href="report.html#drugs">Report an error in the drug doses</a></p>
+<script src="drugs.js"></script></main>
+<script>(function(){var L=document.getElementById('dl'),Q=document.getElementById('dq'),M=document.getElementById('dm'),wide=matchMedia('(min-width:760.02px)').matches,flat=function(t){return t.toLowerCase().replace(/[^a-z0-9₁₂α%.]+/g,' ')};
+var C=DRUGS.map(function(d){var n=d.uses.length,x=el('details','drug');x.id='d-'+slug(d.name);var s=el('summary');s.append(el('span','',d.name),el('small','',d.uses.every(function(u){return !u.dose})?'when to avoid':n>1?n+' uses':''));x.append(s);
+ x.addEventListener('toggle',function(){if(x.open&&!Q.value)history.replaceState(null,'','#'+x.id);if(!x.open||x.dataset.f)return;x.dataset.f=1;fill(d,x)});L.append(x);
+ return{d:d,x:x,name:' '+flat([d.name].concat(d.aka).join(' ')),all:' '+flat([d.name].concat(d.aka,d.uses.map(function(u){return[u.for,u.who,u.note||''].join(' ')})).join(' '))}});
+function fill(d,x){if(d.aka.length)x.append(el('p','aka',d.aka.join(', ')));doseRows(d.uses,wide,[d.name].concat(d.aka)).forEach(function(r){x.append(r)});var p=el('p','err'),a=el('a','','Report an error in '+d.name);a.href='report.html#drug/'+encodeURIComponent(d.name);p.append(a);x.append(p)}
+function draw(){var w=flat(Q.value).trim().split(' ').filter(Boolean),has=function(t){return w.every(function(k){return t.indexOf(' '+k)>=0})},N=w.length?C.filter(function(c){return has(c.name)}):C,by=N.length?N:C.filter(function(c){return has(c.all)});
+ C.forEach(function(c){c.x.hidden=by.indexOf(c)<0;if(w.length)c.x.open=by.length<=2&&by.indexOf(c)>=0});M.textContent=!w.length?'':by.length?(N.length?'':'Used for “'+Q.value.trim()+'”:'):'No drug on the sheets matches “'+Q.value.trim()+'”.'}
+Q.addEventListener('input',draw);function go(){var id=location.hash.slice(1),x=/^d-/.test(id)&&document.getElementById(id);if(x){x.hidden=false;x.open=true;x.scrollIntoView();scrollBy(0,-64)}}addEventListener('hashchange',go);draw();setTimeout(go,0)})();
+if('serviceWorker'in navigator&&/^https:|^http:\/\/localhost/.test(location.href))navigator.serviceWorker.register('sw.js').catch(function(){});
+// a sheet opened from here returns here
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('main a[href^="read/"]');if(!a||e.metaKey||e.ctrlKey)return;try{var S=sessionStorage,here=location.pathname,u=new URL(a.href);S.setItem('rv-stack',JSON.stringify([{p:here+location.hash,to:u.pathname,y:scrollY,n:document.querySelector('.bar b').textContent}]))}catch(x){}});
+// and to the same place
+addEventListener('load',function(){try{var y=JSON.parse(sessionStorage.getItem('rv-y'));if(y&&y.p===location.pathname+location.hash){sessionStorage.removeItem('rv-y');scrollTo(0,y.y)}}catch(x){}});
+(function(){var w=matchMedia('(min-width:760.02px)').matches;if(!w)return;[].forEach.call(document.querySelectorAll('a[data-p]'),function(a){a.href=a.dataset.p})})();
+</script></body></html>

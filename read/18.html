@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en"><head><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta charset="utf-8"><title>18 Nursery card</title>
+<link rel="stylesheet" href="../src/css/system.css">
+<style>
+  /* desk card 18 · clinical text >= 10 pt printed (CSS pt × --k unless written calc(X / var(--k))) */
+  .sheet { --accent: var(--nb); --fb: calc(10pt / var(--k)); --gap: 0.13in;
+    padding: calc(0.4in / var(--k)) calc(0.55in / var(--k)) calc(0.3in / var(--k)); }
+  .foot { padding-top: 0.06in; }
+  .panel { gap: 0.05in; }
+  .cols > .col { min-width: 0; }
+  .small, table.t, .kv.circ { font-size: var(--fb); line-height: 1.22; }
+  table.t td { padding: 3.5pt 5pt; }
+  ul.ls.small { gap: 2.5pt; }
+  ul.ls.check.small { gap: 2pt; }
+
+  /* 01 · birth medications */
+  table.rx td.k { width: 1.05in; white-space: normal; }
+  table.rx .dose { font-size: 1.12em; }
+
+  /* 02 · hepatitis B matrix */
+  .hbv-scope { font-size: var(--fb); line-height: 1.22; color: var(--ink-2); }
+  table.hbv { table-layout: fixed; }
+  table.hbv th:first-child, table.hbv td:first-child { width: 1.05in; }
+  table.hbv td { line-height: 1.24; }
+  table.hbv td.k { white-space: normal; }
+  table.hbv th:nth-child(n+2) { color: var(--ink); background: #fff; padding-left: 5pt; }
+  table.hbv :is(th, td):nth-child(3) { border-left: 0.75pt solid var(--rule); }
+  table.hbv td:nth-child(n+2) { padding-left: 5pt; }
+  table.hbv td.k small { display: block; font: 700 var(--fb)/1.2 "Inter"; color: var(--ink); }
+  table.hbv .hbv-action { display: block; font-weight: 700; }
+  /* tint only the identifying rail (one level, no implied scale) */
+  table.hbv :is(tr.pos, tr.unk) td.k { background: #fff; padding-left: 5pt; }
+  .status-label { display: block; font-weight: 800; margin-bottom: 1pt; }
+
+  /* 03 · normal vitals: value baselines aligned across the three blocks */
+  .vit { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5pt; }
+  .vit > div { border-top: 4pt solid var(--ink); background: #fff; padding: 5pt 8pt 7pt; font-size: var(--fb); line-height: 1.25; }
+  .vit .l { font: 800 var(--type-min)/1.1 "Inter"; font-feature-settings: "case" 1, "ss04" 1; color: var(--ink); display: block; min-block-size: 2.2em; }
+  .vit .v { font: 800 19pt/1.05 "Inter", sans-serif; letter-spacing: -0.01em; display: block; margin: 2pt 0 2pt; white-space: nowrap; }
+  .vit .v small { font: 700 var(--fb)/1 "Inter"; color: var(--ink-3); letter-spacing: 0; }
+
+  /* 04 · IV glucose: action → calculation → monitoring */
+  .kv.gstart { grid-template-columns: auto 1fr; gap: 3pt 10pt; font-size: var(--fb); line-height: 1.24; padding: 4pt 0; border-top: 2pt solid var(--ink); border-bottom: 0.75pt solid var(--rule); }
+  .kv.gstart dt { color: var(--ink); font-weight: 800; white-space: nowrap; }
+  .kv.gstart dd .dose { font-size: 1.08em; }
+  .formula { font: 700 12pt/1.3 "Inter"; padding: 6pt 9pt; border-top: 2pt solid var(--ink); background: #fff; }
+  .formula .eq { font-size: 13.5pt; font-weight: 800; }
+  .formula small { display: block; font: 600 var(--fb)/1.3 "Inter"; color: var(--ink-2); }
+  .two { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 0.12in; }
+  .two > div + div { border-left: 1pt solid var(--ink-3); padding-left: .1in; }
+  .ttl { font: 800 var(--fb)/1.1 "Inter"; letter-spacing: .01em; color: var(--ink-2); margin-top: 2pt; }
+  table.gir { width: 100%; }
+  table.gir td, table.gir th { padding-left: 3pt; padding-right: 3pt; text-align: right; font-variant-numeric: tabular-nums; }
+  table.gir th { text-transform: none; letter-spacing: 0; vertical-align: bottom; line-height: 1.15; }
+  /* rate converter transposed: rates across, outputs down, so no row pairs with a weight */
+  table.gir-rate { table-layout: fixed; }
+  table.gir-rate :is(th, td):first-child { text-align: left; white-space: normal; }
+  table.gir-rate thead th:first-child { color: var(--ink-3); }
+  table.gir th.grp { white-space: nowrap; text-align: center; border-bottom: 0.75pt solid var(--ink-3); padding-bottom: 2pt; }
+  table.gir tr.sub th { padding-top: 2pt; text-align: right; }
+  table.gir td.num { font-size: var(--fb); }
+  table.gir td.hi { font-weight: 800; }
+
+  .local-pump .local-line { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 8pt; }
+  .local-pump .local-line > span { white-space: nowrap; }
+
+  .xref.sm { font-size: calc(10pt / var(--k)); }
+
+  /* 06 · circumcision */
+  .kv.circ { grid-template-columns: auto 1fr; gap: 3pt 8pt; }
+  .kv.circ dt { color: var(--ink); }
+  .kv.circ dd .dose { font-size: 1.08em; }
+  .kv.circ dt.defer { color: var(--stop); font-weight: 800; }
+  .kv.circ dd.defer { border-left: calc(4pt / var(--k)) solid var(--stop); padding-left: 5pt; }
+
+  /* 07 · discharge checklist in three groups; named internal pointers */
+  .dc-group + .dc-group { margin-top: 5pt; }
+  .dc-group > h3 { display: flex; justify-content: space-between; align-items: baseline; gap: 6pt; font: 800 calc(10pt / var(--k))/1.1 "Inter"; color: var(--ink); border: 0; margin: 0 0 3pt; padding: 0; }
+  .dc-group > h3 > :first-child { white-space: nowrap; }
+  .dc-group > h3 .xref { font-size: calc(10pt / var(--k)); padding-block: calc(1pt / var(--k)); vertical-align: 0; }
+  .dc-group > h3 .h3x { font: 600 var(--fb)/1.1 "Inter"; letter-spacing: 0; text-transform: none; color: var(--ink-2); white-space: nowrap; }
+  .inref { font-weight: 700; white-space: nowrap; color: var(--ink); text-decoration: underline; text-decoration-thickness: 0.6pt; text-underline-offset: 1.5pt; }
+</style><link rel="stylesheet" href="../src/css/reading.css"><script>document.documentElement.className='js'</script></head>
+<body class="reading" style="--rc: #006B86;"><nav class="rbar"><a href="../index.html" id="rback" aria-label="All sheets"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5l-7 7 7 7"></path></svg><span>All</span></a><a class="here" href="#list"><b>18</b><span>Nursery card</span></a><a href="../index.html#find" aria-label="Search all sheets"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"></circle><path d="M15 15l5 5"></path></svg></a><a href="../call.html" aria-label="Who to call"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h3.2l1.6 4.2-2 1.6a12 12 0 0 0 5.9 5.9l1.6-2 4.2 1.6V18a2.5 2.5 0 0 1-2.7 2.5A15.8 15.8 0 0 1 3.5 6.2 2.5 2.5 0 0 1 6 3.5z"></path></svg></a><a id="rposter" href="../src/posters/18-nursery.html#poster">Poster</a></nav><main class="sheet  c-nb" style="--rc: #006B86;"><header class="rhead"><p class="rk">Well-baby nursery · desk card 18</p><h1><b>18</b>Nursery card</h1><div class="rsub">Term well newborn: birth medications, hepatitis B by maternal status and weight, normal vitals, IV glucose and D10W pump rates, screens, circumcision, newborn discharge. Resuscitation and thresholds <a href="05.html#p-A" class="xlink"><span class="xref c-nb">5&nbsp;· A</span></a> <a href="05.html#p-B" class="xlink"><span class="xref c-met">5&nbsp;· B</span></a></div><p class="rsee">See also<a href="05.html">5 Newborn</a><a href="15.html">15 Sick newborn</a><a href="22.html">22 Hearing&nbsp;· cCMV</a><a href="25.html">25 Dyad → home</a></p></header><p class="rall" id="list"><button class="" type="button" id="rall">Open all</button></p><div class="rp c-nb" data-t="Birth medications" data-id="A"><button class="rsum" type="button" aria-controls="s-A" aria-expanded="false"><b>A</b><span><strong>Birth medications</strong><em>Vitamin K &gt; 1,500 g: 1 mg IM within 6 h; ≤ 1,500 g: 0.3–0.5 mg/kg IM once; not IV. Erythromycin both eyes ≤ 24 h</em></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 10l6 6 6-6"></path></svg></button><button class="rshut" type="button" aria-controls="s-A" aria-label="Close A, Birth medications"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 14l6-6 6 6"></path></svg></button><div class="rbody" id="s-A"><section class="panel c-nb" id="p-A">
+        <div class="ph"><span class="num">A</span><h2>Birth medications</h2><span class="src">AAP vitamin K 2022&nbsp;· CDC STI Guidelines 2021&nbsp;· USPSTF 2019</span></div>
+        <table class="t rx rv-cards">
+          <tbody>
+            <tr><td class="k" data-x="0">Vitamin K (phytonadione)</td><td data-x="1"><b>&gt; 1,500&nbsp;g:</b> <span class="dose">1&nbsp;mg IM</span> within 6&nbsp;h <span class="muted">(0.5&nbsp;mL of 1&nbsp;mg/0.5&nbsp;mL)</span><br><b>≤ 1,500&nbsp;g:</b> <span class="dose">0.3–0.5&nbsp;mg/kg IM</span> once. Not IV for prophylaxis.<br><b>Read the label: methylergonovine look-alike.</b></td></tr>
+            <tr><td class="k" data-x="0">Eye prophylaxis</td><td data-x="1"><span class="dose">Erythromycin 0.5% ointment</span>, both eyes, once, as soon as possible after birth (vaginal or cesarean); ≤ 24&nbsp;h. Does not prevent chlamydial conjunctivitis.</td></tr>
+            <tr><td class="k" data-x="0">RSV antibody</td><td data-x="1">Dose and maternal-vaccine rule <a href="05.html#p-E" class="xlink"><span class="xref c-nb">5&nbsp;· E</span></a></td></tr>
+          </tbody>
+        </table>
+        <div class="small"><b>Vitamin K refused:</b> document; oral regimens protect less against late vitamin K deficiency bleeding (VKDB). Any bleeding &lt; 6 mo → think VKDB.</div>
+      </section><p class="rerr"><a class="" href="../report.html#18/A">Report an error in 18 · A</a></p></div></div><div class="rp c-inf" data-t="Hepatitis B at birth" data-id="B"><button class="rsum" type="button" aria-controls="s-B" aria-expanded="false"><b>B</b><span><strong>Hepatitis B at birth</strong><em>Mother HBsAg positive: hep B vaccine 0.5 mL IM + HBIG 0.5 mL IM ≤ 12 h; &lt; 2,000 g: birth dose doesn’t count</em></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 10l6 6 6-6"></path></svg></button><button class="rshut" type="button" aria-controls="s-B" aria-label="Close B, Hepatitis B at birth"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 14l6-6 6 6"></path></svg></button><div class="rbody" id="s-B"><section class="panel c-inf" id="p-B">
+        <div class="ph"><span class="num">B</span><h2>Hepatitis B at birth</h2><span class="src">ACIP 2018 Table 3&nbsp;· AAP 2017 birth-dose statement</span></div>
+                <div class="hbv-scope"><b>Positive</b> includes other evidence of maternal HBV. HBIG: hepatitis B immune globulin.</div>
+        <table class="t hbv">
+          <thead><tr><th>Mother <span class="nc">HBsAg</span></th><th class="nc">≥ 2,000&nbsp;g</th><th class="nc">&lt; 2,000&nbsp;g</th></tr></thead>
+          <tbody>
+            <tr class="pos"><td class="k">Positive</td><td><b class="hbv-action">Vaccine + HBIG ≤ 12&nbsp;h</b>Separate limbs</td><td><b class="hbv-action">Vaccine + HBIG ≤ 12&nbsp;h</b>Birth dose doesn’t count: 3 more doses (4 total) from 1 mo</td></tr>
+            <tr class="unk"><td class="k">Unknown<small>test mother now</small></td><td><b class="hbv-action">Vaccine ≤ 12&nbsp;h</b>HBIG by discharge or age 7&nbsp;d (whichever first) if mother positive or still unknown</td><td><b class="hbv-action">Vaccine + HBIG ≤ 12&nbsp;h</b>Unless mother confirmed negative ≤ 12&nbsp;h. Birth dose doesn’t count</td></tr>
+            <tr><td class="k">Negative</td><td><b class="hbv-action">Vaccine ≤ 24&nbsp;h</b>Medically stable</td><td><b class="hbv-action">1st dose at 1 mo or discharge</b>Whichever first</td></tr>
+          </tbody>
+        </table>
+        <div class="small"><b>Doses:</b> single-antigen vaccine <span class="dose">0.5&nbsp;mL IM</span>&nbsp;· HBIG <span class="dose">0.5&nbsp;mL IM</span>. Maternal HBsAg positive or still unknown → infant anti-HBs + HBsAg at 9–12 mo (delayed series: 1–2 mo after the last dose). Breastfeeding is fine.</div>
+        <div class="box warn small"><b class="status-label">Guidance status&nbsp;· verify at print</b>ACIP Dec 2025 change stayed by federal court 16 Mar 2026; appeal pending. Current CDC guidance and AAP: universal birth dose.</div>
+      </section><p class="rerr"><a class="" href="../report.html#18/B">Report an error in 18 · B</a></p></div></div><div class="rp c-nb" data-t="Normal vitals, term" data-id="C"><button class="rsum" type="button" aria-controls="s-C" aria-expanded="false"><b>C</b><span><strong>Normal vitals, term</strong><em>HR 100–190 awake (asleep to 70 if perfused, rouses), RR &lt; 60, axillary 36.5–37.4 °C; stable 12 h before discharge</em></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 10l6 6 6-6"></path></svg></button><button class="rshut" type="button" aria-controls="s-C" aria-label="Close C, Normal vitals, term"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 14l6-6 6 6"></path></svg></button><div class="rbody" id="s-C"><section class="panel c-nb" id="p-C">
+        <div class="ph"><span class="num">C</span><h2>Normal vitals, term</h2><span class="src">AAP COFN, Hospital stay for healthy term newborns (2015)&nbsp;· WHO 1997</span></div>
+        <div class="vit rv-stack">
+          <div><span class="l">Heart rate&nbsp;· awake</span><span class="v rv-soft">100–190 <small>/min</small></span>Asleep down to <b>70</b> if perfused, rouses with activity. Sustained near / above 190 → evaluate.</div>
+          <div><span class="l">Respiratory rate</span><span class="v rv-soft">&lt; 60 <small>/min</small></span>No grunting, flaring or retractions.</div>
+          <div><span class="l">Axillary temp</span><span class="v rv-soft">36.5–37.4 <small>°C</small></span>97.7–99.3 °F, open crib, dressed. WHO: 36.0–36.4 = cold stress.</div>
+        </div>
+        <ul class="ls small">
+          <li>Stable for 12&nbsp;h before discharge. Exam red flags / sick after transition <a href="15.html#p-A" class="xlink"><span class="xref c-nb">15&nbsp;· A</span></a>&nbsp;· breathing <a href="15.html#p-B" class="xlink"><span class="xref c-nb">15&nbsp;· B</span></a>&nbsp;· call NICU <a href="23.html#p-A" class="xlink"><span class="xref c-nb">23&nbsp;· A</span></a></li>
+          <li>Weight loss and NEWT <a href="10.html#p-B" class="xlink"><span class="xref c-nb">10&nbsp;· B</span></a>&nbsp;· voids and stools by day <a href="10.html#p-B" class="xlink"><span class="xref c-nb">10&nbsp;· B</span></a></li>
+        </ul>
+      </section><p class="rerr"><a class="" href="../report.html#18/C">Report an error in 18 · C</a></p></div></div><div class="rp c-wf" data-t="Circumcision" data-id="D"><button class="rsum" type="button" aria-controls="s-D" aria-expanded="false"><b>D</b><span><strong>Circumcision</strong><em>DPNB: 1% lidocaine, no epinephrine, 0.4 mL each side at the base (10 and 2 o’clock); ring block instead, not added</em></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 10l6 6 6-6"></path></svg></button><button class="rshut" type="button" aria-controls="s-D" aria-label="Close D, Circumcision"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 14l6-6 6 6"></path></svg></button><div class="rbody" id="s-D"><section class="panel c-wf grow" id="p-D">
+        <div class="ph"><span class="num">D</span><h2>Circumcision</h2><span class="src">AAP technical report 2012 (expired 2017, not replaced)&nbsp;· AAP 2015</span></div>
+        <dl class="kv circ c-wf">
+          <dt class="defer">Defer</dt><dd class="defer"><b>Unstable or ill</b>&nbsp;· significantly preterm&nbsp;· <b>hypospadias</b>, chordee, buried penis, penoscrotal webbing&nbsp;· blood dyscrasia or <b>family history of bleeding disorder</b>. Confirm vitamin K given.</dd>
+          <dt>DPNB</dt><dd><span class="muted">Dorsal penile nerve block:</span> <span class="dose">1% (10&nbsp;mg/mL) lidocaine</span>, no epinephrine, <span class="dose">0.4&nbsp;mL each side</span> at the base (10 and 2 o’clock) = 8&nbsp;mg total (2.7&nbsp;mg/kg at 3&nbsp;kg; 3.2 at 2.5&nbsp;kg) → check the unit max</dd>
+          <dt>Ring block</dt><dd><span class="dose">1% lidocaine</span>, no epinephrine, <span class="dose">0.8&nbsp;mL</span> at the base or midshaft; may be most effective (AAP). Instead of DPNB, not added</dd>
+          <dt>Adjuncts</dt><dd>Sucrose pacifier, swaddle, positioning&nbsp;— <b>never the only analgesia</b>. Topical 4% lidocaine is an option, not in low-birth-weight infants (skin irritation).</dd>
+          <dt>After</dt><dd>No excessive bleeding for ≥ 2&nbsp;h before discharge.</dd>
+        </dl>
+        <div class="box local small">Unit lidocaine max (mg/kg): <span class="lfv lun" data-local="circ_lidocaine_max" title="Not set: ask nursery attending">Not set: ask nursery attending</span>&nbsp;· sucrose dose: <span class="lfv lun" data-local="circ_sucrose_dose" title="Not set: ask nursery attending">not set</span>&nbsp;· device / consent: <span class="lfv lun" data-local="circ_device_consent" title="Not set: ask nursery attending">not set</span></div>
+      </section><p class="rerr"><a class="" href="../report.html#18/D">Report an error in 18 · D</a></p></div></div><div class="rp c-met" data-t="IV glucose · D10W pump rates" data-id="E"><button class="rsum" type="button" aria-controls="s-E" aria-expanded="false"><b>E</b><span><strong>IV glucose · D10W pump rates</strong><em>D10W 2 mL/kg IV bolus, then 80–100 mL/kg/day (GIR 5.6–6.9); don’t wait for lab glucose; IV target &gt; 60 mg/dL</em></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 10l6 6 6-6"></path></svg></button><button class="rshut" type="button" aria-controls="s-E" aria-label="Close E, IV glucose · D10W pump rates"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 14l6-6 6 6"></path></svg></button><div class="rbody" id="s-E"><section class="panel c-met" id="p-E">
+        <div class="ph"><span class="num">E</span><h2>IV glucose&nbsp;· D10W pump rates</h2><span class="src">AAP 2011 (expired, under review)&nbsp;· thresholds, gel <a href="05.html#p-B" class="xlink"><span class="xref c-met">5&nbsp;· B</span></a></span></div>
+        <dl class="kv gstart c-met">
+          <dt>Lab</dt><dd>Send lab plasma glucose; treat without waiting for it</dd>
+          <dt>IV bolus</dt><dd><span class="dose">D10W 2&nbsp;mL/kg</span> (200&nbsp;mg/kg) IV</dd>
+          <dt>IV infusion</dt><dd><b>then</b> D10W at <span class="dose">80–100&nbsp;mL/kg/day</span> = glucose infusion rate (GIR) <span class="dose">5.6–6.9&nbsp;mg/kg/min</span></dd>
+        </dl>
+        <div class="small"><b>IV target:</b> &gt; 60&nbsp;mg/dL; persistent disorder &gt; 70 (PES)</div>
+        <div class="formula c-met"><span class="eq">GIR (mg/kg/min) = % dextrose × mL/kg/day ÷ 144</span><small>= % × mL/kg/h ÷ 6&nbsp;· D10 at 80&nbsp;mL/kg/day: 10 × 80 ÷ 144 = 5.6</small></div>
+        <div class="two rv-stack">
+          <div>
+            <div class="ttl">D10W rate → GIR (mg/kg/min)</div>
+            <table class="t gir gir-rate">
+              <colgroup><col style="width:34.5%"><col style="width:16.375%"><col style="width:16.375%"><col style="width:16.375%"><col style="width:16.375%"></colgroup>
+              <thead><tr><th>mL/kg/day</th><th>60</th><th>80</th><th>100</th><th>120</th></tr></thead>
+              <tbody>
+                <tr><td>mL/kg/h</td><td class="num">2.5</td><td class="num">3.3</td><td class="num">4.2</td><td class="num">5</td></tr>
+                <tr><td>GIR</td><td class="num">4.2</td><td class="num hi">5.6</td><td class="num hi">6.9</td><td class="num">8.3</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div style="border-left: 0px; padding-left: 0px;">
+            <div class="ttl">D10W by weight&nbsp;· infusion at 80 or 100&nbsp;mL/kg/day</div>
+            <table class="t gir">
+              <thead><tr><th rowspan="2">Weight<br>(kg)</th><th rowspan="2">Bolus<br>(mL)</th><th colspan="2" class="grp">Infusion (mL/h)</th></tr><tr class="sub"><th>at 80</th><th>at 100</th></tr></thead>
+              <tbody>
+                <tr><td>2.5</td><td class="num">5</td><td class="num">8.3</td><td class="num">10.4</td></tr>
+                <tr><td>3</td><td class="num">6</td><td class="num">10</td><td class="num">12.5</td></tr>
+                <tr><td>3.5</td><td class="num">7</td><td class="num">11.7</td><td class="num">14.6</td></tr>
+                <tr><td>4</td><td class="num">8</td><td class="num">13.3</td><td class="num">16.7</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="small">Can’t keep &gt; 45&nbsp;mg/dL after 24&nbsp;h at this GIR → <b>suspect a persistent disorder:</b> endocrinology / NICU; critical sample while lab glucose &lt; 50 (glucose, β-hydroxybutyrate, free fatty acids, insulin) without delaying rescue. <b>Discharge:</b> off IV, normal glucose through ≥ 3 feed–fast cycles on routine feeds; after symptomatic or IV-treated lows, exclude a persistent disorder (consider a 6–8&nbsp;h safety fast).</div>
+        <div class="box local small local-pump" data-required-local=""><div class="local-line"><span class="rv-soft">Bolus push time: <span class="lfv lun" data-local="glucose_bolus_push_time" title="Not set: ask nursery attending">Not set: ask nursery attending</span></span><span>recheck after bolus: <span class="lfv lun" data-local="glucose_recheck_after_treatment" title="Not set: ask nursery attending">not set</span> min</span></div><div class="local-line"><span>max peripheral dextrose: <span class="lfv lun" data-local="max_peripheral_dextrose" title="Not set: ask nursery attending">not set</span>%</span><span>call NICU when: <span class="lfv lun" data-local="hypoglycemia_nicu_escalation" title="Not set: ask nursery attending">not set</span> <a href="23.html#p-B" class="xlink"><span class="xref c-nb">23&nbsp;· B</span></a></span></div><div class="local-line"><span class="rv-soft">40% gel protocol and repeat limit: <span class="lfv lun" data-local="dextrose_gel_protocol" title="Not set: ask nursery attending">not set</span></span></div></div>
+      </section><p class="rerr"><a class="" href="../report.html#18/E">Report an error in 18 · E</a></p></div></div><div class="rp c-nb" data-t="Screens &amp; labs before discharge" data-id="F"><button class="rsum" type="button" aria-controls="s-F" aria-expanded="false"><b>F</b><span><strong>Screens &amp; labs before discharge</strong><em>CCHD ≥ 24 h; blood spot 24–48 h, before transfusion; TcB / TSB 24–48 h or before discharge; hearing refer → cCMV today</em></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 10l6 6 6-6"></path></svg></button><button class="rshut" type="button" aria-controls="s-F" aria-label="Close F, Screens &amp; labs before discharge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 14l6-6 6 6"></path></svg></button><div class="rbody" id="s-F"><section class="panel c-nb" id="p-F">
+        <div class="ph"><span class="num">F</span><h2>Screens &amp; labs before discharge</h2><span class="src">AAP 2015&nbsp;· ACHDNC timeliness&nbsp;· JCIH 2019</span></div>
+        <table class="t">
+          <tbody>
+            <tr><td class="k">Maternal labs</td><td>Syphilis <a href="17.html#p-A" class="xlink"><span class="xref sm c-inf">17&nbsp;· A</span></a>&nbsp;· HBsAg&nbsp;· HIV reviewed; infant blood type and DAT if indicated</td></tr>
+            <tr><td class="k">CCHD</td><td><b>≥ 24&nbsp;h</b>&nbsp;· early discharge: as late as possible <a href="05.html#p-D" class="xlink"><span class="xref sm c-nb">5&nbsp;· D</span></a></td></tr>
+            <tr><td class="k">Metabolic</td><td>Blood spot <b>24–48&nbsp;h</b>, before transfusion; drawn &lt; 24&nbsp;h of age or milk feeds → state repeat rule <span class="lfv lun" data-local="nbs_repeat_screen_rule" title="Not set: ask attending">Not set: ask attending</span></td></tr>
+            <tr><td class="k">Bilirubin</td><td>TcB / TSB at 24–48&nbsp;h or before discharge <a href="05.html#p-C" class="xlink"><span class="xref sm c-nb">5&nbsp;· C</span></a></td></tr>
+            <tr><td class="k">Hearing</td><td>Refer either ear → <b>rescreen both + cCMV test today</b> <a href="22.html#p-A" class="xlink"><span class="xref sm c-nb">22&nbsp;· A</span></a></td></tr>
+          </tbody>
+        </table>
+              </section><p class="rerr"><a class="" href="../report.html#18/F">Report an error in 18 · F</a></p></div></div><div class="rp c-wf" data-t="Newborn discharge checklist" data-id="G"><button class="rsum" type="button" aria-controls="s-G" aria-expanded="false"><b>G</b><span><strong>Newborn discharge checklist</strong><em>Vitals stable 12 h, ≥ 2 successful feeds, voiding, ≥ 1 stool; home at &lt; 48 h of age → seen ≤ 48 h after discharge</em></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 10l6 6 6-6"></path></svg></button><button class="rshut" type="button" aria-controls="s-G" aria-label="Close G, Newborn discharge checklist"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 14l6-6 6 6"></path></svg></button><div class="rbody" id="s-G"><section class="panel c-wf grow" id="p-G">
+        <div class="ph"><span class="num">G</span><h2>Newborn discharge checklist</h2><span class="src">AAP COFN 2015&nbsp;· term 37w0d–41w6d, uncomplicated</span></div>
+        <div class="dc-group">
+          <h3 class="rv-wrap"><span>Clinical readiness</span> <span class="h3x">complete dyad discharge <a href="25.html#p-A" class="xlink"><span class="xref c-wf">25&nbsp;· A</span></a></span></h3>
+          <ul class="ls check small c-wf">
+            <li>Exam and course need no further stay</li>
+            <li>Vitals normal and stable for 12&nbsp;h <a href="#p-C" class="xlink"><span class="xref here">C</span></a></li>
+            <li>Voiding regularly&nbsp;· ≥ 1 spontaneous stool</li>
+            <li>≥ 2 successful feeds; a breastfeed observed and documented</li>
+            <li>Circumcision: no excessive bleeding ≥ 2&nbsp;h <a href="#p-D" class="xlink"><span class="xref here">D</span></a></li>
+          </ul>
+        </div>
+        <div class="dc-group">
+          <h3 class="rv-wrap"><span>Review and screens</span> <span class="h3x rv-soft">hearing + pending CMV owner <a href="22.html#p-H" class="xlink"><span class="xref c-wf">22&nbsp;· H</span></a></span></h3>
+          <ul class="ls check small c-wf">
+            <li>Jaundice assessed with a plan <a href="05.html#p-C" class="xlink"><span class="xref c-nb">5&nbsp;· C</span></a></li>
+            <li>EOS risk assessed per guideline <a href="04.html#p-E" class="xlink"><span class="xref c-inf">4&nbsp;· E</span></a></li>
+            <li>Maternal syphilis, HBsAg, HIV reviewed <a href="#p-F" class="xlink"><span class="xref here">F</span></a></li>
+            <li>Hepatitis B vaccine per risk <a href="#p-B" class="xlink"><span class="xref here">B</span></a></li>
+            <li>Metabolic, hearing, pulse-ox screens done <a href="#p-F" class="xlink"><span class="xref here">F</span></a></li>
+          </ul>
+        </div>
+        <div class="dc-group">
+          <h3 class="rv-wrap"><span>Home plan</span> <span class="h3x rv-soft">appointments / pending results <a href="25.html#p-H" class="xlink"><span class="xref c-wf">25&nbsp;· H</span></a></span></h3>
+          <ul class="ls check small c-wf">
+            <li>Car seat; caregiver education: feeding, jaundice, safe sleep</li>
+            <li>Medical home; social risks assessed</li>
+            <li>Substance exposure: observe, family plan <a href="24.html#p-F" class="xlink"><span class="xref c-wf">24&nbsp;· F</span></a> <a href="24.html#p-J" class="xlink"><span class="xref c-wf">24&nbsp;· J</span></a></li>
+            <li><b>Discharged at &lt; 48&nbsp;h of age → seen ≤ 48&nbsp;h after discharge</b></li>
+          </ul>
+        </div>
+      </section><p class="rerr"><a class="" href="../report.html#18/G">Report an error in 18 · G</a></p></div></div><details class="rsrc"><summary>Sources</summary><div><b>Sources:</b> Hand I et al., AAP Vitamin K and the Newborn Infant, Pediatrics 2022;149:e2021056036; CDC STI Treatment Guidelines 2021, MMWR 70(RR-4), ophthalmia neonatorum prophylaxis; USPSTF ocular prophylaxis 2019; Schillie S et al., ACIP Prevention of Hepatitis B Virus Infection in the United States, MMWR Recomm Rep 2018;67(RR-1), Table 3; AAP COID/COFN, Elimination of Perinatal Hepatitis B, Pediatrics 2017;140:e20171870; Benitz WE, AAP COFN, Hospital Stay for Healthy Term Newborn Infants, Pediatrics 2015;135:948–53; WHO Thermal Protection of the Newborn (1997); Adamkin DH, AAP COFN, Postnatal Glucose Homeostasis, Pediatrics 2011;127:575; Thornton PS et al., PES, J Pediatr 2015;167:238; CDC PVST guidance; AAP cCMV report 2026 (KAS 2); ACHDNC newborn-screening timeliness goals and CLSI NBS01; JCIH Year 2019 Position Statement; AAP Task Force on Circumcision, Male Circumcision technical report, Pediatrics 2012;130:e756. GIR rows are arithmetic. Items tagged <b>LOCAL</b> are program policy.</div></details></main><nav class="rfoot"><a id="rprev" aria-label="Previous section"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 14l6-6 6 6"></path></svg></a><a class="now" id="rnow" href="#list"><b></b><span>Sections</span></a><a id="rnext" aria-label="Next section"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 10l6 6 6-6"></path></svg></a></nav><script>(function(){
+var qn=function(t){return (t||'').toLowerCase().replace(/[\u00a0\u202f\u2009]/g,' ').replace(/\u00ad/g,'').replace(/[\u2080-\u2089]/g,function(d){return String.fromCharCode(d.charCodeAt(0)-0x2050)}).replace(/\s+/g,' ').replace(/\b\d{1,2}b? · [a-z](?![a-z0-9])/g,'').trim()};
+function qHash(h){h=(h||'').replace(/^#/,'');var i=h.indexOf('~q='),q=[];if(i>=0){try{q=decodeURIComponent(h.slice(i+3)).split(';').filter(Boolean).map(function(w){return w.split('|')})}catch(e){}h=h.slice(0,i)}return{id:h,q:q}}
+function qLine(root,q){
+  if(!root||!q.length)return null;
+  var num=function(f){return /^\d+!?$|^\?/.test(f[0])},some=q.some(function(f){return !num(f)}),R=q.map(function(f){var N=some&&num(f);var L=f.map(function(w,i){w=w.replace(/^\?/,'');var x=/!$/.test(w);if(x)w=w.slice(0,-1);return{r:new RegExp('(^|[^a-z0-9])'+w.replace(/[.*+?^${}()|[\]\\]/g,'\\</body>')+(x?'(?![a-z0-9])':'')),k:N?0.5:i?0.9:1}});L.num=N;return L}),
+  hit=function(t){var n=0,k=0;R.forEach(function(F){var b=0;F.forEach(function(x){if(x.k>b&&x.r.test(t))b=x.k});if(b){if(!F.num)n++;k+=b}});return[n,k]},
+  shown=function(e){return e.getClientRects().length>0},E=[].slice.call(root.querySelectorAll('*')).filter(function(e){return !e.closest('.src,.ph>.num,.band>.lt,summary,script,style')&&(!e.closest('svg')||e.matches('svg'))}),
+  C=[],best=0;
+  E.forEach(function(e,i){var t=qn(e.dataset&&e.dataset.q||(e.querySelector('br,div,p,td,li,span')?e.innerText:0)||e.textContent);if(!t||t.length>420&&!e.matches('img,svg'))return;var h=hit(t);if(!h[0]||!shown(e))return;C.push({e:e,n:h[0],k:h[1],t:t,i:i});if(h[0]>best)best=h[0]});
+  C=C.filter(function(c){return c.n===best});C=C.filter(function(c){return !C.some(function(d){return d!==c&&c.e!==d.e&&c.e.contains(d.e)})});
+  if(!C.length)return null;
+  var row=function(e){var x=e.closest('tr,li,.st,.rv-row,.rv-card>*,dd,dt,p,.m,.fld,h3,h4');return x&&root.contains(x)&&qn(x.textContent).length<600?x:e};
+  // a drug's own line beats a passing mention: bold name, near the start, with a dose
+  C.forEach(function(c){var r=c.row=row(c.e),t=qn(r.innerText||r.textContent),head=+getComputedStyle(c.e).fontWeight>=650;
+    c.s=c.k+(head?1.2:0)+(hit(t.slice(0,16))[0]?1:hit(t.slice(0,40))[0]?0.4:0)+(/\d\s?(mg|mcg|g|units?|ml|mmol|meq|milliunits)\b/.test(t)?1.2:/\d\s?(h|wk|min|d)\b|[<>≥≤]\s?\d/.test(t)?0.4:0)-(c.e.matches('img,svg')?0.3:0)-c.i/1e4});
+  C.sort(function(a,b){return b.s-a.s});return C[0].row}
+function qMark(e){[].forEach.call(document.querySelectorAll('.rhit'),function(x){x.classList.remove('rhit')});if(e)e.classList.add('rhit')}
+
+var P=[].slice.call(document.querySelectorAll('.rp[data-id]')),now=document.getElementById('rnow'),po=document.getElementById('rposter'),pv=document.getElementById('rprev'),nx=document.getElementById('rnext'),b=now.querySelector('b'),s=now.querySelector('span'),all=document.getElementById('rall'),cur=-2,D=document,root=D.documentElement;
+var body=function(p){return p.querySelector('.rbody')},isOpen=function(p){return p.classList.contains('open')};
+function show(p,on){p.classList.toggle('open',on);p.querySelector('.rsum').setAttribute('aria-expanded',on);if(on)body(p).removeAttribute('hidden');else body(p).setAttribute('hidden','until-found');all.textContent=P.every(isOpen)?'Close all':'Open all'}
+var start=!!D.querySelector('main').dataset.open;P.forEach(function(p){show(p,start);
+  p.querySelector('.rsum').addEventListener('click',function(){show(p,true);history.replaceState(null,'','#p-'+p.dataset.id);var t=p.getBoundingClientRect().top;if(t<60)top_(p);p.querySelector('.rshut').focus({preventScroll:true});at()});
+  p.querySelector('.rshut').addEventListener('click',function(){show(p,false);if(location.hash)history.replaceState(null,'',location.pathname);if(p.getBoundingClientRect().top<60)top_(p);p.querySelector('.rsum').focus({preventScroll:true});at()});
+  body(p).addEventListener('beforematch',function(){show(p,true)})});
+root.classList.add('jr');
+all.addEventListener('click',function(){var on=!P.every(isOpen);P.forEach(function(p){show(p,on)});at()});
+addEventListener('beforeprint',function(){P.forEach(function(p){p._o=isOpen(p);show(p,true)})});addEventListener('afterprint',function(){P.forEach(function(p){show(p,p._o)})});
+function pad(){return parseFloat(getComputedStyle(root).scrollPaddingTop)||60}
+function top_(e){scrollBy(0,e.getBoundingClientRect().top-pad())}
+// #p-B opens section B; #p-B~q=words also goes to the line that has them
+function go(h){var x=qHash(h);if(!x.id||x.id==='list'){return false}var e=D.getElementById(x.id);if(!e)return false;var p=e.closest('.rp[data-id]');if(p)show(p,true);var l=p&&qLine(body(p),x.q);qMark(l||(p&&e.closest('.rp')===p&&/^p-/.test(x.id)?p.querySelector('.band,.ph')||null:e));
+  if(l){var r=l.getBoundingClientRect(),a=p.getBoundingClientRect().top;if(r.bottom-a<innerHeight-pad()-70)top_(p);else scrollBy(0,r.top-Math.max(pad()+16,innerHeight*.22))}else top_(p&&/^p-/.test(x.id)&&e.getBoundingClientRect().top-p.getBoundingClientRect().top<90?p:e);at();return true}
+function set(i){if(i===cur)return;cur=i;var p=P[i];po.hash=p?'p-'+p.dataset.id:'poster';b.textContent=p&&/^[A-Z]$/.test(p.dataset.id)?p.dataset.id:'';s.textContent=p?p.dataset.t:'Sections';[[pv,i-1],[nx,i+1]].forEach(function(x){var q=P[x[1]];if(x[1]===-1&&i===0){x[0].href='#list';x[0].removeAttribute('aria-disabled')}else if(q){x[0].href='#p-'+q.dataset.id;x[0].removeAttribute('aria-disabled')}else{x[0].removeAttribute('href');x[0].setAttribute('aria-disabled','true')}})}
+function at(){var i=-1;for(var k=0;k<P.length;k++)if(isOpen(P[k])&&P[k].getBoundingClientRect().top<=140)i=k;if(i>=0&&P[i].getBoundingClientRect().bottom<60)i=-1;set(i)}
+var q=0;addEventListener('scroll',function(){if(!q)q=requestAnimationFrame(function(){q=0;at()})},{passive:true});at();
+[pv,nx].forEach(function(a){a.addEventListener('click',function(e){var h=a.getAttribute('href');if(!h||h==='#list')return;e.preventDefault();if(P[cur])show(P[cur],false);history.replaceState(null,'',h);go(h)})});
+addEventListener('hashchange',function(){go(location.hash)});
+D.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a||a===pv||a===nx)return;var h=a.getAttribute('href');if(h==='#list'){e.preventDefault();history.replaceState(null,'',location.pathname);scrollTo(0,0);return}if(h===location.hash){e.preventDefault();go(h)}});
+// links to another sheet remember the tapped link and its height on screen (pixels alone drift when the font loads); the back control there returns to it.
+// The gestational-age pick on 01 survives that round trip only: opened afresh, 01 starts at All (next patient).
+var S=sessionStorage,here=location.pathname,get=function(k){try{return JSON.parse(S.getItem(k))}catch(e){return null}},put=function(k,v){try{S.setItem(k,JSON.stringify(v))}catch(e){}},st=get('rv-stack')||[],y=get('rv-y'),bk=D.getElementById('rback'),opened=function(){return P.filter(isOpen).map(function(p){return p.dataset.id})},reopen=function(o){P.forEach(function(p){if(o&&o.indexOf(p.dataset.id)>=0)show(p,true)})};
+if(st.length&&st[st.length-1].p===here){st.pop();put('rv-stack',st)}
+var pk=D.querySelectorAll('.gapick input'),g=get('rv-ga');if(pk.length&&!(y&&y.p===here))put('rv-ga',null);
+// a new pick hides rows: the row being read stays where it is on the screen (focusing the hidden radio would scroll away from it)
+var B=[].slice.call(D.querySelectorAll('.rp,.gr,.gl')),T=[],snap=function(){T=B.map(function(e){return e.getClientRects().length?e.getBoundingClientRect().top:null})},hold=function(){var k=-1,d=1e9;B.forEach(function(e,i){if(T[i]!=null&&e.getClientRects().length&&Math.abs(T[i]-130)<d){d=Math.abs(T[i]-130);k=i}});if(k>=0&&scrollY>200)scrollBy(0,B[k].getBoundingClientRect().top-T[k])};
+pk.forEach(function(r){if(g===r.id&&y&&y.p===here)r.checked=true;var l=D.querySelector('label[for='+r.id+']');l.addEventListener('click',function(e){e.preventDefault();if(r.checked)return;snap();r.checked=true;r.focus({preventScroll:true});hold();put('rv-ga',r.id)});r.addEventListener('keydown',snap);r.addEventListener('change',function(){hold();put('rv-ga',r.id)})});
+var moved=0;['touchstart','wheel','keydown'].forEach(function(n){addEventListener(n,function(){moved=1},{once:true,passive:true})});
+var settle=function(f){f();if(D.fonts)D.fonts.ready.then(function(){requestAnimationFrame(function(){if(!moved)f()})})},nav=(performance.getEntriesByType('navigation')[0]||{}).type,was=get('rv-was:'+here);
+if(y&&y.p===here&&!location.hash){reopen(y.o);var L=D.querySelectorAll('main a[href]')[y.i];scrollTo(0,y.y);settle(function(){if(L)scrollBy(0,L.getBoundingClientRect().top-y.t);else scrollTo(0,y.y);at()})}
+else if(nav==='back_forward'&&was){reopen(was.o);settle(function(){scrollTo(0,was.y);at()})}
+else if(location.hash)settle(function(){go(location.hash)});
+put('rv-y',null);addEventListener('pagehide',function(){put('rv-was:'+here,{o:opened(),y:scrollY})});
+var top=st[st.length-1];var hq=null;try{hq=S.getItem('rv-q')}catch(e){}if(hq)bk.href='../index.html'+hq;
+if(top&&top.to===here){bk.querySelector('span').textContent=top.n;bk.setAttribute('aria-label','Back to '+(/^\d/.test(top.n)?'sheet ':'')+top.n);bk.onclick=function(e){e.preventDefault();put('rv-y',{p:top.p,y:top.y,i:top.i,t:top.t,o:top.o});location.href=top.p}}
+D.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('main a[href]');if(!a||a.origin!==location.origin||a.pathname===here||!/\/read\//.test(a.pathname))return;st.push({p:here,to:a.pathname,y:scrollY,o:opened(),i:[].indexOf.call(D.querySelectorAll('main a[href]'),a),t:a.getBoundingClientRect().top,n:D.querySelector('.rbar .here b').textContent});put('rv-stack',st.slice(-20))});
+if('serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('../sw.js').catch(function(){});})();</script></body></html>

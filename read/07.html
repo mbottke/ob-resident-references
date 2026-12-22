@@ -1,0 +1,535 @@
+<!doctype html>
+<html lang="en"><head><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta charset="utf-8"><title>7 Prenatal &amp; Timing</title>
+<link rel="stylesheet" href="../src/css/system.css">
+<style>
+  /* A: the year across (build/timeline.py). H: one row per diagnosis, test and delivery side by side. Printed sizes (--k 1). */
+  .sheet { --accent: var(--wf); } .sheet.rs { --rs-body: 12.6pt; }
+  .tl7 { position: relative; border-top: 3pt solid var(--c); padding-top: 4pt; margin-bottom: 7pt; } .tl7 > .band { position: absolute; left: 0; top: 4pt; width: 208pt; border: 0; padding: 0; column-gap: 7pt; } .tl7 > .band :is(.lt, h2) { font-size: 27pt; }
+  .g7 { flex: 1; min-height: 0; display: grid; grid-template-columns: 7.7in 8.85in minmax(0, 1fr); column-gap: .27in; } .g7 > .cl { display: flex; flex-direction: column; justify-content: space-between; gap: 9pt; min-height: 0; }
+  .fv td:first-child { white-space: nowrap; }
+  .tb .v { text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; } .tb th.v { font-weight: 600; }
+  .gen { display: flex; flex-direction: column; gap: 3pt; }
+  .cut td, .cut th { font-size: 13.4pt !important; }
+  .rk { grid-template-columns: 1fr 1.75fr; }
+  .hl7 { display: flex; justify-content: space-between; gap: .3in; font-size: 13.6pt; margin: 0 0 3pt; } .hl7 p { font-size: 13.6pt; } .hl7 p:first-child { flex: none; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; column-gap: .3in; align-items: start; }
+  table.m { width: 100%; border-collapse: collapse; table-layout: fixed; } .m .c1 { width: 42%; } .m .c2 { width: 16.5%; } .m .c3 { width: 20.5%; }
+  .rs .m :is(small, th, td) { text-wrap: wrap; } .g7 > .cl:first-child { --rs-body: 13.8pt; }
+  .m thead th { font: 600 12.5pt/1.1 "Inter"; text-align: left; padding: 0 6pt 2pt 0; }
+  .m tbody :is(th, td) { font-size: 12.6pt; line-height: 1.17; text-align: left; vertical-align: baseline; font-weight: 400; padding: 1.35pt 6pt 1.4pt 0; border-bottom: .75pt solid var(--rule); text-wrap: wrap; }
+  .m small { display: block; font-size: 11.2pt; line-height: 1.17; font-weight: 400; color: var(--ink-2); } .m .nl { font-size: 11.2pt; font-weight: 400; color: var(--ink-3); }
+  .m tbody .t { font-weight: 600; } .m tbody .dv { font-weight: 700; font-size: 14pt; font-variant-numeric: tabular-nums; border-left: .75pt solid var(--rule); padding-left: 9pt; padding-right: 0; } .m thead .dv { padding-left: 9pt; }
+  .m tbody .g th { border-bottom: 2pt solid var(--c); padding: 6pt 0 1.5pt; line-height: 1.12; } .m thead + tbody .g th { padding-top: 2pt; } .m .g span { font: 700 15.5pt/1.12 "Inter"; margin-right: 8pt; } .m .g small { display: inline; font-size: 11pt; } .m tbody tr:last-child > * { border-bottom: 0; }
+  .ft7 { border-top: 1.25pt solid var(--ink); margin-top: 6pt; padding-top: 4pt; } .ft7 p + p { margin-top: 3pt; }
+</style><link rel="stylesheet" href="../src/css/reading.css"><script>document.documentElement.className='js'</script></head>
+<body class="reading" style="--rc: #3B4C61;"><nav class="rbar"><a href="../index.html" id="rback" aria-label="All sheets"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5l-7 7 7 7"></path></svg><span>All</span></a><a class="here" href="#list"><b>7</b><span>Prenatal &amp; Timing</span></a><a href="../index.html#find" aria-label="Search all sheets"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"></circle><path d="M15 15l5 5"></path></svg></a><a href="../call.html" aria-label="Who to call"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h3.2l1.6 4.2-2 1.6a12 12 0 0 0 5.9 5.9l1.6-2 4.2 1.6V18a2.5 2.5 0 0 1-2.7 2.5A15.8 15.8 0 0 1 3.5 6.2 2.5 2.5 0 0 1 6 3.5z"></path></svg></a><a id="rposter" href="../src/posters/07-prenatal.html#poster">Poster</a></nav><main class="sheet rs" style="--rc: #3B4C61;"><header class="rhead"><p class="rk">Antepartum · clinic &amp; triage</p><h1><b>7</b>Prenatal &amp; Timing</h1><div class="rsub"><b>What is due, who to test, when to deliver.</b> </div><p class="rsee">See also<a href="27.html">27 OB/GYN consult</a><a href="24.html">24 Opioid&nbsp;· THC dyad</a><a href="01.html">1 Triage</a><a href="08.html">8 Infections</a><a href="12.html">12 Diabetes</a></p></header><fieldset class="rd-only gapick in"><legend>Weeks</legend><input type="radio" name="ga" id="ga0" checked=""><label for="ga0">All wk</label><input type="radio" name="ga" id="ga1"><label for="ga1">&lt; 14</label><input type="radio" name="ga" id="ga2"><label for="ga2">14–23</label><input type="radio" name="ga" id="ga3"><label for="ga3">24–27</label><input type="radio" name="ga" id="ga4"><label for="ga4">28–35</label><input type="radio" name="ga" id="ga5"><label for="ga5">36 +</label></fieldset><p class="rall" id="list"><button class="" type="button" id="rall">Open all</button></p><div class="rp c-wf" data-t="Due by week" data-id="A"><button class="rsum" type="button" aria-controls="s-A" aria-expanded="false"><b>A</b><span><strong>Due by week</strong><em>Now + due next by week: anatomy US 18–22, GDM screen 24–28, Tdap 27–36, RSV 32w0d–36w6d, GBS 36w0d–37w6d</em></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 10l6 6 6-6"></path></svg></button><button class="rshut" type="button" aria-controls="s-A" aria-label="Close A, Due by week"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 14l6-6 6 6"></path></svg></button><div class="rbody" id="s-A"><section class="block tl7 c-wf" id="p-A"><div class="band"><div class="lt">A</div><h2>Due by week</h2></div>
+<!--TL-->
+<figure class="ga2 tl2 rd-skip"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2488.32 493.40000000000003" width="2488.32pt" height="493.40000000000003pt" role="img" aria-labelledby="tl-title tl-desc">
+<title id="tl-title">Due by week</title>
+<desc id="tl-desc">Read down from gestational age. Ribbons show when a test or start is due; arrow lines continue; diamonds are single actions; brackets are delivery windows. Untimed anchors sit in the separate at-first-visit and at-delivery columns.</desc>
+<rect x="434" y="32" width="94" height="457.40000000000003" style="fill:color-mix(in srgb,var(--ink) 6%,white)"></rect>
+<text x="481.00" y="45.00" font-size="12" text-anchor="middle" class="ga2-landmark">at 1st visit</text>
+<rect x="2384" y="32" width="102" height="457.40000000000003" style="fill:color-mix(in srgb,var(--ink) 6%,white)"></rect>
+<text x="2435.00" y="45.00" font-size="12" text-anchor="middle" class="ga2-landmark">at delivery</text>
+<text x="538.00" y="45.00" font-size="12" text-anchor="end" class="">wk</text>
+<path d="M 546.00 50.00 V 489.40" class="ga2-grid"></path>
+<text x="546.00" y="45.00" font-size="12" text-anchor="start" class="">4</text>
+<path d="M 592.67 50.00 V 489.40" class="ga2-grid"></path>
+<text x="592.67" y="45.00" font-size="12" text-anchor="middle" class="">5</text>
+<path d="M 639.33 50.00 V 489.40" class="ga2-grid"></path>
+<text x="639.33" y="45.00" font-size="12" text-anchor="middle" class="">6</text>
+<path d="M 686.00 50.00 V 489.40" class="ga2-grid"></path>
+<text x="686.00" y="45.00" font-size="12" text-anchor="middle" class="">7</text>
+<path d="M 732.67 50.00 V 489.40" class="ga2-grid"></path>
+<text x="732.67" y="45.00" font-size="12" text-anchor="middle" class="">8</text>
+<path d="M 779.33 50.00 V 489.40" class="ga2-grid"></path>
+<text x="779.33" y="45.00" font-size="12" text-anchor="middle" class="">9</text>
+<path d="M 826.00 50.00 V 489.40" class="ga2-grid"></path>
+<text x="826.00" y="45.00" font-size="12" text-anchor="middle" class="">10</text>
+<path d="M 872.67 50.00 V 489.40" class="ga2-grid"></path>
+<text x="872.67" y="45.00" font-size="12" text-anchor="middle" class="">11</text>
+<path d="M 919.33 50.00 V 489.40" class="ga2-grid"></path>
+<text x="919.33" y="45.00" font-size="12" text-anchor="middle" class="">12</text>
+<path d="M 966.00 50.00 V 489.40" class="ga2-grid"></path>
+<text x="966.00" y="45.00" font-size="12" text-anchor="middle" class="">13</text>
+<path d="M 1012.67 50.00 V 489.40" class="ga2-grid-major"></path>
+<text x="1012.67" y="45.00" font-size="12" text-anchor="middle" class="ga2-landmark">14</text>
+<path d="M 1059.33 50.00 V 489.40" class="ga2-grid"></path>
+<text x="1059.33" y="45.00" font-size="12" text-anchor="middle" class="">15</text>
+<path d="M 1106.00 50.00 V 489.40" class="ga2-grid"></path>
+<text x="1106.00" y="45.00" font-size="12" text-anchor="middle" class="">16</text>
+<path d="M 1152.67 50.00 V 489.40" class="ga2-grid"></path>
+<text x="1152.67" y="45.00" font-size="12" text-anchor="middle" class="">17</text>
+<path d="M 1199.33 50.00 V 489.40" class="ga2-grid"></path>
+<text x="1199.33" y="45.00" font-size="12" text-anchor="middle" class="">18</text>
+<path d="M 1246.00 50.00 V 489.40" class="ga2-grid"></path>
+<text x="1246.00" y="45.00" font-size="12" text-anchor="middle" class="">19</text>
+<path d="M 1292.67 50.00 V 489.40" class="ga2-grid-major"></path>
+<text x="1292.67" y="45.00" font-size="12" text-anchor="middle" class="ga2-landmark">20</text>
+<path d="M 1339.33 50.00 V 489.40" class="ga2-grid"></path>
+<text x="1339.33" y="45.00" font-size="12" text-anchor="middle" class="">21</text>
+<path d="M 1386.00 50.00 V 489.40" class="ga2-grid"></path>
+<text x="1386.00" y="45.00" font-size="12" text-anchor="middle" class="">22</text>
+<path d="M 1432.67 50.00 V 489.40" class="ga2-grid"></path>
+<text x="1432.67" y="45.00" font-size="12" text-anchor="middle" class="">23</text>
+<path d="M 1479.33 50.00 V 489.40" class="ga2-grid-major"></path>
+<text x="1479.33" y="45.00" font-size="12" text-anchor="middle" class="ga2-landmark">24</text>
+<path d="M 1526.00 50.00 V 489.40" class="ga2-grid"></path>
+<text x="1526.00" y="45.00" font-size="12" text-anchor="middle" class="">25</text>
+<path d="M 1572.67 50.00 V 489.40" class="ga2-grid"></path>
+<text x="1572.67" y="45.00" font-size="12" text-anchor="middle" class="">26</text>
+<path d="M 1619.33 50.00 V 489.40" class="ga2-grid"></path>
+<text x="1619.33" y="45.00" font-size="12" text-anchor="middle" class="">27</text>
+<path d="M 1666.00 50.00 V 489.40" class="ga2-grid-major"></path>
+<text x="1666.00" y="45.00" font-size="12" text-anchor="middle" class="ga2-landmark">28</text>
+<path d="M 1712.67 50.00 V 489.40" class="ga2-grid"></path>
+<text x="1712.67" y="45.00" font-size="12" text-anchor="middle" class="">29</text>
+<path d="M 1759.33 50.00 V 489.40" class="ga2-grid"></path>
+<text x="1759.33" y="45.00" font-size="12" text-anchor="middle" class="">30</text>
+<path d="M 1806.00 50.00 V 489.40" class="ga2-grid"></path>
+<text x="1806.00" y="45.00" font-size="12" text-anchor="middle" class="">31</text>
+<path d="M 1852.67 50.00 V 489.40" class="ga2-grid-major"></path>
+<text x="1852.67" y="45.00" font-size="12" text-anchor="middle" class="ga2-landmark">32</text>
+<path d="M 1899.33 50.00 V 489.40" class="ga2-grid"></path>
+<text x="1899.33" y="45.00" font-size="12" text-anchor="middle" class="">33</text>
+<path d="M 1946.00 50.00 V 489.40" class="ga2-grid-major"></path>
+<text x="1946.00" y="45.00" font-size="12" text-anchor="middle" class="ga2-landmark">34</text>
+<path d="M 1992.67 50.00 V 489.40" class="ga2-grid"></path>
+<text x="1992.67" y="45.00" font-size="12" text-anchor="middle" class="">35</text>
+<path d="M 2039.33 50.00 V 489.40" class="ga2-grid-major"></path>
+<text x="2039.33" y="45.00" font-size="12" text-anchor="middle" class="ga2-landmark">36</text>
+<path d="M 2086.00 50.00 V 489.40" class="ga2-grid-major"></path>
+<text x="2086.00" y="45.00" font-size="12" text-anchor="middle" class="ga2-landmark">37</text>
+<path d="M 2132.67 50.00 V 489.40" class="ga2-grid"></path>
+<text x="2132.67" y="45.00" font-size="12" text-anchor="middle" class="">38</text>
+<path d="M 2179.33 50.00 V 489.40" class="ga2-grid-major"></path>
+<text x="2179.33" y="45.00" font-size="12" text-anchor="middle" class="ga2-landmark">39</text>
+<path d="M 2226.00 50.00 V 489.40" class="ga2-grid"></path>
+<text x="2226.00" y="45.00" font-size="12" text-anchor="middle" class="">40</text>
+<path d="M 2272.67 50.00 V 489.40" class="ga2-grid-major"></path>
+<text x="2272.67" y="45.00" font-size="12" text-anchor="middle" class="ga2-landmark">41</text>
+<path d="M 2319.33 50.00 V 489.40" class="ga2-grid"></path>
+<text x="2319.33" y="45.00" font-size="12" text-anchor="middle" class="">42</text>
+<path d="M 2366.00 50.00 V 489.40" class="ga2-grid"></path>
+<text x="2366.00" y="45.00" font-size="12" text-anchor="end" class="">43</text>
+<text x="546.00" y="24" text-anchor="start" style="font:800 23px 'Inter Display','Inter',sans-serif;letter-spacing:-.4px">to 13w6d</text>
+<path d="M 1012.67 2 V 31 M 1012.67 50 V 489.40" fill="none" stroke="var(--ink)" stroke-width="1.5"></path>
+<text x="1018.67" y="24" text-anchor="start" style="font:800 23px 'Inter Display','Inter',sans-serif;letter-spacing:-.4px">14w0d–23w6d</text>
+<path d="M 1479.33 2 V 31 M 1479.33 50 V 489.40" fill="none" stroke="var(--ink)" stroke-width="1.5"></path>
+<text x="1485.33" y="24" text-anchor="start" style="font:800 23px 'Inter Display','Inter',sans-serif;letter-spacing:-.4px">24w0d–27w6d</text>
+<path d="M 1666.00 2 V 31 M 1666.00 50 V 489.40" fill="none" stroke="var(--ink)" stroke-width="1.5"></path>
+<text x="1672.00" y="24" text-anchor="start" style="font:800 23px 'Inter Display','Inter',sans-serif;letter-spacing:-.4px">28w0d–35w6d</text>
+<path d="M 2039.33 2 V 31 M 2039.33 50 V 489.40" fill="none" stroke="var(--ink)" stroke-width="1.5"></path>
+<text x="2045.33" y="24" text-anchor="start" style="font:800 23px 'Inter Display','Inter',sans-serif;letter-spacing:-.4px">36w0d on</text>
+<text x="0.00" y="58.00" font-size="12" text-anchor="start" class="">Find the week, read down.</text>
+<text x="0.00" y="74.00" font-size="12" text-anchor="start" class="">Labels include the last day;</text>
+<text x="0.00" y="90.00" font-size="12" text-anchor="start" class="">right edge = following day.</text>
+<g style="--ga2-topic:var(--ink)">
+<rect x="0.00" y="106.00" width="26.00" height="16" class="ga2-ribbon ga2-recommended"></rect>
+<text x="34.00" y="118.32" font-size="12" text-anchor="start" class="">Recommended / standard</text>
+</g>
+<g style="--ga2-topic:var(--ink)">
+<rect x="0.00" y="127.00" width="26.00" height="16" class="ga2-ribbon ga2-consider"></rect>
+<text x="34.00" y="139.32" font-size="12" text-anchor="start" class="">Acceptable late start</text>
+</g>
+<g style="--ga2-topic:var(--ink)">
+<rect x="0.00" y="148.00" width="26.00" height="16.00" class="ga2-ribbon ga2-selected" style="fill:color-mix(in srgb,var(--ink) 16%,white);stroke:none"></rect><path d="M 0.00 152.74 L 4.74 148.00 M 0.00 161.22 L 13.22 148.00 M 5.71 164.00 L 21.71 148.00 M 14.19 164.00 L 26.00 152.19 M 22.68 164.00 L 26.00 160.68" fill="none" stroke="var(--ink)" stroke-width="1"></path><rect x="0.00" y="148.00" width="26.00" height="16.00" class="ga2-ribbon ga2-selected" style="fill:none"></rect>
+<text x="34.00" y="160.32" font-size="12" text-anchor="start" class="">Selected patients / option</text>
+</g>
+<g style="--ga2-topic:var(--ink)">
+<path d="M 0.00 177.00 H 26.00 m -8 -4.5 l 8 4.5 -8 4.5" class="ga2-cont"></path>
+<text x="34.00" y="181.32" font-size="12" text-anchor="start" class="">Continues</text>
+<path d="M 13.00 191.50 l 6.5 6.5 -6.5 6.5 -6.5 -6.5 z" class="ga2-pt"></path>
+<text x="34.00" y="202.32" font-size="12" text-anchor="start" class="">Single action</text>
+<path d="M 13.00 212.50 l 6.5 6.5 -6.5 6.5 -6.5 -6.5 z" class="ga2-evt"></path>
+<text x="34.00" y="223.32" font-size="12" text-anchor="start" class="">Untimed: 1st visit /</text>
+<text x="34.00" y="238.32" font-size="12" text-anchor="start" class="">delivery (own columns)</text>
+<path d="M 0.00 249.00 V 261.00 H 26.00 V 249.00" class="ga2-bracket"></path>
+<text x="34.00" y="259.32" font-size="12" text-anchor="start" class="">Delivery window</text>
+</g>
+<text x="0.00" y="289.00" font-size="12" text-anchor="start" class="ga2-name">34w0d = 34&nbsp;weeks, 0&nbsp;days:</text>
+<text x="0.00" y="305.00" font-size="12" text-anchor="start" class="">the day after 33w6d.</text>
+<path d="M 212.00 0.00 V 491.40" class="ga2-grid"></path>
+<rect x="212" y="54" width="2276.32" height="16.5" class="ga2-group-band" style="fill:#EAEAEA"></rect>
+<text x="222.00" y="67.00" font-size="14" text-anchor="start" class="ga2-name">Screening &amp; diagnosis</text>
+<text x="1012.67" y="66.40" font-size="11.5" text-anchor="middle" class="ga2-head-week">14</text>
+<text x="1292.67" y="66.40" font-size="11.5" text-anchor="middle" class="ga2-head-week">20</text>
+<text x="1479.33" y="66.40" font-size="11.5" text-anchor="middle" class="ga2-head-week">24</text>
+<text x="1666.00" y="66.40" font-size="11.5" text-anchor="middle" class="ga2-head-week">28</text>
+<text x="1852.67" y="66.40" font-size="11.5" text-anchor="middle" class="ga2-head-week">32</text>
+<text x="1946.00" y="66.40" font-size="11.5" text-anchor="middle" class="ga2-head-week">34</text>
+<text x="2039.33" y="66.40" font-size="11.5" text-anchor="middle" class="ga2-head-week">36</text>
+<text x="2086.00" y="66.40" font-size="11.5" text-anchor="middle" class="ga2-head-week">37</text>
+<text x="2179.33" y="66.40" font-size="11.5" text-anchor="middle" class="ga2-head-week">39</text>
+<text x="2272.67" y="66.40" font-size="11.5" text-anchor="middle" class="ga2-head-week">41</text>
+<g style="--ga2-topic:var(--fet)">
+<text x="420.00" y="84.72" font-size="12" text-anchor="end" class="ga2-name">Dating ultrasound</text>
+<rect x="639.33" y="72.40" width="373.33" height="16" class="ga2-ribbon ga2-recommended"></rect>
+<text x="646.33" y="84.72" font-size="12" text-anchor="start" class="ga2-inverse">Dating US: CRL&nbsp;— most accurate ≤ 13w6d</text>
+</g>
+<path d="M 212.00 90.30 H 2488.32" class="ga2-lane-rule"></path>
+<g style="--ga2-topic:var(--fet)">
+<text x="420.00" y="104.52" font-size="12" text-anchor="end" class="ga2-name">cfDNA (Panorama)</text>
+<path d="M 826.00 104.70 H 2366.00 m -8 -4.5 l 8 4.5 -8 4.5" class="ga2-cont"></path>
+<path d="M 826.00 99.70 V 109.70" class="ga2-cont"></path>
+<rect x="831.00" y="91.96" width="282.13" height="10.12" style="fill:var(--paper)"></rect><text x="833.00" y="100.70" font-size="11.5" text-anchor="start" class="ga2-above">cfDNA: offer to all&nbsp;· from 10w0d; no upper GA limit</text>
+<rect x="1484.33" y="91.96" width="40.57" height="10.12" style="fill:var(--paper)"></rect><text x="1486.33" y="100.70" font-size="11.5" text-anchor="start" class="ga2-above">cfDNA</text>
+<rect x="1904.33" y="91.96" width="40.57" height="10.12" style="fill:var(--paper)"></rect><text x="1906.33" y="100.70" font-size="11.5" text-anchor="start" class="ga2-above">cfDNA</text>
+</g>
+<path d="M 212.00 110.10 H 2488.32" class="ga2-lane-rule"></path>
+<g style="--ga2-topic:var(--fet)">
+<text x="420.00" y="124.32" font-size="12" text-anchor="end" class="ga2-name">Diagnostic testing</text>
+<rect x="826.00" y="112.00" width="186.67" height="16.00" class="ga2-ribbon ga2-selected" style="fill:color-mix(in srgb,var(--fet) 16%,white);stroke:none"></rect><path d="M 826.00 115.87 L 829.87 112.00 M 826.00 124.35 L 838.35 112.00 M 830.84 128.00 L 846.84 112.00 M 839.32 128.00 L 855.32 112.00 M 847.81 128.00 L 863.81 112.00 M 856.29 128.00 L 872.29 112.00 M 864.78 128.00 L 880.78 112.00 M 873.26 128.00 L 889.26 112.00 M 881.75 128.00 L 897.75 112.00 M 890.23 128.00 L 906.23 112.00 M 898.72 128.00 L 914.72 112.00 M 907.20 128.00 L 923.20 112.00 M 915.69 128.00 L 931.69 112.00 M 924.17 128.00 L 940.17 112.00 M 932.66 128.00 L 948.66 112.00 M 941.15 128.00 L 957.15 112.00 M 949.63 128.00 L 965.63 112.00 M 958.12 128.00 L 974.12 112.00 M 966.60 128.00 L 982.60 112.00 M 975.09 128.00 L 991.09 112.00 M 983.57 128.00 L 999.57 112.00 M 992.06 128.00 L 1008.06 112.00 M 1000.54 128.00 L 1012.67 115.88 M 1009.03 128.00 L 1012.67 124.36" fill="none" stroke="var(--fet)" stroke-width="1"></path><rect x="826.00" y="112.00" width="186.67" height="16.00" class="ga2-ribbon ga2-selected" style="fill:none"></rect>
+<rect x="831.00" y="115.20" width="84.03" height="10.56" style="fill:var(--paper)"></rect><text x="833.00" y="124.32" font-size="12" text-anchor="start" class="">CVS 10–13&nbsp;wk</text>
+<path d="M 1059.33 124.50 H 2366.00 m -8 -4.5 l 8 4.5 -8 4.5" class="ga2-cont"></path>
+<path d="M 1059.33 119.50 V 129.50" class="ga2-cont"></path>
+<rect x="1064.33" y="111.76" width="134.09" height="10.12" style="fill:var(--paper)"></rect><text x="1066.33" y="120.50" font-size="11.5" text-anchor="start" class="ga2-above">amniocentesis ≥ 15w0d</text>
+<rect x="1484.33" y="111.76" width="85.04" height="10.12" style="fill:var(--paper)"></rect><text x="1486.33" y="120.50" font-size="11.5" text-anchor="start" class="ga2-above">amniocentesis</text>
+<rect x="1904.33" y="111.76" width="85.04" height="10.12" style="fill:var(--paper)"></rect><text x="1906.33" y="120.50" font-size="11.5" text-anchor="start" class="ga2-above">amniocentesis</text>
+</g>
+<path d="M 212.00 129.90 H 2488.32" class="ga2-lane-rule"></path>
+<g style="--ga2-topic:var(--fet)">
+<text x="420.00" y="144.12" font-size="12" text-anchor="end" class="ga2-name">NT&nbsp;· quad screen</text>
+<rect x="872.67" y="131.80" width="140.00" height="16" class="ga2-ribbon ga2-recommended"></rect>
+<text x="879.67" y="144.12" font-size="12" text-anchor="start" class="ga2-inverse">NT 11w0d–13w6d</text>
+<rect x="1059.33" y="131.80" width="373.33" height="16" class="ga2-ribbon ga2-recommended"></rect>
+<text x="1066.33" y="144.12" font-size="12" text-anchor="start" class="ga2-inverse">quad 15w0d–22w6d</text>
+</g>
+<path d="M 212.00 149.70 H 2488.32" class="ga2-lane-rule"></path>
+<g style="--ga2-topic:var(--ptl)">
+<text x="420.00" y="163.92" font-size="12" text-anchor="end" class="ga2-name">Cervical length</text>
+<rect x="1106.00" y="151.60" width="380.00" height="16.00" class="ga2-ribbon ga2-selected" style="fill:color-mix(in srgb,var(--ptl) 16%,white);stroke:none"></rect><path d="M 1106.00 158.31 L 1112.71 151.60 M 1106.00 166.79 L 1121.19 151.60 M 1113.68 167.60 L 1129.68 151.60 M 1122.16 167.60 L 1138.16 151.60 M 1130.65 167.60 L 1146.65 151.60 M 1139.13 167.60 L 1155.13 151.60 M 1147.62 167.60 L 1163.62 151.60 M 1156.10 167.60 L 1172.10 151.60 M 1164.59 167.60 L 1180.59 151.60 M 1173.07 167.60 L 1189.07 151.60 M 1181.56 167.60 L 1197.56 151.60 M 1190.05 167.60 L 1206.05 151.60 M 1198.53 167.60 L 1214.53 151.60 M 1207.02 167.60 L 1223.02 151.60 M 1215.50 167.60 L 1231.50 151.60 M 1223.99 167.60 L 1239.99 151.60 M 1232.47 167.60 L 1248.47 151.60 M 1240.96 167.60 L 1256.96 151.60 M 1249.44 167.60 L 1265.44 151.60 M 1257.93 167.60 L 1273.93 151.60 M 1266.41 167.60 L 1282.41 151.60 M 1274.90 167.60 L 1290.90 151.60 M 1283.38 167.60 L 1299.38 151.60 M 1291.87 167.60 L 1307.87 151.60 M 1300.35 167.60 L 1316.35 151.60 M 1308.84 167.60 L 1324.84 151.60 M 1317.32 167.60 L 1333.32 151.60 M 1325.81 167.60 L 1341.81 151.60 M 1334.29 167.60 L 1350.29 151.60 M 1342.78 167.60 L 1358.78 151.60 M 1351.27 167.60 L 1367.27 151.60 M 1359.75 167.60 L 1375.75 151.60 M 1368.24 167.60 L 1384.24 151.60 M 1376.72 167.60 L 1392.72 151.60 M 1385.21 167.60 L 1401.21 151.60 M 1393.69 167.60 L 1409.69 151.60 M 1402.18 167.60 L 1418.18 151.60 M 1410.66 167.60 L 1426.66 151.60 M 1419.15 167.60 L 1435.15 151.60 M 1427.63 167.60 L 1443.63 151.60 M 1436.12 167.60 L 1452.12 151.60 M 1444.60 167.60 L 1460.60 151.60 M 1453.09 167.60 L 1469.09 151.60 M 1461.57 167.60 L 1477.57 151.60 M 1470.06 167.60 L 1486.00 151.66 M 1478.54 167.60 L 1486.00 160.14" fill="none" stroke="var(--ptl)" stroke-width="1"></path><rect x="1106.00" y="151.60" width="380.00" height="16.00" class="ga2-ribbon ga2-selected" style="fill:none"></rect>
+<rect x="1111.00" y="154.80" width="325.44" height="10.56" style="fill:var(--paper)"></rect><text x="1113.00" y="163.92" font-size="12" text-anchor="start" class="">serial TVCL after prior spontaneous PTB 16w0d–24w0d</text>
+</g>
+<path d="M 212.00 169.50 H 2488.32" class="ga2-lane-rule"></path>
+<g style="--ga2-topic:var(--fet)">
+<text x="420.00" y="183.72" font-size="12" text-anchor="end" class="ga2-name">Anatomy ultrasound</text>
+<rect x="1199.33" y="171.40" width="233.33" height="16" class="ga2-ribbon ga2-recommended"></rect>
+<text x="1206.33" y="183.72" font-size="12" text-anchor="start" class="ga2-inverse">Anatomy US 18w0d–22w6d</text>
+</g>
+<rect x="212" y="189.30000000000004" width="2276.32" height="16.5" class="ga2-group-band" style="fill:#EAEAEA"></rect>
+<text x="222.00" y="202.30" font-size="14" text-anchor="start" class="ga2-name">Labs</text>
+<text x="1012.67" y="201.70" font-size="11.5" text-anchor="middle" class="ga2-head-week">14</text>
+<text x="1292.67" y="201.70" font-size="11.5" text-anchor="middle" class="ga2-head-week">20</text>
+<text x="1479.33" y="201.70" font-size="11.5" text-anchor="middle" class="ga2-head-week">24</text>
+<text x="1666.00" y="201.70" font-size="11.5" text-anchor="middle" class="ga2-head-week">28</text>
+<text x="1852.67" y="201.70" font-size="11.5" text-anchor="middle" class="ga2-head-week">32</text>
+<text x="1946.00" y="201.70" font-size="11.5" text-anchor="middle" class="ga2-head-week">34</text>
+<text x="2039.33" y="201.70" font-size="11.5" text-anchor="middle" class="ga2-head-week">36</text>
+<text x="2086.00" y="201.70" font-size="11.5" text-anchor="middle" class="ga2-head-week">37</text>
+<text x="2179.33" y="201.70" font-size="11.5" text-anchor="middle" class="ga2-head-week">39</text>
+<text x="2272.67" y="201.70" font-size="11.5" text-anchor="middle" class="ga2-head-week">41</text>
+<g style="--ga2-topic:var(--wf)">
+<text x="420.00" y="220.02" font-size="12" text-anchor="end" class="ga2-name">First-visit labs</text>
+<path d="M 446.00 209.20 l 6.5 6.5 -6.5 6.5 -6.5 -6.5 z" class="ga2-evt"></path>
+<text x="457.00" y="220.02" font-size="12" text-anchor="start" class="">First-visit labs: full panel</text><rect x="605.78" y="209.22" width="13.94" height="13.44" rx="2" fill="var(--paper)" stroke="var(--ink)" stroke-width="1"></rect><text x="612.75" y="220.02" font-size="12" text-anchor="middle" class="ga2-name">B</text><text x="624.72" y="220.02" font-size="12" text-anchor="start" class="">· early diabetes screening if risk factors</text><rect x="860.11" y="209.22" width="14.67" height="13.44" rx="2" fill="var(--paper)" stroke="var(--ink)" stroke-width="1"></rect><text x="867.44" y="220.02" font-size="12" text-anchor="middle" class="ga2-name">D</text>
+</g>
+<path d="M 212.00 225.60 H 2488.32" class="ga2-lane-rule"></path>
+<g style="--ga2-topic:var(--inf)">
+<text x="420.00" y="239.82" font-size="12" text-anchor="end" class="ga2-name">Syphilis (ACOG: all)</text>
+<path d="M 446.00 229.00 l 6.5 6.5 -6.5 6.5 -6.5 -6.5 z" class="ga2-evt"></path>
+<text x="457.00" y="239.82" font-size="12" text-anchor="start" class="">syphilis</text>
+<path d="M 1666.00 229.00 l 6.5 6.5 -6.5 6.5 -6.5 -6.5 z" class="ga2-pt"></path>
+<rect x="1675.00" y="230.70" width="86.61" height="10.56" style="fill:var(--paper)"></rect><text x="1677.00" y="239.82" font-size="12" text-anchor="start" class="">syphilis 28&nbsp;wk</text>
+<path d="M 2396.00 229.00 l 6.5 6.5 -6.5 6.5 -6.5 -6.5 z" class="ga2-evt"></path>
+<text x="2407.00" y="239.82" font-size="12" text-anchor="start" class="">syphilis</text>
+</g>
+<path d="M 212.00 245.40 H 2488.32" class="ga2-lane-rule"></path>
+<g style="--ga2-topic:var(--met)">
+<text x="420.00" y="259.62" font-size="12" text-anchor="end" class="ga2-name">GDM screen&nbsp;· CBC</text>
+<rect x="1479.33" y="247.30" width="233.33" height="16" class="ga2-ribbon ga2-recommended"></rect>
+<text x="1486.33" y="259.62" font-size="12" text-anchor="start" class="ga2-inverse">GDM screen&nbsp;· CBC 24w0d–28w6d</text>
+</g>
+<path d="M 212.00 265.20 H 2488.32" class="ga2-lane-rule"></path>
+<g style="--ga2-topic:var(--wf)">
+<text x="420.00" y="279.42" font-size="12" text-anchor="end" class="ga2-name">Rh D-negative</text>
+<path d="M 1666.00 268.60 l 6.5 6.5 -6.5 6.5 -6.5 -6.5 z" class="ga2-pt"></path>
+<rect x="1675.00" y="270.30" width="283.93" height="10.56" style="fill:var(--paper)"></rect><text x="1677.00" y="279.42" font-size="12" text-anchor="start" class="">Rh D-negative: antibody screen + RhIG 300&nbsp;mcg</text>
+</g>
+<path d="M 212.00 285.00 H 2488.32" class="ga2-lane-rule"></path>
+<g style="--ga2-topic:var(--inf)">
+<text x="420.00" y="299.22" font-size="12" text-anchor="end" class="ga2-name">HIV&nbsp;· GC/CT retest</text>
+<rect x="1666.00" y="286.90" width="700.00" height="16.00" class="ga2-ribbon ga2-selected" style="fill:color-mix(in srgb,var(--inf) 16%,white);stroke:none"></rect><path d="M 1666.00 294.10 L 1673.20 286.90 M 1666.00 302.59 L 1681.69 286.90 M 1674.17 302.90 L 1690.17 286.90 M 1682.66 302.90 L 1698.66 286.90 M 1691.14 302.90 L 1707.14 286.90 M 1699.63 302.90 L 1715.63 286.90 M 1708.11 302.90 L 1724.11 286.90 M 1716.60 302.90 L 1732.60 286.90 M 1725.08 302.90 L 1741.08 286.90 M 1733.57 302.90 L 1749.57 286.90 M 1742.05 302.90 L 1758.05 286.90 M 1750.54 302.90 L 1766.54 286.90 M 1759.02 302.90 L 1775.02 286.90 M 1767.51 302.90 L 1783.51 286.90 M 1775.99 302.90 L 1791.99 286.90 M 1784.48 302.90 L 1800.48 286.90 M 1792.96 302.90 L 1808.96 286.90 M 1801.45 302.90 L 1817.45 286.90 M 1809.94 302.90 L 1825.94 286.90 M 1818.42 302.90 L 1834.42 286.90 M 1826.91 302.90 L 1842.91 286.90 M 1835.39 302.90 L 1851.39 286.90 M 1843.88 302.90 L 1859.88 286.90 M 1852.36 302.90 L 1868.36 286.90 M 1860.85 302.90 L 1876.85 286.90 M 1869.33 302.90 L 1885.33 286.90 M 1877.82 302.90 L 1893.82 286.90 M 1886.30 302.90 L 1902.30 286.90 M 1894.79 302.90 L 1910.79 286.90 M 1903.27 302.90 L 1919.27 286.90 M 1911.76 302.90 L 1927.76 286.90 M 1920.24 302.90 L 1936.24 286.90 M 1928.73 302.90 L 1944.73 286.90 M 1937.21 302.90 L 1953.21 286.90 M 1945.70 302.90 L 1961.70 286.90 M 1954.18 302.90 L 1970.18 286.90 M 1962.67 302.90 L 1978.67 286.90 M 1971.16 302.90 L 1987.16 286.90 M 1979.64 302.90 L 1995.64 286.90 M 1988.13 302.90 L 2004.13 286.90 M 1996.61 302.90 L 2012.61 286.90 M 2005.10 302.90 L 2021.10 286.90 M 2013.58 302.90 L 2029.58 286.90 M 2022.07 302.90 L 2038.07 286.90 M 2030.55 302.90 L 2046.55 286.90 M 2039.04 302.90 L 2055.04 286.90 M 2047.52 302.90 L 2063.52 286.90 M 2056.01 302.90 L 2072.01 286.90 M 2064.49 302.90 L 2080.49 286.90 M 2072.98 302.90 L 2088.98 286.90 M 2081.46 302.90 L 2097.46 286.90 M 2089.95 302.90 L 2105.95 286.90 M 2098.43 302.90 L 2114.43 286.90 M 2106.92 302.90 L 2122.92 286.90 M 2115.41 302.90 L 2131.41 286.90 M 2123.89 302.90 L 2139.89 286.90 M 2132.38 302.90 L 2148.38 286.90 M 2140.86 302.90 L 2156.86 286.90 M 2149.35 302.90 L 2165.35 286.90 M 2157.83 302.90 L 2173.83 286.90 M 2166.32 302.90 L 2182.32 286.90 M 2174.80 302.90 L 2190.80 286.90 M 2183.29 302.90 L 2199.29 286.90 M 2191.77 302.90 L 2207.77 286.90 M 2200.26 302.90 L 2216.26 286.90 M 2208.74 302.90 L 2224.74 286.90 M 2217.23 302.90 L 2233.23 286.90 M 2225.71 302.90 L 2241.71 286.90 M 2234.20 302.90 L 2250.20 286.90 M 2242.68 302.90 L 2258.68 286.90 M 2251.17 302.90 L 2267.17 286.90 M 2259.65 302.90 L 2275.65 286.90 M 2268.14 302.90 L 2284.14 286.90 M 2276.63 302.90 L 2292.63 286.90 M 2285.11 302.90 L 2301.11 286.90 M 2293.60 302.90 L 2309.60 286.90 M 2302.08 302.90 L 2318.08 286.90 M 2310.57 302.90 L 2326.57 286.90 M 2319.05 302.90 L 2335.05 286.90 M 2327.54 302.90 L 2343.54 286.90 M 2336.02 302.90 L 2352.02 286.90 M 2344.51 302.90 L 2360.51 286.90 M 2352.99 302.90 L 2366.00 289.89 M 2361.48 302.90 L 2366.00 298.38" fill="none" stroke="var(--inf)" stroke-width="1"></path><rect x="1666.00" y="286.90" width="700.00" height="16.00" class="ga2-ribbon ga2-selected" style="fill:none"></rect>
+<rect x="1671.00" y="290.10" width="353.93" height="10.56" style="fill:var(--paper)"></rect><text x="1673.00" y="299.22" font-size="12" text-anchor="start" class="">3rd trimester, if at risk: HIV (&lt; 36&nbsp;wk)&nbsp;· GC/CT (also if &lt; 25 y)</text>
+</g>
+<path d="M 212.00 304.80 H 2488.32" class="ga2-lane-rule"></path>
+<g style="--ga2-topic:var(--inf)">
+<text x="420.00" y="319.02" font-size="12" text-anchor="end" class="ga2-name">GBS culture</text>
+<rect x="2039.33" y="306.70" width="93.33" height="16" class="ga2-ribbon ga2-recommended"></rect>
+<path d="M 2132.67 314.70 H 2139.67" class="ga2-leader"></path>
+<rect x="2141.67" y="309.90" width="162.24" height="10.56" style="fill:var(--paper)"></rect><text x="2143.67" y="319.02" font-size="12" text-anchor="start" class="">GBS culture 36w0d–37w6d</text>
+</g>
+<rect x="212" y="324.6000000000001" width="2276.32" height="16.5" class="ga2-group-band" style="fill:#EAEAEA"></rect>
+<text x="222.00" y="337.60" font-size="14" text-anchor="start" class="ga2-name">Prevention</text>
+<text x="1012.67" y="337.00" font-size="11.5" text-anchor="middle" class="ga2-head-week">14</text>
+<text x="1292.67" y="337.00" font-size="11.5" text-anchor="middle" class="ga2-head-week">20</text>
+<text x="1479.33" y="337.00" font-size="11.5" text-anchor="middle" class="ga2-head-week">24</text>
+<text x="1666.00" y="337.00" font-size="11.5" text-anchor="middle" class="ga2-head-week">28</text>
+<text x="1852.67" y="337.00" font-size="11.5" text-anchor="middle" class="ga2-head-week">32</text>
+<text x="1946.00" y="337.00" font-size="11.5" text-anchor="middle" class="ga2-head-week">34</text>
+<text x="2039.33" y="337.00" font-size="11.5" text-anchor="middle" class="ga2-head-week">36</text>
+<text x="2086.00" y="337.00" font-size="11.5" text-anchor="middle" class="ga2-head-week">37</text>
+<text x="2179.33" y="337.00" font-size="11.5" text-anchor="middle" class="ga2-head-week">39</text>
+<text x="2272.67" y="337.00" font-size="11.5" text-anchor="middle" class="ga2-head-week">41</text>
+<g style="--ga2-topic:var(--inf)">
+<text x="420.00" y="355.32" font-size="12" text-anchor="end" class="ga2-name">Influenza&nbsp;· COVID-19</text>
+<path d="M 546.00 355.50 H 2366.00 m -8 -4.5 l 8 4.5 -8 4.5" class="ga2-cont"></path>
+<path d="M 554.00 351.00 l -8 4.5 8 4.5" class="ga2-cont"></path>
+<rect x="556.00" y="342.76" width="518.80" height="10.12" style="fill:var(--paper)"></rect><text x="558.00" y="351.50" font-size="11.5" text-anchor="start" class="ga2-above">influenza any trimester in season&nbsp;· COVID-19: ACOG recommends; check current CDC status</text>
+<rect x="1484.33" y="342.76" width="119.71" height="10.12" style="fill:var(--paper)"></rect><text x="1486.33" y="351.50" font-size="11.5" text-anchor="start" class="ga2-above">influenza&nbsp;· COVID-19</text>
+<rect x="1904.33" y="342.76" width="119.71" height="10.12" style="fill:var(--paper)"></rect><text x="1906.33" y="351.50" font-size="11.5" text-anchor="start" class="ga2-above">influenza&nbsp;· COVID-19</text>
+</g>
+<path d="M 212.00 360.90 H 2488.32" class="ga2-lane-rule"></path>
+<g style="--ga2-topic:var(--htn)">
+<text x="420.00" y="375.12" font-size="12" text-anchor="end" class="ga2-name">Low-dose aspirin 162&nbsp;mg</text>
+<rect x="919.33" y="362.80" width="186.67" height="16" class="ga2-ribbon ga2-recommended"></rect>
+<text x="926.33" y="375.12" font-size="12" text-anchor="start" class="ga2-inverse">aspirin: start (ideal &lt; 16)</text>
+<rect x="1106.00" y="362.80" width="560.00" height="16" class="ga2-ribbon ga2-consider"></rect>
+<text x="1113.00" y="375.12" font-size="12" text-anchor="start" class="">aspirin 162&nbsp;mg, late start: by 28&nbsp;wk</text>
+<path d="M 1666.00 375.30 H 2412.00 m -8 -4.5 l 8 4.5 -8 4.5" class="ga2-cont"></path>
+<path d="M 1666.00 370.30 V 380.30" class="ga2-cont"></path>
+<rect x="1671.00" y="362.56" width="158.70" height="10.12" style="fill:var(--paper)"></rect><text x="1673.00" y="371.30" font-size="11.5" text-anchor="start" class="ga2-above">aspirin: continue to delivery</text>
+<rect x="2044.33" y="362.56" width="41.72" height="10.12" style="fill:var(--paper)"></rect><text x="2046.33" y="371.30" font-size="11.5" text-anchor="start" class="ga2-above">aspirin</text>
+</g>
+<path d="M 212.00 380.70 H 2488.32" class="ga2-lane-rule"></path>
+<g style="--ga2-topic:var(--inf)">
+<text x="420.00" y="394.92" font-size="12" text-anchor="end" class="ga2-name">Tdap</text>
+<rect x="1619.33" y="382.60" width="466.67" height="16" class="ga2-ribbon ga2-recommended"></rect>
+<text x="1626.33" y="394.92" font-size="12" text-anchor="start" class="ga2-inverse">Tdap each pregnancy&nbsp;· early in 27–36&nbsp;wk</text>
+</g>
+<path d="M 212.00 400.50 H 2488.32" class="ga2-lane-rule"></path>
+<g style="--ga2-topic:var(--inf)">
+<text x="420.00" y="414.72" font-size="12" text-anchor="end" class="ga2-name">RSV (Abrysvo)</text>
+<rect x="1852.67" y="402.40" width="233.33" height="16" class="ga2-ribbon ga2-recommended"></rect>
+<text x="1859.67" y="414.72" font-size="12" text-anchor="start" class="ga2-inverse">RSV (Abrysvo) 32w0d–36w6d</text>
+<rect x="1671.00" y="420.98" width="761.98" height="10.12" style="fill:var(--paper)"></rect><text x="1673.00" y="429.72" font-size="11.5" text-anchor="start" class="">RSV: Sep 1–Mar 1 (ACOG/SMFM 2026; CDC: Sep–Jan)&nbsp;· dose in a prior pregnancy or birth planned &lt; 2&nbsp;wk → no dose; infant RSV antibody</text>
+</g>
+<rect x="212" y="433.3000000000001" width="2276.32" height="16.5" class="ga2-group-band" style="fill:#EAEAEA"></rect>
+<text x="222.00" y="446.30" font-size="14" text-anchor="start" class="ga2-name">Term</text>
+<text x="1012.67" y="445.70" font-size="11.5" text-anchor="middle" class="ga2-head-week">14</text>
+<text x="1292.67" y="445.70" font-size="11.5" text-anchor="middle" class="ga2-head-week">20</text>
+<text x="1479.33" y="445.70" font-size="11.5" text-anchor="middle" class="ga2-head-week">24</text>
+<text x="1666.00" y="445.70" font-size="11.5" text-anchor="middle" class="ga2-head-week">28</text>
+<text x="1852.67" y="445.70" font-size="11.5" text-anchor="middle" class="ga2-head-week">32</text>
+<text x="1946.00" y="445.70" font-size="11.5" text-anchor="middle" class="ga2-head-week">34</text>
+<text x="2039.33" y="445.70" font-size="11.5" text-anchor="middle" class="ga2-head-week">36</text>
+<text x="2086.00" y="445.70" font-size="11.5" text-anchor="middle" class="ga2-head-week">37</text>
+<text x="2179.33" y="445.70" font-size="11.5" text-anchor="middle" class="ga2-head-week">39</text>
+<text x="2272.67" y="445.70" font-size="11.5" text-anchor="middle" class="ga2-head-week">41</text>
+<g style="--ga2-topic:var(--lab)">
+<text x="420.00" y="464.02" font-size="12" text-anchor="end" class="ga2-name">Elective induction</text>
+<path d="M 2179.33 453.70 V 465.70 H 2212.67 V 453.70" class="ga2-bracket"></path>
+<rect x="1809.51" y="454.90" width="364.83" height="10.56" style="fill:var(--paper)"></rect><text x="2172.33" y="464.02" font-size="12" text-anchor="end" class="">elective induction, low-risk nullipara: 39w0d–39w4d (ARRIVE)</text>
+</g>
+<path d="M 212.00 469.60 H 2488.32" class="ga2-lane-rule"></path>
+<g style="--ga2-topic:var(--lab)">
+<text x="420.00" y="483.82" font-size="12" text-anchor="end" class="ga2-name">Late / post-term</text>
+<path d="M 2272.67 473.50 V 485.50 H 2366.00 V 473.50" class="ga2-bracket"></path>
+<rect x="1829.12" y="474.70" width="438.54" height="10.56" style="fill:var(--paper)"></rect><text x="2265.67" y="483.82" font-size="12" text-anchor="end" class="">late / post-term, from 41w0d: testing 1–2×/wk, consider IOL&nbsp;· IOL by 42w6d</text>
+</g>
+</svg></figure>
+<div class="rd-only wk7" data-keep="">
+<h3>Screening &amp; diagnosis</h3>
+<div class="gr c-fet"><div class="gn"><b>Dating ultrasound</b></div><div class="gc" data-g="1"><b>CRL&nbsp;— most accurate ≤ 13w6d</b></div></div>
+<div class="gr c-fet"><div class="gn"><b>cfDNA (Panorama)</b></div><div class="gc" data-g="1 2 3 4 5"><b>Offer to all</b>&nbsp;· from 10w0d; no upper GA limit</div></div>
+<div class="gr c-fet"><div class="gn"><b>Diagnostic testing</b></div><div class="gc" data-g="1"><b>CVS 10–13&nbsp;wk</b> (option)</div><div class="gc" data-g="2 3 4 5"><b>Amniocentesis ≥ 15w0d</b></div></div>
+<div class="gr c-fet"><div class="gn"><b>NT&nbsp;· quad screen</b></div><div class="gc" data-g="1"><b>NT 11w0d–13w6d</b></div><div class="gc" data-g="2"><b>Quad 15w0d–22w6d</b></div></div>
+<div class="gr c-ptl"><div class="gn"><b>Cervical length</b></div><div class="gc" data-g="2 3"><b>After prior spontaneous PTB: serial TVCL 16w0d–24w0d</b></div></div>
+<div class="gr c-fet"><div class="gn"><b>Anatomy ultrasound</b></div><div class="gc" data-g="2"><b>18w0d–22w6d</b></div></div>
+<h3>Labs</h3>
+<div class="gr c-wf"><div class="gn"><b>First-visit labs</b></div><div class="gc" data-g="1 2 3 4 5"><b>At 1st visit:</b> full panel <a href="#p-B" class="xlink"><span class="xref here">B</span></a>&nbsp;· early diabetes screening if risk factors <a href="#p-D" class="xlink"><span class="xref here">D</span></a></div></div>
+<div class="gr c-inf"><div class="gn"><b>Syphilis (ACOG: all)</b></div><div class="gc" data-g="1 2 3 4 5"><b>At 1st visit</b></div><div class="gc" data-g="4"><b>28&nbsp;wk</b></div><div class="gc" data-g="1 2 3 4 5"><b>At delivery</b></div></div>
+<div class="gr c-met"><div class="gn"><b>GDM screen&nbsp;· CBC</b></div><div class="gc" data-g="3 4"><b>24w0d–28w6d</b></div></div>
+<div class="gr c-wf"><div class="gn"><b>Rh D-negative</b></div><div class="gc" data-g="4"><b>28&nbsp;wk:</b> antibody screen + RhIG 300&nbsp;mcg</div></div>
+<div class="gr c-inf"><div class="gn"><b>HIV&nbsp;· GC/CT retest</b></div><div class="gc" data-g="4 5"><b>3rd trimester, if at risk:</b> HIV (&lt; 36&nbsp;wk)&nbsp;· GC/CT (also if &lt; 25 y)</div></div>
+<div class="gr c-inf"><div class="gn"><b>GBS culture</b></div><div class="gc" data-g="5"><b>36w0d–37w6d</b></div></div>
+<h3>Prevention</h3>
+<div class="gr c-inf"><div class="gn"><b>Influenza&nbsp;· COVID-19</b></div><div class="gc" data-g="1 2 3 4 5"><b>Influenza</b> any trimester in season&nbsp;· <b>COVID-19:</b> ACOG recommends; check current CDC status</div></div>
+<div class="gr c-htn"><div class="gn"><b>Low-dose aspirin 162&nbsp;mg</b></div><div class="gc" data-g="1 2"><b>Start 12&nbsp;wk on</b> (ideal &lt; 16) if at risk <a href="#p-E" class="xlink"><span class="xref here">E</span></a></div><div class="gc" data-g="2 3"><b>Late start:</b> by 28&nbsp;wk, if at risk <a href="#p-E" class="xlink"><span class="xref here">E</span></a></div><div class="gc" data-g="4 5"><b>Continue to delivery</b></div></div>
+<div class="gr c-inf"><div class="gn"><b>Tdap</b></div><div class="gc" data-g="3 4 5"><b>Each pregnancy</b>&nbsp;· early in 27–36&nbsp;wk</div></div>
+<div class="gr c-inf"><div class="gn"><b>RSV (Abrysvo)</b></div><div class="gc" data-g="4 5"><b>32w0d–36w6d</b>&nbsp;· Sep 1–Mar 1 (ACOG/SMFM 2026; CDC: Sep–Jan). Dose in a prior pregnancy or birth planned &lt; 2&nbsp;wk → no dose; infant RSV antibody</div></div>
+<h3>Term</h3>
+<div class="gr c-lab"><div class="gn"><b>Elective induction</b></div><div class="gc" data-g="5"><b>Low-risk nullipara: 39w0d–39w4d</b> (ARRIVE)</div></div>
+<div class="gr c-lab"><div class="gn"><b>Late / post-term</b></div><div class="gc" data-g="5"><b>From 41w0d:</b> testing 1–2×/wk, consider IOL&nbsp;· <b>IOL by 42w6d</b></div></div>
+</div>
+<!--/TL-->
+  </section><p class="rerr"><a class="" href="../report.html#07/A">Report an error in 7 · A</a></p></div></div><div class="rp c-wf" data-t="First visit" data-id="B"><button class="rsum" type="button" aria-controls="s-B" aria-expanded="false"><b>B</b><span><strong>First visit</strong><em>All: CBC, ABO/Rh + antibody, rubella, varicella, HBsAg, HIV, HCV, urine culture, syphilis (again at 28 wk, delivery)</em></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 10l6 6 6-6"></path></svg></button><button class="rshut" type="button" aria-controls="s-B" aria-label="Close B, First visit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 14l6-6 6 6"></path></svg></button><div class="rbody" id="s-B"><section class="block c-wf" id="p-B"><div class="band in"><div class="lt">B</div><h2>First visit</h2><div class="src">ACOG PB 181&nbsp;· PB 233&nbsp;· CDC 2021/2023&nbsp;· ACOG PAs 2021–2025</div></div>
+        <table class="tb fv"><tbody>
+          <tr><td>CBC</td><td>1st trimester and 24–28&nbsp;wk. Anemia: Hct &lt; 33% (1st/3rd), &lt; 32% (2nd trimester)</td></tr>
+          <tr><td>ABO/Rh, antibody</td><td>1st visit; repeat at 28&nbsp;wk if Rh−. Antibody → identify; anti-D passive vs immune; blood bank + MFM <a href="27.html#p-E" class="xlink"><span class="xref">27&nbsp;· E</span></a></td></tr>
+          <tr><td>Hemoglobinopathy</td><td>Offer to <b>all</b> (not by ethnicity) if no prior result</td></tr>
+          <tr><td>Rubella, varicella</td><td>Immunity; live vaccines postpartum only</td></tr>
+          <tr><td>HBsAg</td><td><b>Every pregnancy</b>; triple panel if never screened</td></tr>
+          <tr><td>HIV</td><td>Opt-out; repeat in 3rd trimester (&lt; 36&nbsp;wk) if at risk</td></tr>
+          <tr><td>Syphilis</td><td><b>1st visit, 3rd trimester (28&nbsp;wk), delivery</b> (ACOG 2024; CDC 28&nbsp;wk if high risk) <a href="08.html#p-B" class="xlink"><span class="xref">8&nbsp;· B</span></a></td></tr>
+          <tr><td>HCV</td><td><b>Every pregnancy</b></td></tr>
+          <tr><td>GC/CT</td><td>&lt; 25 y or at risk; the same groups retest in 3rd trimester</td></tr>
+          <tr><td>Urine culture</td><td>Screen for asymptomatic bacteriuria <a href="08.html#p-A" class="xlink"><span class="xref">8&nbsp;· A</span></a></td></tr>
+          <tr><td>Pap / HPV</td><td>Only if due by routine interval</td></tr>
+          <tr><td>TSH</td><td>Only if symptoms or risk factors</td></tr>
+          <tr><td>Substance use</td><td>Screening&nbsp;· OUD care <a href="24.html#p-B" class="xlink"><span class="xref">24&nbsp;· B</span></a> <a href="24.html#p-D" class="xlink"><span class="xref">24&nbsp;· D</span></a></td></tr>
+        </tbody></table>
+        <h3 class="r">Genetic screening</h3>
+        <div class="gen"><p><b>cfDNA</b> <span class="brand" title="local test name">our test: Panorama</span> offered to all; no routine microdeletion screen. <b>Positive or no-call → genetic counseling, detailed US, offer CVS / amniocentesis</b> (a screen is not a diagnosis). Diagnostic testing is an option for everyone.</p>
+        <p><b>Carrier screening</b> <span class="brand" title="local test name">our test: Horizon</span> cystic fibrosis + SMA to all; fragile X by history.</p></div>
+        <div id="prenatal-rhig"><h3 class="r">Rh D-negative, no immune anti-D <a href="01.html#p-J" class="xlink"><span class="xref">1&nbsp;· J</span></a></h3>
+        <p>At 28&nbsp;wk: antibody screen and RhIG 300&nbsp;mcg. Newborn Rh+: RhIG again ≤ 72&nbsp;h after birth. &lt; 12w0d abortion or loss: ACOG suggests forgoing routine RhIG (SMFM disagrees) <a href="09.html#p-E" class="xlink"><span class="xref">9&nbsp;· E</span></a></p></div>
+      </section><p class="rerr"><a class="" href="../report.html#07/B">Report an error in 7 · B</a></p></div></div><div class="rp c-fet" data-t="Dating" data-id="C"><button class="rsum" type="button" aria-controls="s-C" aria-expanded="false"><b>C</b><span><strong>Dating</strong><em>Redate if US vs LMP: &gt; 5 d to 8w6d, &gt; 7 d to 15w6d, &gt; 10 d to 21w6d, &gt; 14 d to 27w6d, &gt; 21 d from 28w0d</em></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 10l6 6 6-6"></path></svg></button><button class="rshut" type="button" aria-controls="s-C" aria-label="Close C, Dating"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 14l6-6 6 6"></path></svg></button><div class="rbody" id="s-C"><section class="block c-fet" id="p-C"><div class="band in"><div class="lt">C</div><h2>Dating</h2><div class="src">ACOG CO 700&nbsp;· CO 688</div></div>
+        <table class="tb rv-tight rv-tight2"><thead><tr><th>GA by LMP</th><th>Measure</th><th class="v">Redate if US vs LMP differs by</th></tr></thead><tbody>
+          <tr><td>≤ 8w6d</td><td>CRL</td><td class="v">&gt; 5&nbsp;days</td></tr>
+          <tr><td>9w0d–13w6d</td><td>CRL</td><td class="v">&gt; 7&nbsp;days</td></tr>
+          <tr><td>14w0d–15w6d</td><td>BPD, HC, AC, FL</td><td class="v">&gt; 7&nbsp;days</td></tr>
+          <tr><td>16w0d–21w6d</td><td>BPD, HC, AC, FL</td><td class="v">&gt; 10&nbsp;days</td></tr>
+          <tr><td>22w0d–27w6d</td><td>BPD, HC, AC, FL</td><td class="v">&gt; 14&nbsp;days</td></tr>
+          <tr><td>≥ 28w0d</td><td>BPD, HC, AC, FL</td><td class="v">&gt; 21&nbsp;days</td></tr>
+        </tbody></table>
+        <p class="r7">Set the EDD once, from LMP + the first accurate US (table); later changes are rare. ART: use ART-derived GA. Redating ≥ 28&nbsp;wk can hide FGR.</p>
+        <p><b>No US confirming the EDD before 22w0d = suboptimally dated:</b> no elective delivery&nbsp;· consider testing from 39–40&nbsp;wk&nbsp;· deliver at 41&nbsp;wk.</p>
+      </section><p class="rerr"><a class="" href="../report.html#07/C">Report an error in 7 · C</a></p></div></div><div class="rp c-met" data-t="Diabetes screening" data-id="D"><button class="rsum" type="button" aria-controls="s-D" aria-expanded="false"><b>D</b><span><strong>Diabetes screening</strong><em>Everyone, 24w0d–28w6d: 50 g 1-h GCT; if positive, 100 g 3-h OGTT, positive if ≥ 2 values at or above cutoff</em></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 10l6 6 6-6"></path></svg></button><button class="rshut" type="button" aria-controls="s-D" aria-label="Close D, Diabetes screening"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 14l6-6 6 6"></path></svg></button><div class="rbody" id="s-D"><section class="block c-met" id="p-D"><div class="band in"><div class="lt">D</div><h2>Diabetes screening</h2><div class="src">ACOG PB 190 + CPU 2024&nbsp;· USPSTF 2021 <a href="12.html#p-C" class="xlink"><span class="xref">12&nbsp;· C</span></a></div></div>
+        <h3>First visit: screen for overt diabetes, not GDM</h3>
+        <table class="tb"><tbody>
+          <tr><td>Who</td><td>BMI ≥ 25 (≥ 23 Asian American) <b>plus</b> ≥ 1: first-degree relative with DM, prior GDM, prediabetes, high-risk ethnicity, HTN, CVD, HDL &lt; 35 or TG &gt; 250, PCOS, inactivity, acanthosis, age ≥ 35, HIV</td></tr>
+          <tr><td><span class="nw">Overt DM if</span></td><td><b>A1c ≥ 6.5%, FPG ≥ 126 or 75&nbsp;g 2-h ≥ 200</b>; confirm with a 2nd abnormal result unless hyperglycemia is unequivocal. Prediabetes still rescreens at 24–28&nbsp;wk</td></tr>
+        </tbody></table>
+        <h3 class="r">Everyone at 24w0d–28w6d <small>two-step preferred by ACOG; one-step acceptable</small></h3>
+        <p class="lb"><span class="rv-wrap"><b>Step 1&nbsp;· 50&nbsp;g 1-h GCT</b> positive at <b>≥</b> <span class="lfv s lun" data-local="gct_cutoff" title="Not set: ask attending">Not set: ask attending</span> mg/dL <span class="tag local">Local</span></span><span class="dim">ACOG: 130, 135 or 140</span></p>
+        <p>If Step 1 positive → <b>Step 2:</b> 100&nbsp;g 3-h OGTT. <span class="nw">Our lab uses <span class="lfv lun" data-local="ogtt_cutoffs" title="Not set: ask lab">Not set: ask lab</span> <span class="tag local">Local</span></span></p>
+        <table class="tb cut rv-tight"><thead><tr><th>Diagnostic test (mg/dL)</th><th class="v">Fasting</th><th class="v">1&nbsp;h</th><th class="v">2&nbsp;h</th><th class="v">3&nbsp;h</th><th style="padding-left:12pt">Positive if</th></tr></thead><tbody>
+          <tr><td>100&nbsp;g 3-h, Carpenter–Coustan</td><td class="v">95</td><td class="v">180</td><td class="v">155</td><td class="v">140</td><td style="padding-left:12pt">≥ 2 values at or above cutoff</td></tr>
+          <tr><td>100&nbsp;g 3-h, NDDG</td><td class="v">105</td><td class="v">190</td><td class="v">165</td><td class="v">145</td><td style="padding-left:12pt">≥ 2 values at or above cutoff</td></tr>
+          <tr><td>One-step: 75&nbsp;g 2-h, IADPSG</td><td class="v">92</td><td class="v">180</td><td class="v">153</td><td class="v">—</td><td style="padding-left:12pt">≥ 1 value at or above cutoff</td></tr>
+        </tbody></table>
+        <p><b>Postpartum:</b> 75&nbsp;g OGTT at 4–12&nbsp;wk (or before discharge).</p>
+      </section><p class="rerr"><a class="" href="../report.html#07/D">Report an error in 7 · D</a></p></div></div><div class="rp c-htn" data-t="Aspirin 162 mg" data-id="E"><button class="rsum" type="button" aria-controls="s-E" aria-expanded="false"><b>E</b><span><strong>Aspirin 162 mg</strong><em>Any 1 high-risk or &gt; 1 moderate-risk factor: aspirin 162 mg PO daily, start 12–28 wk (ideally &lt; 16), until delivery</em></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 10l6 6 6-6"></path></svg></button><button class="rshut" type="button" aria-controls="s-E" aria-label="Close E, Aspirin 162 mg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 14l6-6 6 6"></path></svg></button><div class="rbody" id="s-E"><section class="block c-htn" id="p-E"><div class="band in"><div class="lt">E</div><h2>Aspirin 162&nbsp;mg</h2><div class="src">Hospital protocol&nbsp;· ACOG/SMFM PA 2021&nbsp;· USPSTF 2021</div></div>
+        <p><b>162&nbsp;mg PO daily</b> <span class="tag local">Local</span> (hospital protocol; ACOG/USPSTF cite 81&nbsp;mg). <b>Start 12–28&nbsp;wk (ideally &lt; 16), until delivery.</b></p>
+        <div class="cs rk rv-stack"><div><h3>Any 1 high-risk factor</h3><p>Prior preeclampsia&nbsp;· multifetal&nbsp;· chronic HTN&nbsp;· type 1/2 DM&nbsp;· kidney disease&nbsp;· SLE / APS</p></div>
+        <div style="border-left: 0px; padding-left: 0px;"><h3>Or 2 or more moderate-risk factors</h3><p>Nulliparity&nbsp;· BMI &gt; 30&nbsp;· family hx preeclampsia&nbsp;· Black race&nbsp;· lower income&nbsp;· age ≥ 35&nbsp;· prior LBW/SGA or other adverse outcome&nbsp;· <span class="nw">&gt; 10-yr interval</span>&nbsp;· IVF. <i>Consider</i> either alone: Black race (proxy for racism), lower income</p></div></div>
+      </section><p class="rerr"><a class="" href="../report.html#07/E">Report an error in 7 · E</a></p></div></div><div class="rp c-ptl" data-t="Preterm birth prevention" data-id="F"><button class="rsum" type="button" aria-controls="s-F" aria-expanded="false"><b>F</b><span><strong>Preterm birth prevention</strong><em>Asymptomatic singleton, no prior PTB, TVCL ≤ 20 mm before 24w0d: vaginal progesterone; 17-OHPC no longer recommended</em></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 10l6 6 6-6"></path></svg></button><button class="rshut" type="button" aria-controls="s-F" aria-label="Close F, Preterm birth prevention"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 14l6-6 6 6"></path></svg></button><div class="rbody" id="s-F"><section class="block c-ptl" id="p-F"><div class="band in"><div class="lt">F</div><h2>Preterm birth prevention</h2><div class="src">ACOG PB 234&nbsp;· PA 2023&nbsp;· SMFM CS #70 (2024)</div></div>
+        <table class="tb rv-cards"><thead><tr><th>Singleton</th><th>Transvaginal cervical length (TVCL)</th><th>Do</th></tr></thead><tbody>
+          <tr><td data-x="0">Prior spontaneous PTB &lt; 37&nbsp;wk</td><td data-x="1" data-l="Transvaginal cervical length (TVCL)" class="rv-long"><div class="rv-cell">Serial, 16w0d–24w0d; if short →</div></td><td data-x="2" data-l="Do"><div class="rv-cell">Vaginal progesterone</div></td></tr>
+          <tr><td data-x="0">Prior sPTB &lt; 34&nbsp;wk</td><td data-x="1" data-l="Transvaginal cervical length (TVCL)" class="rv-long"><div class="rv-cell">&lt; 25&nbsp;mm before 24&nbsp;wk</div></td><td data-x="2" data-l="Do"><div class="rv-cell">Consider cerclage</div></td></tr>
+          <tr><td data-x="0">Asymptomatic, no prior PTB</td><td data-x="1" data-l="Transvaginal cervical length (TVCL)" class="rv-long"><div class="rv-cell">≤ 20&nbsp;mm before 24w0d</div></td><td data-x="2" data-l="Do"><div class="rv-cell"><b>Vaginal progesterone</b></div></td></tr>
+          <tr><td>Asymptomatic, no prior PTB</td><td style="font-weight:400" data-x="1" data-l="Transvaginal cervical length (TVCL)" class="rv-long"><div class="rv-cell">21–25&nbsp;mm before 24w0d</div></td><td data-x="2" data-l="Do"><div class="rv-cell">Consider vaginal progesterone (shared decision)</div></td></tr>
+        </tbody></table>
+        <p><b>17-OHPC no longer recommended</b> (Makena withdrawn 2023).</p>
+        <p><b>PPROM risk factors:</b> prior PPROM, short cervix, 2nd/3rd-trimester bleeding, low BMI, low SES, smoking, illicit drugs. PPROM care <a href="01.html#p-D" class="xlink"><span class="xref">1&nbsp;· D</span></a></p>
+      </section><p class="rerr"><a class="" href="../report.html#07/F">Report an error in 7 · F</a></p></div></div><div class="rp c-wf" data-t="Weight gain" data-id="G"><button class="rsum" type="button" aria-controls="s-G" aria-expanded="false"><b>G</b><span><strong>Weight gain</strong><em>Singleton total by BMI: &lt; 18.5, 28–40 lb; 18.5–24.9, 25–35 lb; 25.0–29.9, 15–25 lb; ≥ 30, 11–20 lb</em></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 10l6 6 6-6"></path></svg></button><button class="rshut" type="button" aria-controls="s-G" aria-label="Close G, Weight gain"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 14l6-6 6 6"></path></svg></button><div class="rbody" id="s-G"><section class="block c-wf" id="p-G"><div class="band in"><div class="lt">G</div><h2>Weight gain</h2><div class="src">IOM/NAM 2009</div></div>
+        <table class="tb rv-cards"><thead><tr><th>Prepregnancy BMI</th><th class="v">Singleton total (lb)</th><th class="v">2nd–3rd trimester (lb/wk)</th><th class="v">Twins total (lb)</th></tr></thead><tbody>
+          <tr><td data-x="0">&lt; 18.5</td><td class="v" data-x="1" data-l="Singleton total (lb)"><div class="rv-cell">28–40</div></td><td class="v" data-x="2" data-l="2nd–3rd trimester (lb/wk)"><div class="rv-cell">1.0–1.3</div></td><td class="v rv-none" data-x="3">—</td></tr>
+          <tr><td data-x="0">18.5–24.9</td><td class="v" data-x="1" data-l="Singleton total (lb)"><div class="rv-cell">25–35</div></td><td class="v" data-x="2" data-l="2nd–3rd trimester (lb/wk)"><div class="rv-cell">0.8–1.0</div></td><td class="v" data-x="3" data-l="Twins total (lb)"><div class="rv-cell">37–54</div></td></tr>
+          <tr><td data-x="0">25.0–29.9</td><td class="v" data-x="1" data-l="Singleton total (lb)"><div class="rv-cell">15–25</div></td><td class="v" data-x="2" data-l="2nd–3rd trimester (lb/wk)"><div class="rv-cell">0.5–0.7</div></td><td class="v" data-x="3" data-l="Twins total (lb)"><div class="rv-cell">31–50</div></td></tr>
+          <tr><td data-x="0">≥ 30</td><td class="v" data-x="1" data-l="Singleton total (lb)"><div class="rv-cell">11–20</div></td><td class="v" data-x="2" data-l="2nd–3rd trimester (lb/wk)"><div class="rv-cell">0.4–0.6</div></td><td class="v" data-x="3" data-l="Twins total (lb)"><div class="rv-cell">25–42</div></td></tr>
+        </tbody></table>
+      </section><p class="rerr"><a class="" href="../report.html#07/G">Report an error in 7 · G</a></p></div></div><div class="rp c-wf" data-t="Testing and delivery by diagnosis" data-id="H"><button class="rsum" type="button" aria-controls="s-H" aria-expanded="false"><b>H</b><span><strong>Testing and delivery by diagnosis</strong><em>GDM on medication (A2) testing from 32w0d, delivery 39w0d–39w6d; preeclampsia: no SF 37w0d, SF 34w0d; ↓ movement: NST now</em></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 10l6 6 6-6"></path></svg></button><button class="rshut" type="button" aria-controls="s-H" aria-label="Close H, Testing and delivery by diagnosis"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 14l6-6 6 6"></path></svg></button><div class="rbody" id="s-H"><section class="block c-wf" id="p-H"><div class="band in"><div class="lt">H</div><h2>Testing and delivery by diagnosis</h2><div class="src">ACOG CO 828 (2021) suggestions&nbsp;· CO 831 (2021)&nbsp;· OCC 11 (age); individualize</div></div>
+      <div class="hl7 rv-col"><p><b>Decreased fetal movement → NST now</b> <a href="01.html#p-H" class="xlink"><span class="xref">1&nbsp;· H</span></a> <span class="nw">Once; repeat if recurs</span></p><p>The start of a range is not always better. <b>Oligo, FGR, HTN, ICP diagnosed later → deliver at diagnosis.</b></p></div>
+      <div class="two rv-stack"><div><table class="m rv-cards"><colgroup><col class="c1"><col class="c2"><col class="c3"><col></colgroup><thead><tr><th>Diagnosis</th><th>Test from</th><th>How often</th><th class="dv">Deliver</th></tr></thead><tbody class="c-htn"><tr class="g rv-group"><th colspan="4" scope="rowgroup" data-x="0"><span>Hypertension</span></th></tr>
+<tr><th scope="row" data-x="0">Chronic HTN, no meds</th><td class="t" data-x="1" data-l="Test from"><div class="rv-cell"><span class="nl">not listed</span></div></td><td data-x="2"></td><td class="dv" data-x="3" data-l="Deliver"><div class="rv-cell">38w0d–39w6d</div></td></tr>
+<tr><th scope="row" data-x="0">Chronic HTN, controlled on meds</th><td class="t" data-x="1" data-l="Test from"><div class="rv-cell">32w0d</div></td><td data-x="2" data-l="How often"><div class="rv-cell">Weekly</div></td><td class="dv" data-x="3" data-l="Deliver"><div class="rv-cell">37w0d–39w6d</div></td></tr>
+<tr><th scope="row" data-x="0">Chronic HTN, hard to control</th><td class="t" data-x="1" data-l="Test from"><div class="rv-cell"><span class="nl">not listed</span></div></td><td data-x="2"></td><td class="dv" data-x="3" data-l="Deliver"><div class="rv-cell">36w0d–37w6d</div></td></tr>
+<tr><th scope="row" data-x="0">gHTN / preeclampsia, no severe features</th><td class="t" data-x="1" data-l="Test from"><div class="rv-cell">At diagnosis</div></td><td data-x="2" data-l="How often"><div class="rv-cell">2×/wk</div></td><td class="dv" data-x="3" data-l="Deliver"><div class="rv-cell">37w0d</div></td></tr>
+<tr><th scope="row" data-x="0">gHTN with severe-range BP, or preeclampsia with severe features<small>&lt; 34w0d: expectant only if selected, stable, with maternal + neonatal resources</small></th><td class="t" data-x="1" data-l="Test from"><div class="rv-cell">At diagnosis</div></td><td data-x="2" data-l="How often"><div class="rv-cell">Daily<small>listed for preeclampsia with severe features, inpatient</small></div></td><td class="dv" data-x="3" data-l="Deliver"><div class="rv-cell">34w0d</div></td></tr>
+<tr><th scope="row" data-x="0">Unstable severe features&nbsp;· HELLP <a href="02.html#p-B" class="xlink"><span class="xref">2&nbsp;· B</span></a></th><td class="t" data-x="1" data-l="Test from"><div class="rv-cell"><span class="nl">not listed</span></div></td><td data-x="2"></td><td class="dv" data-x="3" data-l="Deliver"><div class="rv-cell">After stabilization</div></td></tr></tbody><tbody class="c-met"><tr class="g rv-group"><th colspan="4" scope="rowgroup" data-x="0"><span>Diabetes</span><small>Pregestational: test earlier than 32w0d if poor control or end-organ disease</small></th></tr>
+<tr><th scope="row" data-x="0">GDM A1, diet-controlled</th><td class="t" data-x="1" data-l="Test from"><div class="rv-cell"><span class="nl">not listed</span></div></td><td data-x="2"></td><td class="dv" data-x="3" data-l="Deliver"><div class="rv-cell">39w0d–40w6d</div></td></tr>
+<tr><th scope="row" data-x="0">GDM A2 (on medication), well controlled</th><td class="t" data-x="1" data-l="Test from"><div class="rv-cell">32w0d</div></td><td data-x="2" data-l="How often"><div class="rv-cell">1–2×/wk</div></td><td class="dv" data-x="3" data-l="Deliver"><div class="rv-cell">39w0d–39w6d</div></td></tr>
+<tr><th scope="row" data-x="0">GDM poorly controlled</th><td class="t" data-x="1" data-l="Test from"><div class="rv-cell">32w0d</div></td><td data-x="2" data-l="How often"><div class="rv-cell">2×/wk</div></td><td class="dv" data-x="3" data-l="Deliver"><div class="rv-cell">Individualize</div></td></tr>
+<tr><th scope="row" data-x="0">Pregestational DM, well controlled<small>Endocrine Society 2025 suggests risk-based earlier delivery → MFM</small></th><td class="t" data-x="1" data-l="Test from"><div class="rv-cell">32w0d</div></td><td data-x="2" data-l="How often"><div class="rv-cell">2×/wk</div></td><td class="dv" data-x="3" data-l="Deliver"><div class="rv-cell">39w0d–39w6d<small>ACOG</small></div></td></tr>
+<tr><th scope="row" data-x="0">Pregestational DM + vasculopathy / poor control / prior IUFD</th><td class="t" data-x="1" data-l="Test from"><div class="rv-cell">32w0d</div></td><td data-x="2" data-l="How often"><div class="rv-cell">2×/wk</div></td><td class="dv" data-x="3" data-l="Deliver"><div class="rv-cell">36w0d–38w6d</div></td></tr></tbody><tbody class="c-fet"><tr class="g rv-group"><th colspan="4" scope="rowgroup" data-x="0"><span>Fetal growth restriction (FGR)</span><small>= EFW or AC &lt; 10th %ile. At diagnosis, or at the GA when delivery would be considered for abnormal results. <b>Umbilical artery (UA) Doppler</b> q1–2&nbsp;wk; weekly if EFW &lt; 3rd or ↓ end-diastolic flow (EDF); 2–3×/wk with absent (AEDV). REDV = reversed</small></th></tr>
+<tr><th scope="row" data-x="0">EFW 3rd–10th %ile, normal UA Doppler</th><td class="t" data-x="1" data-l="Test from"><div class="rv-cell">At diagnosis</div></td><td data-x="2" data-l="How often"><div class="rv-cell">1–2×/wk</div></td><td class="dv" data-x="3" data-l="Deliver"><div class="rv-cell">38w0d–39w0d</div></td></tr>
+<tr><th scope="row" data-x="0">EFW &lt; 3rd %ile, or UA Doppler &gt; 95th with EDF present</th><td class="t" data-x="1" data-l="Test from"><div class="rv-cell">At diagnosis</div></td><td data-x="2" data-l="How often"><div class="rv-cell">1–2×/wk</div></td><td class="dv" data-x="3" data-l="Deliver"><div class="rv-cell">37w0d</div></td></tr>
+<tr><th scope="row" data-x="0">FGR + oligo or comorbidity</th><td class="t" data-x="1" data-l="Test from"><div class="rv-cell">At diagnosis</div></td><td data-x="2" data-l="How often"><div class="rv-cell">1–2×/wk<small>+ oligo/HTN: 2×/wk or inpatient</small></div></td><td class="dv" data-x="3" data-l="Deliver"><div class="rv-cell">34w0d–37w6d</div></td></tr>
+<tr><th scope="row" data-x="0">FGR with AEDV (MFM)</th><td class="t" data-x="1" data-l="Test from"><div class="rv-cell">At diagnosis</div></td><td data-x="2" data-l="How often"><div class="rv-cell">2×/wk or inpatient</div></td><td class="dv" data-x="3" data-l="Deliver"><div class="rv-cell">33w0d–34w0d</div></td></tr>
+<tr><th scope="row" data-x="0">FGR with REDV (MFM)</th><td class="t" data-x="1" data-l="Test from"><div class="rv-cell">Inpatient</div></td><td data-x="2" data-l="How often"><div class="rv-cell"><span class="nw">CTG ≥ 1–2×/day</span>&nbsp;· steroids</div></td><td class="dv" data-x="3" data-l="Deliver"><div class="rv-cell">30w0d–32w0d</div></td></tr></tbody><tbody class="c-fet"><tr class="g rv-group"><th colspan="4" scope="rowgroup" data-x="0"><span>Twins</span><small><b>Di-di</b> dichorionic–diamniotic&nbsp;· <b>Mo-di</b> monochorionic–diamniotic&nbsp;· <b>Mo-mo</b> monochorionic–monoamniotic</small></th></tr>
+<tr><th scope="row" data-x="0">Di-di, uncomplicated</th><td class="t" data-x="1" data-l="Test from"><div class="rv-cell">36w0d</div></td><td data-x="2" data-l="How often"><div class="rv-cell">Weekly</div></td><td class="dv" data-x="3" data-l="Deliver"><div class="rv-cell">38w0d–38w6d</div></td></tr>
+<tr><th scope="row" data-x="0">Di-di + isolated FGR</th><td class="t" data-x="1" data-l="Test from"><div class="rv-cell"><span class="nl">not listed</span></div></td><td data-x="2"></td><td class="dv" data-x="3" data-l="Deliver"><div class="rv-cell">36w0d–37w6d</div></td></tr>
+<tr><th scope="row" data-x="0">Mo-di, uncomplicated<small>Twin–twin transfusion ultrasound at least every 2&nbsp;wk from 16w0d</small></th><td class="t" data-x="1" data-l="Test from"><div class="rv-cell">32w0d</div></td><td data-x="2" data-l="How often"><div class="rv-cell">Weekly</div></td><td class="dv" data-x="3" data-l="Deliver"><div class="rv-cell">34w0d–37w6d</div></td></tr>
+<tr><th scope="row" data-x="0">Mo-di + isolated FGR</th><td class="t" data-x="1" data-l="Test from"><div class="rv-cell"><span class="nl">not listed</span></div></td><td data-x="2"></td><td class="dv" data-x="3" data-l="Deliver"><div class="rv-cell">32w0d–34w6d</div></td></tr>
+<tr><th scope="row" data-x="0">Mo-mo</th><td class="t" data-x="1" data-l="Test from"><div class="rv-cell"><span class="nl">not listed</span></div></td><td data-x="2"></td><td class="dv" data-x="3" data-l="Deliver"><div class="rv-cell">32w0d–34w0d</div></td></tr></tbody><tbody class="c-wf"><tr class="g rv-group"><th colspan="4" scope="rowgroup" data-x="0"><span>Prior pregnancy</span></th></tr>
+<tr><th scope="row" data-x="0">Prior stillbirth<small>Test from 32w0d if prior loss ≥ 32&nbsp;wk; or 1–2&nbsp;wk before the prior loss GA. Deliver 37w0d–38w6d acceptable after counseling</small></th><td class="t" data-x="1" data-l="Test from"><div class="rv-cell">32w0d</div></td><td data-x="2" data-l="How often"><div class="rv-cell">1–2×/wk</div></td><td class="dv" data-x="3" data-l="Deliver"><div class="rv-cell">39w0d–39w6d</div></td></tr>
+<tr><th scope="row" data-x="0">Prior preterm FGR / preeclampsia</th><td class="t" data-x="1" data-l="Test from"><div class="rv-cell">32w0d</div></td><td data-x="2" data-l="How often"><div class="rv-cell">Weekly</div></td><td class="dv" data-x="3" data-l="Deliver"><div class="rv-cell"><span class="nl">not listed</span></div></td></tr></tbody></table></div>
+      <div><table class="m rv-cards"><colgroup><col class="c1"><col class="c2"><col class="c3"><col></colgroup><thead><tr><th>Diagnosis</th><th>Test from</th><th>How often</th><th class="dv">Deliver</th></tr></thead><tbody class="c-wf"><tr class="g rv-group"><th colspan="4" scope="rowgroup" data-x="0"><span>Fluid&nbsp;· placenta&nbsp;· uterus</span></th></tr>
+<tr><th scope="row" data-x="0">Isolated oligo (deepest pocket ≤ 2&nbsp;cm)</th><td class="t" data-x="1" data-l="Test from"><div class="rv-cell">At diagnosis</div></td><td data-x="2" data-l="How often"><div class="rv-cell">1–2×/wk</div></td><td class="dv" data-x="3" data-l="Deliver"><div class="rv-cell">36w0d–37w6d</div></td></tr>
+<tr><th scope="row" data-x="0">Polyhydramnios (deepest pocket ≥ 12 / AFI ≥ 30)</th><td class="t" data-x="1" data-l="Test from"><div class="rv-cell">32–34&nbsp;wk</div></td><td data-x="2" data-l="How often"><div class="rv-cell">1–2×/wk</div></td><td class="dv" data-x="3" data-l="Deliver"><div class="rv-cell"><span class="nl">not listed</span></div></td></tr>
+<tr><th scope="row" data-x="0">Mild idiopathic polyhydramnios</th><td class="t" data-x="1" data-l="Test from"><div class="rv-cell"><span class="nl">not listed</span></div></td><td data-x="2"></td><td class="dv" data-x="3" data-l="Deliver"><div class="rv-cell">39w0d–40w6d</div></td></tr>
+<tr><th scope="row" data-x="0">Previa, uncomplicated</th><td class="t" data-x="1" data-l="Test from"><div class="rv-cell"><span class="nl">not listed</span></div></td><td data-x="2"></td><td class="dv" data-x="3" data-l="Deliver"><div class="rv-cell">36w0d–37w6d</div></td></tr>
+<tr><th scope="row" data-x="0">Suspected accreta spectrum</th><td class="t" data-x="1" data-l="Test from"><div class="rv-cell"><span class="nl">not listed</span></div></td><td data-x="2"></td><td class="dv" data-x="3" data-l="Deliver"><div class="rv-cell">34w0d–35w6d</div></td></tr>
+<tr><th scope="row" data-x="0">Vasa previa</th><td class="t" data-x="1" data-l="Test from"><div class="rv-cell"><span class="nl">not listed</span></div></td><td data-x="2"></td><td class="dv" data-x="3" data-l="Deliver"><div class="rv-cell">34w0d–37w0d</div></td></tr>
+<tr><th scope="row" data-x="0">Prior classical CS&nbsp;· prior rupture</th><td class="t" data-x="1" data-l="Test from"><div class="rv-cell"><span class="nl">not listed</span></div></td><td data-x="2"></td><td class="dv" data-x="3" data-l="Deliver"><div class="rv-cell">36w0d–37w0d</div></td></tr>
+<tr><th scope="row" data-x="0">Prior myomectomy needing CS</th><td class="t" data-x="1" data-l="Test from"><div class="rv-cell"><span class="nl">not listed</span></div></td><td data-x="2"></td><td class="dv" data-x="3" data-l="Deliver"><div class="rv-cell">37w0d–38w6d</div></td></tr>
+<tr><th scope="row" data-x="0">PAPP-A ≤ 0.4 MoM&nbsp;· velamentous cord&nbsp;· single umbilical artery</th><td class="t" data-x="1" data-l="Test from"><div class="rv-cell">36w0d</div></td><td data-x="2" data-l="How often"><div class="rv-cell">Weekly</div></td><td class="dv" data-x="3" data-l="Deliver"><div class="rv-cell"><span class="nl">not listed</span></div></td></tr></tbody><tbody class="c-wf"><tr class="g rv-group"><th colspan="4" scope="rowgroup" data-x="0"><span>Cholestasis (ICP), by bile acids</span><small>At diagnosis, or at the GA when delivery would be considered for abnormal results</small></th></tr>
+<tr><th scope="row" data-x="0">Not elevated</th><td class="t" data-x="1" data-l="Test from"><div class="rv-cell">At diagnosis</div></td><td data-x="2" data-l="How often"><div class="rv-cell">1–2×/wk</div></td><td class="dv" data-x="3" data-l="Deliver"><div class="rv-cell">Not &lt; 37w0d</div></td></tr>
+<tr><th scope="row" data-x="0">Elevated, &lt; 100 µmol/L</th><td class="t" data-x="1" data-l="Test from"><div class="rv-cell">At diagnosis</div></td><td data-x="2" data-l="How often"><div class="rv-cell">1–2×/wk</div></td><td class="dv" data-x="3" data-l="Deliver"><div class="rv-cell">36w0d–39w0d</div></td></tr>
+<tr><th scope="row" data-x="0">≥ 100 µmol/L</th><td class="t" data-x="1" data-l="Test from"><div class="rv-cell">At diagnosis</div></td><td data-x="2" data-l="How often"><div class="rv-cell">1–2×/wk</div></td><td class="dv" data-x="3" data-l="Deliver"><div class="rv-cell">36w0d</div></td></tr></tbody><tbody class="c-wf"><tr class="g rv-group"><th colspan="4" scope="rowgroup" data-x="0"><span>Maternal</span></th></tr>
+<tr><th scope="row" data-x="0">SLE, uncomplicated</th><td class="t" data-x="1" data-l="Test from"><div class="rv-cell">By 32w0d</div></td><td data-x="2" data-l="How often"><div class="rv-cell">Weekly</div></td><td class="dv" data-x="3" data-l="Deliver"><div class="rv-cell"><span class="nl">not listed</span></div></td></tr>
+<tr><th scope="row" data-x="0">Antiphospholipid syndrome (APS)</th><td class="t" data-x="1" data-l="Test from"><div class="rv-cell">By 32w0d</div></td><td data-x="2" data-l="How often"><div class="rv-cell">2×/wk</div></td><td class="dv" data-x="3" data-l="Deliver"><div class="rv-cell"><span class="nl">not listed</span></div></td></tr>
+<tr><th scope="row" data-x="0">Sickle cell disease&nbsp;· renal (Cr &gt; 1.4)</th><td class="t" data-x="1" data-l="Test from"><div class="rv-cell">32w0d</div></td><td data-x="2" data-l="How often"><div class="rv-cell">1–2×/wk</div></td><td class="dv" data-x="3" data-l="Deliver"><div class="rv-cell"><span class="nl">not listed</span></div></td></tr>
+<tr><th scope="row" data-x="0">BMI ≥ 40</th><td class="t" data-x="1" data-l="Test from"><div class="rv-cell">34w0d</div></td><td data-x="2" data-l="How often"><div class="rv-cell">Weekly</div></td><td class="dv" data-x="3" data-l="Deliver"><div class="rv-cell"><span class="nl">not listed</span></div></td></tr>
+<tr><th scope="row" data-x="0">BMI 35.0–39.9</th><td class="t" data-x="1" data-l="Test from"><div class="rv-cell">37w0d</div></td><td data-x="2" data-l="How often"><div class="rv-cell">Weekly</div></td><td class="dv" data-x="3" data-l="Deliver"><div class="rv-cell"><span class="nl">not listed</span></div></td></tr>
+<tr><th scope="row" data-x="0">IVF&nbsp;· alcohol ≥ 5 drinks/wk</th><td class="t" data-x="1" data-l="Test from"><div class="rv-cell">36w0d</div></td><td data-x="2" data-l="How often"><div class="rv-cell">Weekly</div></td><td class="dv" data-x="3" data-l="Deliver"><div class="rv-cell"><span class="nl">not listed</span></div></td></tr>
+<tr><th scope="row" data-x="0">Age 35–39<small>age-based protocols are local</small></th><td class="t" data-x="1" data-l="Test from"><div class="rv-cell">Individualize</div></td><td data-x="2"></td><td class="dv" data-x="3" data-l="Deliver"><div class="rv-cell"><span class="nl">not listed</span></div></td></tr>
+<tr><th scope="row" data-x="0">Age ≥ 40</th><td class="t" data-x="1" data-l="Test from"><div class="rv-cell">Consider from 32–36&nbsp;wk</div></td><td data-x="2" data-l="How often"><div class="rv-cell">Weekly</div></td><td class="dv" data-x="3" data-l="Deliver"><div class="rv-cell">39w0d–39w6d<small>if well dated</small></div></td></tr>
+<tr><th scope="row" data-x="0">Alloimmunized, fetus at risk, no intrauterine transfusion</th><td class="t" data-x="1" data-l="Test from"><div class="rv-cell"><span class="nl">not listed</span></div></td><td data-x="2"></td><td class="dv" data-x="3" data-l="Deliver"><div class="rv-cell">37w0d–38w6d</div></td></tr>
+<tr><th scope="row" data-x="0">HIV RNA &gt; 1,000 copies/mL or unknown near birth</th><td class="t" data-x="1" data-l="Test from"><div class="rv-cell"><span class="nl">not listed</span></div></td><td data-x="2"></td><td class="dv" data-x="3" data-l="Deliver"><div class="rv-cell">CS at 38w0d</div></td></tr>
+<tr><th scope="row" data-x="0">HIV RNA ≤ 1,000 near birth</th><td class="t" data-x="1" data-l="Test from"><div class="rv-cell"><span class="nl">not listed</span></div></td><td data-x="2"></td><td class="dv" data-x="3" data-l="Deliver"><div class="rv-cell">OB indications</div></td></tr></tbody><tbody class="c-ptl"><tr class="g rv-group"><th colspan="4" scope="rowgroup" data-x="0"><span>Membranes&nbsp;· term</span></th></tr>
+<tr><th scope="row" data-x="0">PPROM<small>or expectant: shared decision; not past 37w0d <a href="01.html#p-D" class="xlink"><span class="xref">1&nbsp;· D</span></a></small></th><td class="t" data-x="1" data-l="Test from"><div class="rv-cell"><span class="nl">not listed</span></div></td><td data-x="2"></td><td class="dv" data-x="3" data-l="Deliver"><div class="rv-cell">34w0d–36w6d</div></td></tr>
+<tr><th scope="row" data-x="0">PROM ≥ 37w0d <a href="01.html#p-D" class="xlink"><span class="xref">1&nbsp;· D</span></a></th><td class="t" data-x="1" data-l="Test from"><div class="rv-cell"><span class="nl">not listed</span></div></td><td data-x="2"></td><td class="dv" data-x="3" data-l="Deliver"><div class="rv-cell">At diagnosis</div></td></tr>
+<tr><th scope="row" data-x="0">Late term</th><td class="t" data-x="1" data-l="Test from"><div class="rv-cell">41w0d</div></td><td data-x="2" data-l="How often"><div class="rv-cell">1–2×/wk<small>NST + fluid</small></div></td><td class="dv" data-x="3" data-l="Deliver"><div class="rv-cell">IOL by 42w6d</div></td></tr>
+<tr><th scope="row" data-x="0">Low-risk nullipara<small>counsel on elective induction <a href="26.html#p-A" class="xlink"><span class="xref">26&nbsp;· A</span></a></small></th><td class="t" data-x="1" data-l="Test from"><div class="rv-cell"><span class="nl">not listed</span></div></td><td data-x="2"></td><td class="dv" data-x="3" data-l="Deliver"><div class="rv-cell">39w0d–39w4d</div></td></tr></tbody></table></div></div>
+        <div class="ft7"><p><b>Late-preterm betamethasone:</b> one course only if eligible: singleton, birth likely ≤ 7&nbsp;d, no prior steroids, <b>no pregestational DM</b>, no IAI; never delay indicated birth <a href="01.html#p-F" class="xlink"><span class="xref">1&nbsp;· F</span></a></p><p>No amniocentesis for lung maturity. OB/GYN or MFM consultation or transfer <a href="27.html#p-B" class="xlink"><span class="xref">27&nbsp;· B</span></a> <a href="27.html#p-E" class="xlink"><span class="xref">27&nbsp;· E</span></a></p></div>
+    </section><p class="rerr"><a class="" href="../report.html#07/H">Report an error in 7 · H</a></p></div></div><details class="rsrc"><summary>Sources</summary><div><b>Sources:</b> ACOG CO 700 Due Date + CO 688 Suboptimally Dated Pregnancies (2017); ACOG PB 233 Anemia (2021); ACOG PB 181 + CPU 2024 Rh D; CDC HBV Screening MMWR 2023; ACOG CO 752 HIV (2018); ACOG PA Syphilis Screening (2024, reaff. 2025); ACOG PA HCV Screening (2021); USPSTF GC/CT 2021, bacteriuria 2019; ACOG PA Hemoglobinopathy Screening (2022); SMFM Consult #74 + ACOG PA Fetal Chromosomal Screening (2026); ACOG CO 690/691 Carrier Screening; ACOG PB 190 GDM + CPU 2024; USPSTF GDM 2021; ACOG/SMFM PA Low-Dose Aspirin (2021); USPSTF 2021; ACOG PB 234 + PA 2023 Preterm Birth; SMFM Consult #70 (2024); IOM/NAM Weight Gain 2009; ACOG CO 828 Antenatal Fetal Surveillance (2021); SMFM Consults #52, #53, #58, #72; NIH Perinatal HIV Guidelines; Endocrine Society 2025; ADA 2026; ACOG/SMFM OCC 11 Age ≥ 35 (2022); ACOG CO 831 Late-Preterm and Early-Term Deliveries (2021); ACOG CPU Full-Term Nulliparous Without Indication (2025); ACOG PB 146; ACOG PA Maternal RSV (2026) + SMFM 2026–27; CDC/ACIP maternal RSV + infant antibodies (2025); ACOG COVID-19 vaccination guidance (2026). </div></details></main><nav class="rfoot"><a id="rprev" aria-label="Previous section"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 14l6-6 6 6"></path></svg></a><a class="now" id="rnow" href="#list"><b></b><span>Sections</span></a><a id="rnext" aria-label="Next section"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 10l6 6 6-6"></path></svg></a></nav><script>(function(){
+var qn=function(t){return (t||'').toLowerCase().replace(/[\u00a0\u202f\u2009]/g,' ').replace(/\u00ad/g,'').replace(/[\u2080-\u2089]/g,function(d){return String.fromCharCode(d.charCodeAt(0)-0x2050)}).replace(/\s+/g,' ').replace(/\b\d{1,2}b? · [a-z](?![a-z0-9])/g,'').trim()};
+function qHash(h){h=(h||'').replace(/^#/,'');var i=h.indexOf('~q='),q=[];if(i>=0){try{q=decodeURIComponent(h.slice(i+3)).split(';').filter(Boolean).map(function(w){return w.split('|')})}catch(e){}h=h.slice(0,i)}return{id:h,q:q}}
+function qLine(root,q){
+  if(!root||!q.length)return null;
+  var num=function(f){return /^\d+!?$|^\?/.test(f[0])},some=q.some(function(f){return !num(f)}),R=q.map(function(f){var N=some&&num(f);var L=f.map(function(w,i){w=w.replace(/^\?/,'');var x=/!$/.test(w);if(x)w=w.slice(0,-1);return{r:new RegExp('(^|[^a-z0-9])'+w.replace(/[.*+?^${}()|[\]\\]/g,'\\</body>')+(x?'(?![a-z0-9])':'')),k:N?0.5:i?0.9:1}});L.num=N;return L}),
+  hit=function(t){var n=0,k=0;R.forEach(function(F){var b=0;F.forEach(function(x){if(x.k>b&&x.r.test(t))b=x.k});if(b){if(!F.num)n++;k+=b}});return[n,k]},
+  shown=function(e){return e.getClientRects().length>0},E=[].slice.call(root.querySelectorAll('*')).filter(function(e){return !e.closest('.src,.ph>.num,.band>.lt,summary,script,style')&&(!e.closest('svg')||e.matches('svg'))}),
+  C=[],best=0;
+  E.forEach(function(e,i){var t=qn(e.dataset&&e.dataset.q||(e.querySelector('br,div,p,td,li,span')?e.innerText:0)||e.textContent);if(!t||t.length>420&&!e.matches('img,svg'))return;var h=hit(t);if(!h[0]||!shown(e))return;C.push({e:e,n:h[0],k:h[1],t:t,i:i});if(h[0]>best)best=h[0]});
+  C=C.filter(function(c){return c.n===best});C=C.filter(function(c){return !C.some(function(d){return d!==c&&c.e!==d.e&&c.e.contains(d.e)})});
+  if(!C.length)return null;
+  var row=function(e){var x=e.closest('tr,li,.st,.rv-row,.rv-card>*,dd,dt,p,.m,.fld,h3,h4');return x&&root.contains(x)&&qn(x.textContent).length<600?x:e};
+  // a drug's own line beats a passing mention: bold name, near the start, with a dose
+  C.forEach(function(c){var r=c.row=row(c.e),t=qn(r.innerText||r.textContent),head=+getComputedStyle(c.e).fontWeight>=650;
+    c.s=c.k+(head?1.2:0)+(hit(t.slice(0,16))[0]?1:hit(t.slice(0,40))[0]?0.4:0)+(/\d\s?(mg|mcg|g|units?|ml|mmol|meq|milliunits)\b/.test(t)?1.2:/\d\s?(h|wk|min|d)\b|[<>≥≤]\s?\d/.test(t)?0.4:0)-(c.e.matches('img,svg')?0.3:0)-c.i/1e4});
+  C.sort(function(a,b){return b.s-a.s});return C[0].row}
+function qMark(e){[].forEach.call(document.querySelectorAll('.rhit'),function(x){x.classList.remove('rhit')});if(e)e.classList.add('rhit')}
+
+var P=[].slice.call(document.querySelectorAll('.rp[data-id]')),now=document.getElementById('rnow'),po=document.getElementById('rposter'),pv=document.getElementById('rprev'),nx=document.getElementById('rnext'),b=now.querySelector('b'),s=now.querySelector('span'),all=document.getElementById('rall'),cur=-2,D=document,root=D.documentElement;
+var body=function(p){return p.querySelector('.rbody')},isOpen=function(p){return p.classList.contains('open')};
+function show(p,on){p.classList.toggle('open',on);p.querySelector('.rsum').setAttribute('aria-expanded',on);if(on)body(p).removeAttribute('hidden');else body(p).setAttribute('hidden','until-found');all.textContent=P.every(isOpen)?'Close all':'Open all'}
+var start=!!D.querySelector('main').dataset.open;P.forEach(function(p){show(p,start);
+  p.querySelector('.rsum').addEventListener('click',function(){show(p,true);history.replaceState(null,'','#p-'+p.dataset.id);var t=p.getBoundingClientRect().top;if(t<60)top_(p);p.querySelector('.rshut').focus({preventScroll:true});at()});
+  p.querySelector('.rshut').addEventListener('click',function(){show(p,false);if(location.hash)history.replaceState(null,'',location.pathname);if(p.getBoundingClientRect().top<60)top_(p);p.querySelector('.rsum').focus({preventScroll:true});at()});
+  body(p).addEventListener('beforematch',function(){show(p,true)})});
+root.classList.add('jr');
+all.addEventListener('click',function(){var on=!P.every(isOpen);P.forEach(function(p){show(p,on)});at()});
+addEventListener('beforeprint',function(){P.forEach(function(p){p._o=isOpen(p);show(p,true)})});addEventListener('afterprint',function(){P.forEach(function(p){show(p,p._o)})});
+function pad(){return parseFloat(getComputedStyle(root).scrollPaddingTop)||60}
+function top_(e){scrollBy(0,e.getBoundingClientRect().top-pad())}
+// #p-B opens section B; #p-B~q=words also goes to the line that has them
+function go(h){var x=qHash(h);if(!x.id||x.id==='list'){return false}var e=D.getElementById(x.id);if(!e)return false;var p=e.closest('.rp[data-id]');if(p)show(p,true);var l=p&&qLine(body(p),x.q);qMark(l||(p&&e.closest('.rp')===p&&/^p-/.test(x.id)?p.querySelector('.band,.ph')||null:e));
+  if(l){var r=l.getBoundingClientRect(),a=p.getBoundingClientRect().top;if(r.bottom-a<innerHeight-pad()-70)top_(p);else scrollBy(0,r.top-Math.max(pad()+16,innerHeight*.22))}else top_(p&&/^p-/.test(x.id)&&e.getBoundingClientRect().top-p.getBoundingClientRect().top<90?p:e);at();return true}
+function set(i){if(i===cur)return;cur=i;var p=P[i];po.hash=p?'p-'+p.dataset.id:'poster';b.textContent=p&&/^[A-Z]$/.test(p.dataset.id)?p.dataset.id:'';s.textContent=p?p.dataset.t:'Sections';[[pv,i-1],[nx,i+1]].forEach(function(x){var q=P[x[1]];if(x[1]===-1&&i===0){x[0].href='#list';x[0].removeAttribute('aria-disabled')}else if(q){x[0].href='#p-'+q.dataset.id;x[0].removeAttribute('aria-disabled')}else{x[0].removeAttribute('href');x[0].setAttribute('aria-disabled','true')}})}
+function at(){var i=-1;for(var k=0;k<P.length;k++)if(isOpen(P[k])&&P[k].getBoundingClientRect().top<=140)i=k;if(i>=0&&P[i].getBoundingClientRect().bottom<60)i=-1;set(i)}
+var q=0;addEventListener('scroll',function(){if(!q)q=requestAnimationFrame(function(){q=0;at()})},{passive:true});at();
+[pv,nx].forEach(function(a){a.addEventListener('click',function(e){var h=a.getAttribute('href');if(!h||h==='#list')return;e.preventDefault();if(P[cur])show(P[cur],false);history.replaceState(null,'',h);go(h)})});
+addEventListener('hashchange',function(){go(location.hash)});
+D.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a||a===pv||a===nx)return;var h=a.getAttribute('href');if(h==='#list'){e.preventDefault();history.replaceState(null,'',location.pathname);scrollTo(0,0);return}if(h===location.hash){e.preventDefault();go(h)}});
+// links to another sheet remember the tapped link and its height on screen (pixels alone drift when the font loads); the back control there returns to it.
+// The gestational-age pick on 01 survives that round trip only: opened afresh, 01 starts at All (next patient).
+var S=sessionStorage,here=location.pathname,get=function(k){try{return JSON.parse(S.getItem(k))}catch(e){return null}},put=function(k,v){try{S.setItem(k,JSON.stringify(v))}catch(e){}},st=get('rv-stack')||[],y=get('rv-y'),bk=D.getElementById('rback'),opened=function(){return P.filter(isOpen).map(function(p){return p.dataset.id})},reopen=function(o){P.forEach(function(p){if(o&&o.indexOf(p.dataset.id)>=0)show(p,true)})};
+if(st.length&&st[st.length-1].p===here){st.pop();put('rv-stack',st)}
+var pk=D.querySelectorAll('.gapick input'),g=get('rv-ga');if(pk.length&&!(y&&y.p===here))put('rv-ga',null);
+// a new pick hides rows: the row being read stays where it is on the screen (focusing the hidden radio would scroll away from it)
+var B=[].slice.call(D.querySelectorAll('.rp,.gr,.gl')),T=[],snap=function(){T=B.map(function(e){return e.getClientRects().length?e.getBoundingClientRect().top:null})},hold=function(){var k=-1,d=1e9;B.forEach(function(e,i){if(T[i]!=null&&e.getClientRects().length&&Math.abs(T[i]-130)<d){d=Math.abs(T[i]-130);k=i}});if(k>=0&&scrollY>200)scrollBy(0,B[k].getBoundingClientRect().top-T[k])};
+pk.forEach(function(r){if(g===r.id&&y&&y.p===here)r.checked=true;var l=D.querySelector('label[for='+r.id+']');l.addEventListener('click',function(e){e.preventDefault();if(r.checked)return;snap();r.checked=true;r.focus({preventScroll:true});hold();put('rv-ga',r.id)});r.addEventListener('keydown',snap);r.addEventListener('change',function(){hold();put('rv-ga',r.id)})});
+var moved=0;['touchstart','wheel','keydown'].forEach(function(n){addEventListener(n,function(){moved=1},{once:true,passive:true})});
+var settle=function(f){f();if(D.fonts)D.fonts.ready.then(function(){requestAnimationFrame(function(){if(!moved)f()})})},nav=(performance.getEntriesByType('navigation')[0]||{}).type,was=get('rv-was:'+here);
+if(y&&y.p===here&&!location.hash){reopen(y.o);var L=D.querySelectorAll('main a[href]')[y.i];scrollTo(0,y.y);settle(function(){if(L)scrollBy(0,L.getBoundingClientRect().top-y.t);else scrollTo(0,y.y);at()})}
+else if(nav==='back_forward'&&was){reopen(was.o);settle(function(){scrollTo(0,was.y);at()})}
+else if(location.hash)settle(function(){go(location.hash)});
+put('rv-y',null);addEventListener('pagehide',function(){put('rv-was:'+here,{o:opened(),y:scrollY})});
+var top=st[st.length-1];var hq=null;try{hq=S.getItem('rv-q')}catch(e){}if(hq)bk.href='../index.html'+hq;
+if(top&&top.to===here){bk.querySelector('span').textContent=top.n;bk.setAttribute('aria-label','Back to '+(/^\d/.test(top.n)?'sheet ':'')+top.n);bk.onclick=function(e){e.preventDefault();put('rv-y',{p:top.p,y:top.y,i:top.i,t:top.t,o:top.o});location.href=top.p}}
+D.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('main a[href]');if(!a||a.origin!==location.origin||a.pathname===here||!/\/read\//.test(a.pathname))return;st.push({p:here,to:a.pathname,y:scrollY,o:opened(),i:[].indexOf.call(D.querySelectorAll('main a[href]'),a),t:a.getBoundingClientRect().top,n:D.querySelector('.rbar .here b').textContent});put('rv-stack',st.slice(-20))});
+if('serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('../sw.js').catch(function(){});})();</script></body></html>

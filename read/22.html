@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="en"><head><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta charset="utf-8"><title>22 Failed hearing screen · cCMV</title>
+<link rel="stylesheet" href="../src/css/system.css">
+<style>
+  /* sheet 22 · 24x36 poster · clinical text >= 9.5 pt printed (CSS pt × --k) */
+  .sheet { --accent: var(--nb); --body: 11pt; --gap: 0.22in; }
+  .masthead .sub b { color: var(--ink); }
+  .sheet .small { font-size: var(--body); line-height: 1.28; }
+  .sheet .xs { font-size: 11.5pt; line-height: 1.25; }
+  .sheet .panel { gap: 6pt; }
+  .ph.inl .src { grid-column: 3; grid-row: 1; text-align: right; align-self: baseline; padding-inline-start: 0; }
+  .lead { color: var(--ink); }
+  table.t { font-size: var(--body); --cell-y: 4pt; --table-leading: 1.25; }
+  table.t th { font-size: 11.5pt; }
+  ul.ls.small { gap: 3pt; }
+  .sheet > .panel { flex: none; }
+
+  /* A: result reading (left) · parallel tracks (right) */
+  .entry { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 0.3in; align-items: start; }
+  .rail.rd { grid-template-columns: 1.25in minmax(0, 1fr); font-size: var(--body); line-height: 1.28; }
+  .rail.rd > .when { color: var(--ink); }
+  .rail.rd > .do { font-weight: 400; }
+  .rail.rd + .rail.rd { margin-top: 4pt; padding-top: 4pt; }
+  .tracks .node { font-size: var(--body); line-height: 1.26; }
+  .tracks .node.q { font-weight: 700; }
+  .tracks .node.q b { font-weight: 800; }
+  .tracks .split { padding-top: 20pt; }
+  .tracks .split > .arm::before { top: -20pt; height: 14pt; }
+  .tracks .stem { height: 8pt; }
+  .tracks .arm .node { display: flex; flex-direction: column; gap: 4pt; }
+  .tracks .node .lbl { font-size: 11.5pt; margin-bottom: 0; display: flex; justify-content: space-between; align-items: center; }
+  .tracks .node .lbl .xref { letter-spacing: 0; }
+  .clock { margin: 2pt 0 0; line-height: 0; }
+  .clock svg { display: block; width: 100%; height: auto; overflow: visible; }
+  .clock text { font-family: "Inter", sans-serif; font-size: 11px; font-weight: 600; fill: var(--ink); }
+  .clock text.b { font-weight: 800; }
+  .clock text.m { fill: var(--ink-3); }
+  .clock .axis { stroke: var(--ink-3); stroke-width: 1; }
+  .clock .win { fill: color-mix(in srgb, var(--inf) 28%, white); stroke: var(--inf); stroke-width: 1.2; }
+  .clock .cap { stroke: var(--inf); stroke-width: 2.4; }
+  .clock .hl { stroke: var(--nb); stroke-width: 2.4; }
+  .clock .pt { fill: var(--nb); stroke: #fff; stroke-width: 1.5; }
+  .both { font-size: var(--body); line-height: 1.28; font-weight: 700; text-align: center; margin-top: 3pt; }
+  .entry .urgent-head { font-size: 11.5pt; line-height: 1.25; margin-top: 2pt; }
+  .entry .urgent-head .xref { margin-left: auto; }
+
+  /* B–G: two independent stacks */
+  .sheet > .cols.two { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); flex: none; margin-top: var(--gap); margin-bottom: var(--gap); }
+
+  /* B: rescreen chain */
+  ol.steps.chain { gap: 6pt; font-size: var(--body); line-height: 1.28; }   /* 6 pt: discs no longer touch (K5-29) */
+  /* counters keep a fixed printed size (ax1 #8): 10 pt digits in a 16 pt disc */
+  ol.steps.chain > li { padding-left: calc(24pt / var(--k)); }
+  ol.steps.chain > li::before { width: calc(16pt / var(--k)); height: calc(16pt / var(--k)); top: calc(1pt / var(--k)); font: 800 calc(10pt / var(--k))/calc(16pt / var(--k)) "Inter"; }
+  .sub-h { font: 800 11.5pt/1.1 "Inter"; font-feature-settings: "case" 1, "ss04" 1; color: var(--ink); margin-top: 2pt; }
+  .tint-h { font-size: 11.5pt; line-height: 1.25; }
+
+  /* C: indications */
+  ul.ls.ind > li::before { background: var(--ink-fill); }
+
+  /* D: collection clock */
+  .clockbox { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4pt 12pt; align-items: center; }
+  .clockbox .hero { font-size: 26pt; color: var(--ink); }
+  .clockbox .hero small { font-size: .5em; font-weight: 800; letter-spacing: 0; margin-left: 2pt; }
+  .clockbox .why { font-size: var(--body); line-height: 1.26; }
+  table.spec { table-layout: fixed; }
+  table.spec td.k { white-space: normal; color: var(--ink); }
+
+  /* E / F: result → action */
+  .rail.rs { grid-template-columns: 2in minmax(0, 1fr); font-size: var(--body); line-height: 1.26; }
+  .rail.rs > .when { color: var(--ink); }
+  .rail.rs > .do { font-weight: 400; }
+  /* consecutive rails own their spacing (fo3 #2); A keeps its compact in-wrapper spacing */
+  .rail-list { display: flex; flex-direction: column; gap: 0; }
+  .rail-list > .rail { margin: 0; padding-block: calc(4pt / var(--k)); }
+  .rail-list > .rail + .rail { border-top: calc(.75pt / var(--k)) solid var(--rule); }
+  .rail-list > .rail:first-child { padding-top: 0; }
+  .rail-list > .rail:last-child { padding-bottom: 0; }
+  .eval { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 3pt 12pt; }
+  .urgent-head.inf { --c: var(--inf); font-size: 11.5pt; line-height: 1.25; }
+  .urgent-head .deadline { background: var(--ink-fill); margin-left: auto; }
+  table.tx { table-layout: fixed; }
+  table.tx td.k { white-space: normal; }
+  table.tx tr.no td { color: var(--ink-2); }
+  table.tx td.k .def { display: block; font-weight: 400; color: var(--ink-2); margin-top: 1pt; }
+  .start { border-top: 2pt solid var(--ink); background: #fff; padding: 5pt 10pt 6pt; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 2pt 12pt; align-items: center; font-size: var(--body); line-height: 1.26; }
+  .start .hero { font-size: 20pt; }
+  .start .hero small { font-size: .55em; font-weight: 800; letter-spacing: 0; margin-left: 2pt; }
+
+  /* G: risk follow-up */
+  table.risk { table-layout: fixed; }
+  table.risk td:last-child b { white-space: nowrap; }
+  table.risk .risk-list { list-style: none; columns: 2; column-gap: 10pt; margin: 0; padding: 0; }
+  table.risk .risk-list > li { padding-left: 7pt; position: relative; break-inside: avoid; }
+  table.risk .risk-list > li + li { margin-top: 2pt; }
+  table.risk .risk-list > li::before { content: ""; position: absolute; left: 0; top: .55em; width: 3pt; height: 3pt; border-radius: 50%; background: var(--ink-fill); }
+  .sched { font-size: var(--body); line-height: 1.28; }
+  .sched .ages { font-weight: 800; }
+
+  /* H: three columns */
+  .loop { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.4fr) minmax(0, 1fr); gap: 0.26in; align-items: start; }
+  .loop > div { display: flex; flex-direction: column; gap: 5pt; }
+  .say { font: 700 11.5pt/1.3 "Inter"; border-left: 3pt solid var(--ink); padding: 1pt 0 1pt 8pt; }
+  .say q { quotes: "“" "”"; }
+  .loop ul.ls.check { gap: 4pt; font-size: var(--body); line-height: 1.26; }
+  .loop .box.local { margin-top: 6pt; font-size: var(--body); line-height: 1.32; }
+  .box.local.rep b { display: block; color: var(--ink); }
+  .box.local.rep b:not(:first-child) { margin-top: 5pt; }
+  .lfx { white-space: nowrap; }
+</style><link rel="stylesheet" href="../src/css/reading.css"><script>document.documentElement.className='js'</script></head>
+<body class="reading" style="--rc: #006B86;"><nav class="rbar"><a href="../index.html" id="rback" aria-label="All sheets"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5l-7 7 7 7"></path></svg><span>All</span></a><a class="here" href="#list"><b>22</b><span>Failed hearing screen · cCMV</span></a><a href="../index.html#find" aria-label="Search all sheets"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"></circle><path d="M15 15l5 5"></path></svg></a><a href="../call.html" aria-label="Who to call"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h3.2l1.6 4.2-2 1.6a12 12 0 0 0 5.9 5.9l1.6-2 4.2 1.6V18a2.5 2.5 0 0 1-2.7 2.5A15.8 15.8 0 0 1 3.5 6.2 2.5 2.5 0 0 1 6 3.5z"></path></svg></a><a id="rposter" href="../src/posters/22-hearing-cmv.html#poster">Poster</a></nav><main class="sheet  c-nb" style="--rc: #006B86;"><header class="rhead"><p class="rk">Nursery · NICU · newborn clinic</p><h1><b>22</b>Failed hearing screen · cCMV</h1><div class="rsub"><b>Refer in either ear → hearing follow-up + cCMV testing decision today.</b><br><span class="muted">Ill baby → escalate now</span> <a href="15.html#p-A" class="xlink"><span class="xref c-nb">15&nbsp;· A</span></a> <span class="muted">· routine screens</span> <a href="05.html#p-E" class="xlink"><span class="xref c-nb">5&nbsp;· E</span></a> <a href="18.html#p-F" class="xlink"><span class="xref c-nb">18&nbsp;· F</span></a></div><p class="rsee">See also<a href="18.html">18 Nursery card</a><a href="25.html">25 Dyad → home</a><a href="05.html">5 Newborn</a></p></header><p class="rall" id="list"><button class="" type="button" id="rall">Open all</button></p><div class="rp c-nb" data-t="Read the hearing result" data-id="A"><button class="rsum" type="button" aria-controls="s-A" aria-expanded="false"><b>A</b><span><strong>Read the hearing result</strong><em>REFER in either ear or no screen: start hearing and cCMV tracks now; neither waits for the other</em></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 10l6 6 6-6"></path></svg></button><button class="rshut" type="button" aria-controls="s-A" aria-label="Close A, Read the hearing result"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 14l6-6 6 6"></path></svg></button><div class="rbody" id="s-A"><section class="panel c-nb" id="p-A">
+    <div class="ph inl"><span class="num">A</span><h2>Read the hearing result</h2><span class="src">ASHA Practice Portal, Newborn Hearing Screening (accessed 2026)&nbsp;· JCIH Newborn Hearing Screening FAQs (2024) pp. 1–2</span></div>
+    <div class="entry rv-stack">
+      <div>
+        <div class="rail rd"><span class="when">Method</span><span class="do"><b>OAE</b> = cochlear response&nbsp;· <b>AABR</b> = auditory nerve / brainstem. <b>OAE can miss auditory neuropathy.</b> Well nursery: OAE or AABR per the validated protocol. <b>NICU: AABR.</b></span></div>
+        <div class="rail rd"><span class="when">PASS</span><span class="do">Both ears pass in the <b>same session</b>. Passes from separate sessions do not combine.</span></div>
+        <div class="rail rd"><span class="when">Readmitted in month 1</span><span class="do">Exchange-transfusion hyperbilirubinemia, culture-positive sepsis, meningitis, newly recognized congenital infection, ventilation / ECMO → <b>AABR rescreen before discharge</b> despite PASS.</span></div>
+        <div class="rail rd"><span class="when">REFER / did not pass</span><span class="do"><b>Either ear</b> → rescreen <b>both ears</b> <a href="#p-B" class="xlink"><span class="xref here">B</span></a> Assess cCMV testing indication <a href="#p-C" class="xlink"><span class="xref here">C</span></a></span></div>
+        <div class="rail rd"><span class="when">No screen / incomplete</span><span class="do">Arrange completion <a href="#p-B" class="xlink"><span class="xref here">B</span></a> Review CMV indications <a href="#p-C" class="xlink"><span class="xref here">C</span></a></span></div>
+        <div class="rail rd"><span class="when">Ear-canal atresia</span><span class="do">Including unilateral → <b>pediatric audiology for diagnostic ABR</b>; routine screening cannot clear the affected ear.</span></div>
+      </div>
+
+      <div class="tracks">
+        <div class="flow" data-tile-keep="">
+          <div class="node q">REFER in either ear&nbsp;· no screen / incomplete <span style="font-weight:400">→ start both tracks now; neither waits for the other</span></div>
+          <div class="stem" aria-hidden="true"></div>
+          <div class="split two rv-stack">
+            <div class="arm">
+              <div class="node tint c-nb">
+                <span class="lbl">Hearing track <a href="#p-B" class="xlink"><span class="xref here">B</span></a></span>
+                <span>Rescreen both ears → still refers → <b>pediatric audiology</b> (diagnostic ABR).</span>
+                <figure class="clock">
+                  <svg viewBox="0 0 300 58" role="img" aria-label="Hearing milestones from birth: screening complete by 1 month, diagnosis by 3 months, intervention by 6 months" style="max-width: none; height: auto;">
+                    <text class="m" x="6" y="12">Birth</text>
+                    <text class="b" x="52.7" y="12" text-anchor="middle">1 mo</text>
+                    <text class="b" x="146" y="12" text-anchor="middle">3 mo</text>
+                    <text class="b" x="292" y="12" text-anchor="end">6 mo</text>
+                    <line class="axis" x1="6" y1="26" x2="286" y2="26"></line>
+                    <line class="hl" x1="6" y1="26" x2="286" y2="26"></line>
+                    <circle class="pt" cx="52.7" cy="26" r="5.5"></circle>
+                    <circle class="pt" cx="146" cy="26" r="5.5"></circle>
+                    <circle class="pt" cx="286" cy="26" r="5.5"></circle>
+                    <text x="52.7" y="48" text-anchor="middle">screen</text>
+                    <text x="146" y="48" text-anchor="middle">diagnosis</text>
+                    <text x="292" y="48" text-anchor="end">intervention</text>
+                  </svg>
+                </figure>
+              </div>
+            </div>
+            <div class="arm">
+              <div class="node tint c-inf">
+                <span class="lbl">cCMV track&nbsp;· same day <a href="#p-C" class="xlink"><span class="xref here">C</span></a></span>
+                <span>Indication met → collect indicated specimen <b>now</b>; do not await rescreen <a href="#p-D" class="xlink"><span class="xref here">D</span></a></span>
+                <figure class="clock">
+                  <svg viewBox="0 0 300 58" role="img" aria-label="cCMV specimen window: collection from birth to 21 days of age" style="max-width: none; height: auto;">
+                    <text class="m" x="6" y="12">Birth</text>
+                    <text class="m" x="100" y="12" text-anchor="middle">7&nbsp;d</text>
+                    <text class="m" x="193" y="12" text-anchor="middle">14&nbsp;d</text>
+                    <text class="b" x="292" y="12" text-anchor="end">21&nbsp;d</text>
+                    <rect class="win" x="6" y="19" width="280" height="14"></rect>
+                    <line class="axis" x1="100" y1="19" x2="100" y2="33"></line>
+                    <line class="axis" x1="193" y1="19" x2="193" y2="33"></line>
+                    <line class="cap" x1="286" y1="15" x2="286" y2="37"></line>
+                    <text x="6" y="48">specimen collection window</text>
+                    <text class="b" x="292" y="48" text-anchor="end">collect by</text>
+                  </svg>
+                </figure>
+              </div>
+            </div>
+          </div>
+          <div class="both">Separate scales: months for hearing, days for cCMV.</div>
+        </div>
+      </div>
+    </div>
+  </section><p class="rerr"><a class="" href="../report.html#22/A">Report an error in 22 · A</a></p></div></div><div class="rp c-nb" data-t="Rescreen → diagnose → intervene" data-id="B"><button class="rsum" type="button" aria-controls="s-B" aria-expanded="false"><b>B</b><span><strong>Rescreen → diagnose → intervene</strong><em>Well nursery: 1 outpatient rescreen of both ears before 1 month; either still refers → pediatric audiology now</em></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 10l6 6 6-6"></path></svg></button><button class="rshut" type="button" aria-controls="s-B" aria-label="Close B, Rescreen → diagnose → intervene"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 14l6-6 6 6"></path></svg></button><div class="rbody" id="s-B"><section class="panel c-nb" id="p-B">
+        <div class="ph"><span class="num">B</span><h2>Rescreen → diagnose → intervene</h2><span class="src">JCIH Year 2019 Position Statement, Interpretive Criteria&nbsp;· Outpatient Rescreening&nbsp;· JCIH Audiology FAQs (2024) pp. 1–3&nbsp;· CDC Screening for Hearing Loss (2024)</span></div>
+        <div class="sub-h">Well nursery</div>
+        <ol class="steps chain">
+          <li>Initial inpatient screen.</li>
+          <li>If needed, <b>1 inpatient rescreen</b>, several hours later.</li>
+          <li>Persistent refer → <b>1 valid outpatient rescreen of both ears</b>, ASAP and <b>before 1 month</b>.</li>
+          <li>Either ear still refers → <b>pediatric audiology referral now</b> (diagnostic ABR capability).</li>
+        </ol>
+        <div class="rail rd"><span class="when">NICU</span><span class="do">AABR refer → pediatric audiologist for rescreen + diagnostic assessment; <b>OAE alone does not clear this pathway.</b> <b>Very preterm + prolonged stay → diagnostic audiology before discharge, even after PASS.</b></span></div>
+        <div class="urgent-head" style="--c:var(--nb)"><span>Repeat screening raises the chance of a false pass; middle-ear fluid must not delay diagnosis. CMV collection proceeds in parallel <a href="#p-C" class="xlink"><span class="xref here" data-p="C">C–D</span></a></span></div>
+        <div class="small"><b class="lead">Complete by:</b> screening <b>1 month</b>&nbsp;· audiologic diagnosis <b>3 months</b>&nbsp;· early intervention for confirmed hearing loss <b>6 months</b>. Programs meeting <b>1–3–6</b> should strive for <b>1–2–3</b> (diagnosis 2 months&nbsp;· intervention 3 months).</div>
+        <div class="box local small"><span class="lfx">Outpatient rescreen site <span class="lfv lun" data-local="hearing_rescreen_site" title="Not set: ask nursery RN">Not set: ask nursery RN</span></span>&nbsp;· <span class="lfx rv-soft">pediatric audiology (diagnostic ABR) <span class="lfv lun" data-local="peds_audiology_abr" title="Not set: ask charge RN">Not set: ask charge RN</span></span>&nbsp;· <span class="lfx">booking route <span class="lfv lun" data-local="audiology_booking_route" title="Not set: ask nursery RN">not set</span></span></div>
+      </section><p class="rerr"><a class="" href="../report.html#22/B">Report an error in 22 · B</a></p></div></div><div class="rp c-inf" data-t="Who needs cCMV testing?" data-id="C"><button class="rsum" type="button" aria-controls="s-C" aria-expanded="false"><b>C</b><span><strong>Who needs cCMV testing?</strong><em>Test if any: hearing nonpass, maternal HIV or CMV in pregnancy, BW or HC &lt; 10th percentile, unexplained petechiae</em></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 10l6 6 6-6"></path></svg></button><button class="rshut" type="button" aria-controls="s-C" aria-label="Close C, Who needs cCMV testing?"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 14l6-6 6 6"></path></svg></button><div class="rbody" id="s-C"><section class="panel c-inf" id="p-C">
+        <div class="ph"><span class="num">C</span><h2>Who needs cCMV testing?</h2><span class="src">AAP Clinical Report, Care of the Infant With Congenital CMV Infection (2026), Key Action Statements 2 and 4</span></div>
+        <div class="small"><b class="lead">AAP: hearing-targeted + expanded testing.</b> Test if <b>any</b>:</div>
+        <ul class="ls small ind">
+          <li><b>Initial newborn hearing-screen nonpass.</b></li>
+          <li>Maternal <b>HIV</b>, or maternal <b>CMV infection during pregnancy</b>.</li>
+          <li>Unexplained <b>petechiae, thrombocytopenia, hepatomegaly or splenomegaly</b>, elevated transaminases / direct bilirubin.</li>
+          <li>Compatible <b>CNS findings</b> or intra-abdominal calcifications.</li>
+          <li>Birth weight or head circumference <b>&lt; 10th percentile for gestational age</b>.</li>
+        </ul>
+        <div class="rail rd"><span class="when">Preterm</span><span class="do">Hearing screening delayed beyond 21&nbsp;days → <b>consider cCMV testing before 21&nbsp;days</b>.</span></div>
+        <div class="box local small"><div><b>Universal cCMV screening adopted?</b> <span class="lfv lun" data-local="universal_ccmv_adopted" title="Not set: ask nursery RN">Not set: ask nursery RN</span>&nbsp;· <span class="lfx">Screening specimen / order <span class="lfv lun" data-local="ccmv_screen_order" title="Not set: ask nursery RN">not set</span></span>&nbsp;· <span class="lfx">confirmation pathway <span class="lfv lun" data-local="ccmv_confirmation_pathway" title="Not set: ask nursery RN">not set</span></span></div><div class="mt1">Universal-screen result still pending near the diagnostic deadline → <span class="lfx rv-soft">responsible clinician / laboratory plan <span class="lfv lun" data-local="ccmv_deadline_owner" title="Not set: ask nursery RN">not set</span></span></div></div>
+      </section><p class="rerr"><a class="" href="../report.html#22/C">Report an error in 22 · C</a></p></div></div><div class="rp c-inf" data-t="Collect the right specimen" data-id="D"><button class="rsum" type="button" aria-controls="s-D" aria-expanded="false"><b>D</b><span><strong>Collect the right specimen</strong><em>Urine CMV PCR by 21 days of age; saliva positive → confirm with urine; do not await the hearing rescreen</em></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 10l6 6 6-6"></path></svg></button><button class="rshut" type="button" aria-controls="s-D" aria-label="Close D, Collect the right specimen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 14l6-6 6 6"></path></svg></button><div class="rbody" id="s-D"><section class="panel c-inf rv-col" id="p-D">
+        <div class="ph"><span class="num">D</span><h2>Collect the right specimen</h2><span class="src">CDC Laboratory Testing for CMV and Congenital CMV (2024), Tests in newborns&nbsp;· Specimen collection&nbsp;· AAP (2026) Diagnostic Testing, KAS 5&nbsp;· MDH cCMV Provider FAQ (accessed 2026)</span></div>
+        <div class="box focus clockbox rv-stack rv-nosub">
+          <span class="hero">≤ 21&nbsp;days<small>of age</small></span>
+          <div class="why"><b>Collection age determines the diagnostic window.</b> Record birth date / time and specimen date / time.</div>
+        </div>
+        <div class="urgent-head inf"><span>Obtain indicated testing promptly. Do not await outpatient rescreen or confirmed hearing loss.</span><span class="deadline">Today</span></div>
+        <table class="t spec">
+          <colgroup><col style="width:27%"><col style="width:73%"></colgroup>
+          <thead><tr><th>Specimen</th><th>Action</th></tr></thead>
+          <tbody>
+            <tr><td class="k">Urine CMV PCR</td><td>Diagnostic specimen; may be obtained directly.</td></tr>
+            <tr><td class="k">Saliva CMV PCR</td><td>Collect <b>&gt; 1&nbsp;h after breastfeeding</b>, per lab instructions. <b>VLBW preterm → urine PCR.</b></td></tr>
+            <tr><td class="k">Saliva positive</td><td>Confirm: <b>urine PCR by 21&nbsp;days</b>. Breast milk can make saliva falsely positive.</td></tr>
+            <tr><td class="k">Window nearly closed</td><td><b>Obtain urine directly</b>; avoid losing confirmation time while awaiting saliva results.</td></tr>
+          </tbody>
+        </table>
+        <ul class="ls small">
+          <li><b>IgG / IgM do not diagnose cCMV.</b></li>
+          <li>Newly positive urine / saliva <b>after 21&nbsp;days</b> cannot alone establish congenital infection.</li>
+          <li><b>Missed the window → urine PCR promptly + consult pediatric ID</b>; also request stored newborn <b>dried-blood-spot (DBS) PCR</b> when available. <b>Negative DBS does not exclude cCMV.</b></li>
+          <li>Negative universal DBS screen + compatible findings → urine PCR within the window.</li>
+        </ul>
+        <div class="box local small"><span class="lfx rv-soft">Urine CMV PCR order <span class="lfv lun" data-local="urine_cmv_pcr_order" title="Not set: ask nursery RN">Not set: ask nursery RN</span></span>&nbsp;· <span class="lfx">collection kit <span class="lfv lun" data-local="cmv_collection_kit" title="Not set: ask nursery RN">not set</span></span>&nbsp;· <span class="lfx rv-soft">laboratory contact <span class="lfv lun" data-local="cmv_lab_contact" title="Not set: ask charge RN">Not set: ask charge RN</span></span></div>
+      </section><p class="rerr"><a class="" href="../report.html#22/D">Report an error in 22 · D</a></p></div></div><div class="rp c-inf" data-t="Result returns · confirm and evaluate" data-id="E"><button class="rsum" type="button" aria-controls="s-E" aria-expanded="false"><b>E</b><span><strong>Result returns · confirm and evaluate</strong><em>Urine CMV PCR positive, collected ≤ 21 days = confirmed: CBC, liver tests, cranial US, audiology, eye exam, ID</em></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 10l6 6 6-6"></path></svg></button><button class="rshut" type="button" aria-controls="s-E" aria-label="Close E, Result returns · confirm and evaluate"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 14l6-6 6 6"></path></svg></button><div class="rbody" id="s-E"><section class="panel c-inf" id="p-E">
+        <div class="ph"><span class="num">E</span><h2>Result returns&nbsp;· confirm and evaluate</h2><span class="src">AAP (2026) cCMV Clinical Report, KAS 5–6, 15&nbsp;· MDH cCMV Provider FAQ, Screening Follow-up (state model, 2026)</span></div>
+        <div class="rail-list">
+          <div class="rail rs rv-stack"><span class="when">Saliva or DBS screen positive; <span class="nowrap">urine pending</span></span><span class="do">Urine CMV PCR <b>by 21&nbsp;days</b> (older: collect anyway + pediatric ID). <b>Assign a result owner</b> <a href="#p-H" class="xlink"><span class="xref here">H</span></a></span></div>
+          <div class="rail rs rv-lv"><span class="when">Urine positive, <span class="nowrap rv-soft">collected ≤ 21&nbsp;days</span></span><span class="do"><b>Confirmed cCMV</b> → baseline evaluation (below) and specialty coordination.</span></div>
+          <div class="rail rs rv-lv"><span class="when">Positive screen / <span class="nowrap">urine negative</span></span><span class="do">Screen contamination likely. Clinical signs or persistent concern → <b>laboratory + pediatric ID review</b>.</span></div>
+          <div class="rail rs rv-lv"><span class="when">Invalid / indeterminate</span><span class="do">Contact laboratory; <b>recollect while the window remains open</b>.</span></div>
+          <div class="rail rs rv-lv"><span class="when">Urine PCR negative</span><span class="do">Complete the hearing pathway <a href="#p-B" class="xlink"><span class="xref here">B</span></a> CMV testing does not establish hearing status. Negative DBS screen does not exclude cCMV <a href="#p-D" class="xlink"><span class="xref here">D</span></a></span></div>
+        </div>
+        <h3 class="mt0">Confirmed cCMV&nbsp;— arrange</h3>
+        <div class="eval rv-stack">
+          <ul class="ls small">
+            <li>Complete exam: growth / head circumference, neurologic findings, skin, jaundice, liver / spleen.</li>
+            <li><b>CBC with platelets&nbsp;· liver tests&nbsp;· cranial ultrasound.</b></li>
+            <li><b>Diagnostic pediatric audiology&nbsp;· ophthalmology exam.</b></li>
+          </ul>
+          <ul class="ls small">
+            <li>Pediatric ID coordination. <b>Abnormal neurologic exam or cranial ultrasound → noncontrast brain MRI.</b></li>
+            <li><b>Offer early-intervention referral</b> to every infant with cCMV disease or isolated SNHL. Neurodevelopmental assessment at 12 months; also 24 months if treated.</li>
+          </ul>
+        </div>
+        <div class="urgent-head inf push"><span>Suspected disease or hearing loss → <b>expedite evaluation</b> for treatment decisions</span><a href="#p-F" class="xlink"><span class="xref here">F</span></a></div>
+      </section><p class="rerr"><a class="" href="../report.html#22/E">Report an error in 22 · E</a></p></div></div><div class="rp c-inf" data-t="Valganciclovir · who needs urgent referral?" data-id="F"><button class="rsum" type="button" aria-controls="s-F" aria-expanded="false"><b>F</b><span><strong>Valganciclovir · who needs urgent referral?</strong><em>Moderate / severe cCMV: valganciclovir 6 months, start by age 12w6d; pediatric ID promptly, owns dosing</em></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 10l6 6 6-6"></path></svg></button><button class="rshut" type="button" aria-controls="s-F" aria-label="Close F, Valganciclovir · who needs urgent referral?"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 14l6-6 6 6"></path></svg></button><div class="rbody" id="s-F"><section class="panel c-inf" id="p-F">
+        <div class="ph"><span class="num">F</span><h2>Valganciclovir&nbsp;· who needs urgent referral?</h2><span class="src">AAP (2026) cCMV Clinical Report, Table 4, KAS 6–11&nbsp;· CDC CMV in Newborns (2025), Early treatments may help</span></div>
+        <div class="urgent-head inf"><span>cCMV disease or confirmed sensorineural hearing loss → <b>pediatric ID promptly</b>. Expedite diagnostic ABR.</span></div>
+        <table class="t tx">
+          <colgroup><col style="width:38%"><col style="width:62%"></colgroup>
+          <thead><tr><th>Findings</th><th>AAP treatment position</th></tr></thead>
+          <tbody>
+            <tr><td class="k">Moderate / severe<span class="def">CNS involvement&nbsp;· severe or multiorgan disease&nbsp;· &gt; 2 persistent or mild findings</span></td><td>Valganciclovir <b>6 months</b>.</td></tr>
+            <tr><td class="k">Isolated sensorineural hearing loss</td><td><b>6&nbsp;weeks may be offered</b> if the full baseline evaluation finds nothing else; limited evidence → decide with ID, discuss adverse effects.</td></tr>
+            <tr><td class="k">Mild<span class="def">≤ 2 transient (&lt; 2&nbsp;wk) or minor findings</span></td><td>Routine treatment unsupported; individual decision with pediatric ID.</td></tr>
+            <tr class="no"><td class="k">No disease; normal hearing</td><td>No antiviral outside research.</td></tr>
+          </tbody>
+        </table>
+        <div class="start"><span class="hero">≤ 12w6d<small>of age</small></span><span><b>When selected: start ASAP</b>, at the latest through age 12&nbsp;weeks 6&nbsp;days. Specialist owns dosing and toxicity monitoring.</span></div>
+        <div class="box local small"><span class="lfx rv-soft">Pediatric ID contact <span class="lfv lun" data-local="peds_id_contact" title="Not set: ask charge RN">Not set: ask charge RN</span></span>&nbsp;· <span class="lfx">referral route / after-hours <span class="lfv lun" data-local="peds_id_referral_route" title="Not set: ask charge RN">not set</span></span></div>
+      </section><p class="rerr"><a class="" href="../report.html#22/F">Report an error in 22 · F</a></p></div></div><div class="rp c-nb" data-t="Passed screen? Risk follow-up still matters" data-id="G"><button class="rsum" type="button" aria-controls="s-G" aria-expanded="false"><b>G</b><span><strong>Passed screen? Risk follow-up still matters</strong><em>Despite PASS: audiology by 9 months for NICU &gt; 5 days, by 12 weeks for cCMV, within 3 months of ECMO</em></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 10l6 6 6-6"></path></svg></button><button class="rshut" type="button" aria-controls="s-G" aria-label="Close G, Passed screen? Risk follow-up still matters"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 14l6-6 6 6"></path></svg></button><div class="rbody" id="s-G"><section class="panel c-nb" id="p-G">
+        <div class="ph"><span class="num">G</span><h2>Passed screen? Risk follow-up still matters</h2><span class="src">AAP Hearing Assessment (2023), Table 1 (JCIH 2019)&nbsp;· AAP (2026) cCMV, Table 6, KAS 15&nbsp;· JCIH FAQs (2024)</span></div>
+        <table class="t risk rv-cards">
+          <colgroup><col style="width:64%"><col style="width:36%"></colgroup>
+          <thead><tr><th>Risk despite PASS</th><th>Diagnostic audiology</th></tr></thead>
+          <tbody>
+            <tr><td data-x="0"><ul class="risk-list"><li>Family history of permanent childhood hearing loss</li><li>NICU <b>&gt; 5&nbsp;days</b></li><li>Hyperbilirubinemia with exchange transfusion</li><li>Aminoglycosides <b>&gt; 5&nbsp;days</b>, or shorter with toxic levels / known genetic susceptibility</li><li>HIE / asphyxia</li><li>Congenital herpes, rubella, syphilis, toxoplasmosis</li><li>Congenital microcephaly</li><li>Congenital or acquired hydrocephalus</li><li>Relevant craniofacial / temporal-bone anomalies or syndromes</li></ul></td><td data-x="1" data-l="Diagnostic audiology"><div class="rv-cell"><b>By 9 months</b>; later monitoring individualized. A normal early diagnostic ABR does not replace this follow-up.</div></td></tr>
+            <tr><td data-x="0">Possible maternal Zika in pregnancy&nbsp;· congenital Zika syndrome</td><td data-x="1" data-l="Diagnostic audiology"><div class="rv-cell"><b>AABR by 1 month</b> if passed on OAE only</div></td></tr>
+            <tr><td data-x="0">ECMO&nbsp;· meningitis / encephalitis associated with hearing loss</td><td data-x="1" data-l="Diagnostic audiology"><div class="rv-cell"><b>Within 3 months</b> of occurrence; annually to school age, sooner for concern</div></td></tr>
+            <tr><td data-x="0">Significant head trauma&nbsp;· chemotherapy</td><td data-x="1" data-l="Diagnostic audiology"><div class="rv-cell"><b>Within 3 months</b> of occurrence; then individualized</div></td></tr>
+            <tr><td data-x="0">Caregiver concern: hearing, language, delay or regression</td><td data-x="1" data-l="Diagnostic audiology"><div class="rv-cell"><b>Immediate referral</b></div></td></tr>
+          </tbody>
+        </table>
+        <div class="sched"><b class="lead">cCMV:</b> initial diagnostic audiology <b>by 12&nbsp;weeks</b>, even after PASS, so treatment can start by 12w6d. <b class="lead">AAP 2026, no recognized hearing changes:</b> recheck at <span class="ages">4, 6, 9, 12, 15, 18, 24, 30 months</span>; annually at <span class="ages">4–6 years</span>; at <span class="ages">8 and 10 years</span>. Known SNHL → audiology / ENT schedule; <b>late-onset SNHL → ophthalmology again</b>.</div>
+        <div class="small muted">Modality: JCIH: diagnostic audiology, not screening alone&nbsp;· AAP 2026: office OAE / AABR if no hearing changes.</div>
+        <div class="box local small push"><div>cCMV hearing surveillance: <span class="lfx rv-soft">adopted schedule <span class="lfv lun" data-local="ccmv_hearing_schedule" title="Not set: ask nursery RN">Not set: ask nursery RN</span></span>&nbsp;· <span class="lfx">modality <span class="lfv lun" data-local="ccmv_hearing_modality" title="Not set: ask nursery RN">not set</span></span>&nbsp;· <span class="lfx rv-soft">referral triggers <span class="lfv lun" data-local="ccmv_hearing_referral_triggers" title="Not set: ask nursery RN">not set</span></span>&nbsp;· <span class="lfx">responsible service <span class="lfv lun" data-local="ccmv_hearing_service" title="Not set: ask nursery RN">not set</span></span></div><div class="mt1">Exactly 5 NICU days (table &gt; 5&nbsp;d; JCIH FAQ ≥ 5&nbsp;d) → <span class="lfx">boundary rule <span class="lfv lun" data-local="nicu_5day_boundary_rule" title="Not set: ask nursery RN">not set</span></span>&nbsp;· <span class="lfx rv-soft">special-care-nursery classification <span class="lfv lun" data-local="scn_classification" title="Not set: ask nursery RN">not set</span></span></div></div>
+      </section><p class="rerr"><a class="" href="../report.html#22/G">Report an error in 22 · G</a></p></div></div><div class="rp c-wf" data-t="Family · document · report · close the loop" data-id="H"><button class="rsum" type="button" aria-controls="s-H" aria-expanded="false"><b>H</b><span><strong>Family · document · report · close the loop</strong><em>Before the family leaves: rescreen date, time, place and phone given; named owner for pending CMV results</em></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 10l6 6 6-6"></path></svg></button><button class="rshut" type="button" aria-controls="s-H" aria-label="Close H, Family · document · report · close the loop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 14l6-6 6 6"></path></svg></button><div class="rbody" id="s-H"><section class="panel c-wf" id="p-H">
+    <div class="ph inl"><span class="num">H</span><h2>Family&nbsp;· document&nbsp;· report&nbsp;· close the loop</h2><span class="src">ASHA Practice Portal, Documentation&nbsp;· Loss to Follow-Up (accessed 2026)&nbsp;· CDC CMV in Newborns (2025)&nbsp;· reporting is LOCAL</span></div>
+    <div class="loop rv-stack">
+      <div>
+        <div class="small"><b class="lead">Explain:</b></div>
+        <div class="say"><q>The screen needs follow-up testing. We will check both ears. CMV testing has a short collection window, so we are arranging that now.</q></div>
+        <div class="small"><b class="lead">If cCMV confirmed:</b> hearing changes can appear later, even after a passed newborn screen. Give next appointments, written contacts and family-support resources.</div>
+      </div>
+      <div>
+        <div class="small"><b class="lead">Before the family leaves:</b></div>
+        <ul class="ls check">
+          <li>Rescreen / diagnostic appointment: <b>date, time, place, phone</b> given.</li>
+          <li>Medical home, preferred language / interpreter, reliable contact confirmed.</li>
+          <li><b>Infant’s chart:</b> each ear’s result, OAE / AABR method, screening dates, risk factors, referrals.</li>
+          <li>CMV indication, specimen type, collection date / time, result or pending status.</li>
+          <li>Named owner reviews pending results, contacts family / PCP, arranges confirmation, tracks missed appointments.</li>
+        </ul>
+        <div class="xs muted">General newborn discharge readiness <a href="18.html#p-G" class="xlink"><span class="xref c-wf">18&nbsp;· G</span></a></div>
+      </div>
+      <div>
+        <div class="box local rep"><b>Hearing / EHDI reporting</b><span class="lfx rv-soft">State / program <span class="lfv lun" data-local="ehdi_program" title="Not set: ask attending">Not set: ask attending</span></span>&nbsp;· <span class="lfx">portal / form <span class="lfv lun" data-local="ehdi_portal_form" title="Not set: ask nursery RN">Not set: ask nursery RN</span></span>&nbsp;· <span class="lfx">required results / events <span class="lfv lun" data-local="ehdi_required_results" title="Not set: ask attending">not set</span></span>&nbsp;· <span class="lfx">deadline <span class="lfv lun" data-local="ehdi_deadline" title="Not set: ask attending">not set</span></span>&nbsp;· <span class="lfx">responsible role <span class="lfv lun" data-local="ehdi_responsible_role" title="Not set: ask nursery RN">not set</span></span>
+          <b>cCMV public-health reporting</b><span class="lfx">Required? <span class="lfv lun" data-local="ccmv_report_required" title="Not set: ask attending">not set</span></span>&nbsp;· <span class="lfx rv-soft">authority / form <span class="lfv lun" data-local="ccmv_report_authority_form" title="Not set: ask attending">not set</span></span>&nbsp;· <span class="lfx">deadline <span class="lfv lun" data-local="ccmv_report_deadline" title="Not set: ask attending">not set</span></span>&nbsp;· <span class="lfx">responsible role <span class="lfv lun" data-local="ccmv_report_responsible_role" title="Not set: ask nursery RN">not set</span></span>
+          <b>Pending-result owner</b><span class="lfx">Owner <span class="lfv lun" data-local="pending_result_owner" title="Not set: ask attending">not set</span></span>&nbsp;· <span class="lfx">backup <span class="lfv lun" data-local="pending_result_backup" title="Not set: ask attending">not set</span></span>&nbsp;· <span class="lfx">review deadline <span class="lfv lun" data-local="pending_result_review_deadline" title="Not set: ask attending">not set</span></span></div>
+      </div>
+    </div>
+  </section><p class="rerr"><a class="" href="../report.html#22/H">Report an error in 22 · H</a></p></div></div><details class="rsrc"><summary>Sources</summary><div><b>Sources:</b> ASHA Practice Portal, Newborn Hearing Screening (living page, accessed 2026), Technology&nbsp;· Protocols&nbsp;· Documentation and Dissemination&nbsp;· Loss to Follow-Up; JCIH Year 2019 Position Statement; JCIH FAQs (2024): Newborn Hearing Screening, Audiology, Medical Considerations; CDC Screening for Hearing Loss (2024); AAP Clinical Report, Care of the Infant With Congenital Cytomegalovirus Infection (Pediatrics 2026; doi 10.1542/peds.2026-078595), KAS 2, 4–11, Tables 4 and 6; CDC Laboratory Testing for CMV and Congenital CMV (2024); CDC CMV in Newborns (2025); Minnesota Department of Health, CMV Screening Follow-up and cCMV Provider FAQ (accessed 2026); AAP Hearing Assessment in Infants, Children, and Adolescents: Recommendations Beyond Neonatal Screening (Pediatrics 2023), Table 1. Specialist dosing and toxicity monitoring are not on this sheet. Items tagged <b>LOCAL</b> are program policy.</div></details></main><nav class="rfoot"><a id="rprev" aria-label="Previous section"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 14l6-6 6 6"></path></svg></a><a class="now" id="rnow" href="#list"><b></b><span>Sections</span></a><a id="rnext" aria-label="Next section"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 10l6 6 6-6"></path></svg></a></nav><script>(function(){
+var qn=function(t){return (t||'').toLowerCase().replace(/[\u00a0\u202f\u2009]/g,' ').replace(/\u00ad/g,'').replace(/[\u2080-\u2089]/g,function(d){return String.fromCharCode(d.charCodeAt(0)-0x2050)}).replace(/\s+/g,' ').replace(/\b\d{1,2}b? · [a-z](?![a-z0-9])/g,'').trim()};
+function qHash(h){h=(h||'').replace(/^#/,'');var i=h.indexOf('~q='),q=[];if(i>=0){try{q=decodeURIComponent(h.slice(i+3)).split(';').filter(Boolean).map(function(w){return w.split('|')})}catch(e){}h=h.slice(0,i)}return{id:h,q:q}}
+function qLine(root,q){
+  if(!root||!q.length)return null;
+  var num=function(f){return /^\d+!?$|^\?/.test(f[0])},some=q.some(function(f){return !num(f)}),R=q.map(function(f){var N=some&&num(f);var L=f.map(function(w,i){w=w.replace(/^\?/,'');var x=/!$/.test(w);if(x)w=w.slice(0,-1);return{r:new RegExp('(^|[^a-z0-9])'+w.replace(/[.*+?^${}()|[\]\\]/g,'\\</body>')+(x?'(?![a-z0-9])':'')),k:N?0.5:i?0.9:1}});L.num=N;return L}),
+  hit=function(t){var n=0,k=0;R.forEach(function(F){var b=0;F.forEach(function(x){if(x.k>b&&x.r.test(t))b=x.k});if(b){if(!F.num)n++;k+=b}});return[n,k]},
+  shown=function(e){return e.getClientRects().length>0},E=[].slice.call(root.querySelectorAll('*')).filter(function(e){return !e.closest('.src,.ph>.num,.band>.lt,summary,script,style')&&(!e.closest('svg')||e.matches('svg'))}),
+  C=[],best=0;
+  E.forEach(function(e,i){var t=qn(e.dataset&&e.dataset.q||(e.querySelector('br,div,p,td,li,span')?e.innerText:0)||e.textContent);if(!t||t.length>420&&!e.matches('img,svg'))return;var h=hit(t);if(!h[0]||!shown(e))return;C.push({e:e,n:h[0],k:h[1],t:t,i:i});if(h[0]>best)best=h[0]});
+  C=C.filter(function(c){return c.n===best});C=C.filter(function(c){return !C.some(function(d){return d!==c&&c.e!==d.e&&c.e.contains(d.e)})});
+  if(!C.length)return null;
+  var row=function(e){var x=e.closest('tr,li,.st,.rv-row,.rv-card>*,dd,dt,p,.m,.fld,h3,h4');return x&&root.contains(x)&&qn(x.textContent).length<600?x:e};
+  // a drug's own line beats a passing mention: bold name, near the start, with a dose
+  C.forEach(function(c){var r=c.row=row(c.e),t=qn(r.innerText||r.textContent),head=+getComputedStyle(c.e).fontWeight>=650;
+    c.s=c.k+(head?1.2:0)+(hit(t.slice(0,16))[0]?1:hit(t.slice(0,40))[0]?0.4:0)+(/\d\s?(mg|mcg|g|units?|ml|mmol|meq|milliunits)\b/.test(t)?1.2:/\d\s?(h|wk|min|d)\b|[<>≥≤]\s?\d/.test(t)?0.4:0)-(c.e.matches('img,svg')?0.3:0)-c.i/1e4});
+  C.sort(function(a,b){return b.s-a.s});return C[0].row}
+function qMark(e){[].forEach.call(document.querySelectorAll('.rhit'),function(x){x.classList.remove('rhit')});if(e)e.classList.add('rhit')}
+
+var P=[].slice.call(document.querySelectorAll('.rp[data-id]')),now=document.getElementById('rnow'),po=document.getElementById('rposter'),pv=document.getElementById('rprev'),nx=document.getElementById('rnext'),b=now.querySelector('b'),s=now.querySelector('span'),all=document.getElementById('rall'),cur=-2,D=document,root=D.documentElement;
+var body=function(p){return p.querySelector('.rbody')},isOpen=function(p){return p.classList.contains('open')};
+function show(p,on){p.classList.toggle('open',on);p.querySelector('.rsum').setAttribute('aria-expanded',on);if(on)body(p).removeAttribute('hidden');else body(p).setAttribute('hidden','until-found');all.textContent=P.every(isOpen)?'Close all':'Open all'}
+var start=!!D.querySelector('main').dataset.open;P.forEach(function(p){show(p,start);
+  p.querySelector('.rsum').addEventListener('click',function(){show(p,true);history.replaceState(null,'','#p-'+p.dataset.id);var t=p.getBoundingClientRect().top;if(t<60)top_(p);p.querySelector('.rshut').focus({preventScroll:true});at()});
+  p.querySelector('.rshut').addEventListener('click',function(){show(p,false);if(location.hash)history.replaceState(null,'',location.pathname);if(p.getBoundingClientRect().top<60)top_(p);p.querySelector('.rsum').focus({preventScroll:true});at()});
+  body(p).addEventListener('beforematch',function(){show(p,true)})});
+root.classList.add('jr');
+all.addEventListener('click',function(){var on=!P.every(isOpen);P.forEach(function(p){show(p,on)});at()});
+addEventListener('beforeprint',function(){P.forEach(function(p){p._o=isOpen(p);show(p,true)})});addEventListener('afterprint',function(){P.forEach(function(p){show(p,p._o)})});
+function pad(){return parseFloat(getComputedStyle(root).scrollPaddingTop)||60}
+function top_(e){scrollBy(0,e.getBoundingClientRect().top-pad())}
+// #p-B opens section B; #p-B~q=words also goes to the line that has them
+function go(h){var x=qHash(h);if(!x.id||x.id==='list'){return false}var e=D.getElementById(x.id);if(!e)return false;var p=e.closest('.rp[data-id]');if(p)show(p,true);var l=p&&qLine(body(p),x.q);qMark(l||(p&&e.closest('.rp')===p&&/^p-/.test(x.id)?p.querySelector('.band,.ph')||null:e));
+  if(l){var r=l.getBoundingClientRect(),a=p.getBoundingClientRect().top;if(r.bottom-a<innerHeight-pad()-70)top_(p);else scrollBy(0,r.top-Math.max(pad()+16,innerHeight*.22))}else top_(p&&/^p-/.test(x.id)&&e.getBoundingClientRect().top-p.getBoundingClientRect().top<90?p:e);at();return true}
+function set(i){if(i===cur)return;cur=i;var p=P[i];po.hash=p?'p-'+p.dataset.id:'poster';b.textContent=p&&/^[A-Z]$/.test(p.dataset.id)?p.dataset.id:'';s.textContent=p?p.dataset.t:'Sections';[[pv,i-1],[nx,i+1]].forEach(function(x){var q=P[x[1]];if(x[1]===-1&&i===0){x[0].href='#list';x[0].removeAttribute('aria-disabled')}else if(q){x[0].href='#p-'+q.dataset.id;x[0].removeAttribute('aria-disabled')}else{x[0].removeAttribute('href');x[0].setAttribute('aria-disabled','true')}})}
+function at(){var i=-1;for(var k=0;k<P.length;k++)if(isOpen(P[k])&&P[k].getBoundingClientRect().top<=140)i=k;if(i>=0&&P[i].getBoundingClientRect().bottom<60)i=-1;set(i)}
+var q=0;addEventListener('scroll',function(){if(!q)q=requestAnimationFrame(function(){q=0;at()})},{passive:true});at();
+[pv,nx].forEach(function(a){a.addEventListener('click',function(e){var h=a.getAttribute('href');if(!h||h==='#list')return;e.preventDefault();if(P[cur])show(P[cur],false);history.replaceState(null,'',h);go(h)})});
+addEventListener('hashchange',function(){go(location.hash)});
+D.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a||a===pv||a===nx)return;var h=a.getAttribute('href');if(h==='#list'){e.preventDefault();history.replaceState(null,'',location.pathname);scrollTo(0,0);return}if(h===location.hash){e.preventDefault();go(h)}});
+// links to another sheet remember the tapped link and its height on screen (pixels alone drift when the font loads); the back control there returns to it.
+// The gestational-age pick on 01 survives that round trip only: opened afresh, 01 starts at All (next patient).
+var S=sessionStorage,here=location.pathname,get=function(k){try{return JSON.parse(S.getItem(k))}catch(e){return null}},put=function(k,v){try{S.setItem(k,JSON.stringify(v))}catch(e){}},st=get('rv-stack')||[],y=get('rv-y'),bk=D.getElementById('rback'),opened=function(){return P.filter(isOpen).map(function(p){return p.dataset.id})},reopen=function(o){P.forEach(function(p){if(o&&o.indexOf(p.dataset.id)>=0)show(p,true)})};
+if(st.length&&st[st.length-1].p===here){st.pop();put('rv-stack',st)}
+var pk=D.querySelectorAll('.gapick input'),g=get('rv-ga');if(pk.length&&!(y&&y.p===here))put('rv-ga',null);
+// a new pick hides rows: the row being read stays where it is on the screen (focusing the hidden radio would scroll away from it)
+var B=[].slice.call(D.querySelectorAll('.rp,.gr,.gl')),T=[],snap=function(){T=B.map(function(e){return e.getClientRects().length?e.getBoundingClientRect().top:null})},hold=function(){var k=-1,d=1e9;B.forEach(function(e,i){if(T[i]!=null&&e.getClientRects().length&&Math.abs(T[i]-130)<d){d=Math.abs(T[i]-130);k=i}});if(k>=0&&scrollY>200)scrollBy(0,B[k].getBoundingClientRect().top-T[k])};
+pk.forEach(function(r){if(g===r.id&&y&&y.p===here)r.checked=true;var l=D.querySelector('label[for='+r.id+']');l.addEventListener('click',function(e){e.preventDefault();if(r.checked)return;snap();r.checked=true;r.focus({preventScroll:true});hold();put('rv-ga',r.id)});r.addEventListener('keydown',snap);r.addEventListener('change',function(){hold();put('rv-ga',r.id)})});
+var moved=0;['touchstart','wheel','keydown'].forEach(function(n){addEventListener(n,function(){moved=1},{once:true,passive:true})});
+var settle=function(f){f();if(D.fonts)D.fonts.ready.then(function(){requestAnimationFrame(function(){if(!moved)f()})})},nav=(performance.getEntriesByType('navigation')[0]||{}).type,was=get('rv-was:'+here);
+if(y&&y.p===here&&!location.hash){reopen(y.o);var L=D.querySelectorAll('main a[href]')[y.i];scrollTo(0,y.y);settle(function(){if(L)scrollBy(0,L.getBoundingClientRect().top-y.t);else scrollTo(0,y.y);at()})}
+else if(nav==='back_forward'&&was){reopen(was.o);settle(function(){scrollTo(0,was.y);at()})}
+else if(location.hash)settle(function(){go(location.hash)});
+put('rv-y',null);addEventListener('pagehide',function(){put('rv-was:'+here,{o:opened(),y:scrollY})});
+var top=st[st.length-1];var hq=null;try{hq=S.getItem('rv-q')}catch(e){}if(hq)bk.href='../index.html'+hq;
+if(top&&top.to===here){bk.querySelector('span').textContent=top.n;bk.setAttribute('aria-label','Back to '+(/^\d/.test(top.n)?'sheet ':'')+top.n);bk.onclick=function(e){e.preventDefault();put('rv-y',{p:top.p,y:top.y,i:top.i,t:top.t,o:top.o});location.href=top.p}}
+D.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('main a[href]');if(!a||a.origin!==location.origin||a.pathname===here||!/\/read\//.test(a.pathname))return;st.push({p:here,to:a.pathname,y:scrollY,o:opened(),i:[].indexOf.call(D.querySelectorAll('main a[href]'),a),t:a.getBoundingClientRect().top,n:D.querySelector('.rbar .here b').textContent});put('rv-stack',st.slice(-20))});
+if('serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('../sw.js').catch(function(){});})();</script></body></html>

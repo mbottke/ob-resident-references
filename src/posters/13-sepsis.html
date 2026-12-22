@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="en"><head><meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=10"><meta charset="utf-8"><title>Maternal sepsis: first hour</title>
+<link rel="stylesheet" href="../css/system.css">
+<style>
+  .sheet { --accent: var(--inf); }
+  .sheet .col { gap: 0.11in; }
+  .sheet .panel { gap: calc(5.5pt / var(--k)); }
+  /* right column carries the spare depth: looser rhythm between and inside its panels */
+  .sheet .col + .col { gap: calc(15pt / var(--k)); }
+  .sheet .col + .col > .panel { gap: calc(7pt / var(--k)); }
+  /* panel citation lines: quieter than the heading above them */
+  .sheet .ph .src { font-weight: 400; }
+  /* screen eligibility: governs the whole panel, read first (white surface; the rail groups it) */
+  .screen-scope { font-size: 11.5pt; line-height: 1.25; border-left: 3pt solid var(--ink); padding: 5pt 8pt; background: var(--paper); }
+  /* two-step screen */
+  .steps2 { display: grid; grid-template-columns: 1fr 1.25fr; gap: 0.14in; }
+  .steps2 > div { display: flex; flex-direction: column; border-top: 4pt solid var(--ink); background: #fff; padding: 6pt 10pt 8pt; font-size: 11.5pt; line-height: 1.28; }
+  .steps2 .k { font: 800 9.2pt/1.15 "Inter"; font-feature-settings: "case" 1, "ss04" 1; color: var(--ink); display: block; margin-bottom: 4pt; }
+  /* clinical override: read before the screen */
+  .screen-override { border-left: calc(4pt / var(--k)) solid var(--stop); padding: 4pt 8pt; font: 400 11.5pt/1.25 "Inter"; }
+  .screen-override b { font-weight: 700; }
+  .screen-override .xref { margin-left: 3pt; }
+  /* septic-shock definition: reference, outside the Step 2 outcome so both outcome rules align */
+  .shock-definition { border-left: 3pt solid var(--ink); padding: 3pt 8pt; font-size: 11.5pt; line-height: 1.28; }
+  .shock-definition .lb { font: 800 9.2pt/1.15 "Inter"; font-feature-settings: "case" 1, "ss04" 1; color: var(--ink-3); margin-right: 5pt; }
+  .steps2 .out { margin-top: auto; }
+  .steps2 .rule { font-weight: 800; margin-top: 4pt; padding-top: 4pt; border-top: 0.75pt solid var(--ink); }
+  .steps2 .rule .deadline, .steps2 .rule .xref { margin-left: 2pt; }
+  .steps2 .screen-next { display: block; margin-top: 3pt; font-size: 11.5pt; font-weight: 700; color: var(--ink); }
+  .steps2 .screen-next b { font-weight: 800; color: var(--stop); }
+  .steps2 ul.ls { gap: 2pt; }
+  img.flow { display: block; width: 100%; height: auto; margin-top: 0; }
+  /* bundle: parallel start; each deadline bound to its condition, equal weight */
+  .ph.bundle { grid-template-columns: auto minmax(0, 1fr) auto; }
+  .ph.bundle .uh { grid-column: 3; grid-row: 1 / span 2; align-self: center; flex-direction: column; align-items: flex-start; gap: 3pt; font-size: 11.5pt; line-height: 1.15; padding-right: 8pt; }
+  .fluid-action { color: var(--ink); border-left: 3pt solid var(--ink); padding: 2pt 0 2pt 8pt; line-height: 1.3; }
+  .fluid-action .lb { font-weight: 800; color: var(--ink); font-size: .9em; margin-right: 4pt; }
+  .icu-trigger { border-left: calc(4pt / var(--k)) solid var(--stop); padding: 5pt 7pt; background: var(--t-stop); font-size: 11.5pt; line-height: 1.28; }
+  .icu-trigger > b { color: var(--stop); }
+  /* antibiotic deadlines by case */
+  .abx-due { display: flex; flex-direction: column; font-size: 11.5pt; line-height: 1.25; }
+  .abx-due .rail { grid-template-columns: 2.7in minmax(0, 1fr); }
+  .abx-due .do { font-weight: 600; }
+  .abx-due .deadline { font-size: calc(11pt / var(--k)); margin-right: 4pt; }
+  .allergy > .when { color: var(--stop); font-weight: 800; }
+  .allergy > .do { font-weight: 400; }
+  .iv-note { font-size: 11.5pt; color: var(--ink-3); font-weight: 600; margin-top: 3pt; }
+  /* regimen table: one line per regimen; OR = alternative, + = addition, ( ) = choose one inside a combination */
+  table.abx td { font-size: 11.5pt; line-height: 1.3; }
+  table.abx td.k { white-space: normal; width: 1.3in; padding-left: 4pt; }
+  table.abx .dose { font-size: 1.04em; white-space: nowrap; }
+  table.abx .rg { display: block; }
+  table.abx .rg + .rg { margin-top: 3pt; }
+  table.abx { --cell-y: 4pt; }
+  table.abx .kx { display: block; font-weight: 600; color: var(--ink-3); margin-top: 2pt; }
+  table.abx .rg:has(.op) { padding-left: 1.6em; text-indent: -1.6em; }
+  table.abx .rg:has(.op) :is(.op, .xref, .dose) { text-indent: 0; }
+  table.abx .op { display: inline-block; min-width: 1.6em; font-weight: 800; color: var(--ink); }
+  table.abx .sub { display: block; color: var(--ink-3); padding-left: 1.6em; }
+  table.abx .with { font-weight: 800; }
+  /* add-ons: condition → addition */
+  .addons { display: flex; flex-direction: column; font-size: 11.5pt; line-height: 1.28; }
+  .addons .rail { grid-template-columns: 2.05in minmax(0, 1fr); }
+  .addons .rail + .rail, .abx-due .rail + .rail { border-top: 0; padding-top: 0; margin-top: 2pt; }
+  /* allergy selects the regimen: read before the table (declared after the reset above, so it wins by order) */
+  .abx-due .rail.allergy { border-top: 0.75pt solid var(--rule); padding-top: 3pt; margin-top: 3pt; }
+  .addons .do { font-weight: 400; }
+  .addons .hd { font-weight: 800; margin-bottom: 3pt; }
+  /* source control: badge is a header sibling on the title row, not nudged inside the h2 */
+  .ph.source-control { grid-template-columns: auto minmax(0, 1fr) auto; }
+  .ph.source-control > .deadline.par { grid-column: 3; grid-row: 1; align-self: center; justify-self: end; background: var(--ink-fill); margin-left: 0; }
+  .reas { gap: 3pt 10pt; font-size: 11.5pt; line-height: 1.28; }
+  .reas dt { font-weight: 800; color: var(--ink); }
+  /* LOCAL configuration fields */
+  .lf { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3pt 14pt; }
+  .lf > span { display: flex; align-items: baseline; gap: 4pt; white-space: nowrap; }
+  .lf > span.w { grid-column: 1 / -1; }
+  .lf .fl { flex: 1; min-width: 0.7in; border-bottom: 0.75pt solid var(--ink); height: 1em; }
+  .lf .fl.s { flex: none; min-width: 0; width: 0.45in; }
+  .lf .fl.xs { flex: none; min-width: 0; width: 0.3in; }
+  .lf .ne { font-weight: 800; }
+  .lf .ne-h { font-weight: 700; }
+  /* both unit rows share one set of tracks so start / step / max align vertically */
+  .lf .ne-grid { grid-column: 1 / -1; display: grid; grid-template-columns: auto 1.12in auto auto auto; justify-content: space-between; gap: 3pt 5pt; }
+  .lf .ne-grid > .ne-row { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; align-items: baseline; }
+  .lf .ne-row .fl.s { width: 0.32in; } .lf .ne-row .fl.xs { width: 0.22in; }
+  .lf .ne-row > span { display: flex; align-items: baseline; gap: 3pt; }
+  .lf .ck { flex: none; width: 0.9em; height: 0.9em; border: 1pt solid var(--ink); align-self: center; }
+</style><style>a.xlink{color:inherit;text-decoration:none}a.xlink:hover>*{outline:calc(2px / var(--f,1)) solid #1B5FA8;outline-offset:calc(1px / var(--f,1));cursor:pointer}
+  .offnav{position:sticky;top:0;z-index:99;display:flex;gap:6px;align-items:center;flex-wrap:wrap;padding:8px 12px;background:#12151C;color:#fff;font:600 14px/1 Inter,system-ui,sans-serif}
+  .offnav a,.offnav button,.offnav select{font:inherit;color:#fff;background:rgba(255,255,255,.1);border:0;border-radius:6px;padding:8px 10px;text-decoration:none;cursor:pointer}
+  .offnav select{max-width:320px}.offnav .sp{flex:1}.offnav a:hover,.offnav button:hover{background:rgba(255,255,255,.22)}
+  .offnav .me{display:none}html{scroll-padding-top:62px}
+  @media(max-width:760px){.offnav{flex-wrap:nowrap;height:48px;padding:0 6px;box-sizing:border-box;gap:4px}.offnav>*{display:none!important}.offnav>.all,.offnav>.me,.offnav>.rv{display:flex!important;align-items:center}
+    .offnav>.all,.offnav>.rv{flex:none;height:44px;padding:0 10px;box-sizing:border-box;background:none}.offnav>.all{font-size:0}.offnav>.all::before{content:"‹ All";font-size:15px}.offnav>.rv{font-size:15px;background:rgba(255,255,255,.16);height:36px}
+    .offnav>.me{flex:1;min-width:0;font-weight:600;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block!important;line-height:48px}}
+  html{-webkit-text-size-adjust:100%;text-size-adjust:100%}body{margin:0;background:#2A2E36}.fitw{margin:12px auto;box-shadow:0 2px 24px rgba(0,0,0,.45)}
+  .sheet{transform:scale(var(--f,1));transform-origin:0 0}:target{outline:calc(4px / var(--f,1)) solid #1B5FA8;outline-offset:calc(4px / var(--f,1))}
+  .rhit{outline:calc(4px / var(--f,1)) solid #1B5FA8;outline-offset:calc(4px / var(--f,1));background-color:#FFF1B8}
+  .lun{position:relative;cursor:help}.lun::after{content:"not set";position:absolute;left:0;bottom:.12em;font:600 .66em/1 Inter,system-ui,sans-serif;letter-spacing:0;color:#5B626B;white-space:nowrap}
+  @media print{.lun::after{content:none}.rhit{outline:0;background:none}.offnav{display:none}body{background:none}.fitw{display:contents}.sheet{transform:none}}</style></head>
+<body><nav class="offnav"><a href="../../index.html" title="All sheets" class="all">☰ All sheets</a><b class="me">13 Maternal sepsis</b><a class="rv" href="../../read/13.html">Reading view</a><a href="12-diabetes.html" title="Diabetes">‹ 12</a>
+    <select aria-label="Go to sheet"><option value="00-start-here.html">00 · Start here</option><option value="01-triage.html">01 · OB triage</option><option value="02-emergencies.html">02 · OB emergencies</option><option value="03-labor-efm.html">03 · Labor &amp; fetal monitoring</option><option value="04-workflow.html">04 · Workflow</option><option value="05-newborn.html">05 · Newborn</option><option value="06-postpartum.html">06 · Postpartum</option><option value="07-prenatal.html">07 · Prenatal &amp; Timing</option><option value="08-infections.html">08 · Infections</option><option value="09-early-pregnancy.html">09 · Early pregnancy</option><option value="10-feeding.html">10 · Feeding</option><option value="11-bp-meds.html">11 · BP maintenance</option><option value="12-diabetes.html">12 · Diabetes</option><option value="13-sepsis.html" selected="">13 · Maternal sepsis</option><option value="14-pp-headache.html">14 · Postpartum headache</option><option value="15-sick-newborn.html">15 · The sick newborn</option><option value="16-pe-dvt.html">16 · Suspected PE / DVT</option><option value="17-syphilis-newborn.html">17 · Maternal syphilis → newborn</option><option value="17b-syphilis-back.html">17b · Syphilis serology patterns</option><option value="18-nursery.html">18 · Nursery card</option><option value="19-med-card.html">19 · Medication companion</option><option value="20-neuraxial.html">20 · Neuraxial &amp; anticoagulation</option><option value="21-before-discharge.html">21 · Before discharge</option><option value="22-hearing-cmv.html">22 · Failed hearing screen · cCMV</option><option value="23-nicu-transfer.html">23 · NICU transferstabilize until transport</option><option value="24-substance-dyad.html">24 · Opioid- or THC-exposed dyad</option><option value="25-dyad-discharge.html">25 · Mother-baby discharge</option><option value="26-induction-labor.html">26 · Induction &amp; stages of labor</option><option value="27-ob-consult.html">27 · When to call OB/GYN</option><option value="28-fm-signal.html">28 · Fetal monitoring: signal</option><option value="29-fm-response.html">29 · Fetal monitoring: response</option></select>
+    <a href="14-pp-headache.html" title="Postpartum headache">14 ›</a><span class="sp"></span>
+    <button type="button" data-fit="width">Fit width</button><button type="button" data-fit="page">Fit page</button><button type="button" data-fit="1">Actual size</button>
+    <a href="../../pdf/13-sepsis.pdf">PDF</a></nav>
+<div class="fitw" style=""><div class="sheet portrait-18x24 c-inf" style="--k: 1.088;">
+  <header class="masthead">
+    <div>
+      <div class="kicker"><i class="dot"></i>Antepartum&nbsp;· intrapartum&nbsp;· postpartum</div>
+      <h1><span class="sid">13</span>Maternal sepsis</h1>
+    </div>
+    <div class="sub">First hour: screen, cultures and lactate, antibiotics, fluids, norepinephrine, source control.<br><span class="muted">Adult doses, IV, normal renal function.</span></div>
+    <nav class="setnav rel"><em>See also</em><a href="08-infections.html" class="xlink"><span><b>8</b>Infections</span></a><a href="02-emergencies.html" class="xlink"><span><b>2</b>Emergencies</span></a><a href="06-postpartum.html" class="xlink"><span><b>6</b>Postpartum</span></a><a href="19-med-card.html" class="xlink"><span><b>19</b>Meds card</span></a></nav>
+  </header>
+
+  <div class="cols" style="grid-template-columns: 1fr 1fr;">
+    <!-- LEFT -->
+    <div class="col">
+      <section class="panel c-inf" id="p-A">
+        <div class="ph"><span class="num">A</span><h2>Recognize</h2><span class="src">CMQCC Obstetric Sepsis Toolkit v2.0 (2025)&nbsp;· SMFM Consult #67 (2023)&nbsp;· SSC 2026</span></div>
+        <div class="screen-scope"><b>Pregnancy-adjusted screen applies ≥ 20&nbsp;wk to ≤ 72&nbsp;h postpartum.</b> Outside that window use the standard adult screen; unmodified SIRS fires in most intraamniotic infections.</div>
+        <div class="screen-override">Fever is neither necessary nor sufficient. <b>Unexplained organ dysfunction + possible infection = sepsis until proved otherwise</b> (SMFM). <a href="#p-C" class="xlink"><span class="xref here">C</span></a></div>
+        <div class="steps2">
+          <div>
+            <span class="k">Step 1&nbsp;· serious-infection screen</span>
+            <ul class="ls small">
+              <li>Oral temp &lt; 36&nbsp;°C or ≥ 38&nbsp;°C</li>
+              <li>HR &gt; 110 on recheck ≤ 20&nbsp;min</li>
+              <li>RR &gt; 24</li>
+              <li>WBC &gt; 15,000 or &lt; 4,000/µL, or &gt; 10% bands</li>
+              <li>Vitals ≤ 2&nbsp;h apart; WBC ≤ 24&nbsp;h</li>
+            </ul>
+            <div class="out">
+              <div class="rule">Possible infection + ≥ 2 criteria above → bedside evaluation <span class="deadline">≤ 30&nbsp;min</span><span class="screen-next"><b>Serious infection → antibiotics + modest fluid challenge now</b>; Step 2 labs in parallel</span></div>
+            </div>
+          </div>
+          <div style="--c:var(--stop); background:var(--t-stop)">
+            <span class="k">Step 2&nbsp;· possible infection + any 1 → sepsis</span>
+            <ul class="ls small">
+              <li>SBP &lt; 85, MAP &lt; 65, or SBP fall &gt; 40</li>
+              <li>New CPAP / BiPAP or ventilation; SpO₂ &lt; 92% or new O₂ need</li>
+              <li>Urine output &lt; 60&nbsp;mL over 2&nbsp;h</li>
+              <li>Appears toxic, confused or agitated</li>
+              <li>Cr ≥ 1.2&nbsp;mg/dL or doubled&nbsp;· bilirubin &gt; 2&nbsp;mg/dL</li>
+              <li>Platelets &lt; 100,000 or INR &gt; 1.5 or aPTT &gt; 60&nbsp;s</li>
+            </ul>
+            <div class="out">
+              <div class="rule">Sepsis → first-hour bundle now <a href="#p-C" class="xlink"><span class="xref here">C</span></a></div>
+            </div>
+          </div>
+        </div>
+        <div class="shock-definition"><span class="lb">Septic shock</span>after fluids, vasopressors needed to keep MAP ≥ 65 <b>and</b> lactate &gt; 2&nbsp;mmol/L.</div>
+        <ul class="ls small">
+          <li><b>Lactate:</b> &gt; 2&nbsp;mmol/L abnormal outside labor; in labor &gt; 4 is concerning. Don’t draw in 2nd stage or ≤ 1&nbsp;h after birth <b>unless very ill</b>. Marks severity, not organ injury.</li>
+          <li><b>qSOFA</b> (SBP ≤ 100, RR ≥ 22, altered mentation): ≈ 50% sensitive in maternal sepsis, not validated in pregnancy&nbsp;— never the only screen.</li>
+          <li><b>Mimics:</b> hemorrhage, preeclampsia, PE, amniotic fluid embolism, cardiomyopathy, DKA, adrenal crisis, pancreatitis, anaphylaxis. Use <a href="06-postpartum.html#p-A" class="xlink"><span class="xref c-wf">6&nbsp;· A</span></a> early-warning triggers postpartum.</li>
+        </ul>
+      </section>
+
+      <section class="panel c-inf grow" id="p-B">
+        <div class="ph"><span class="num">B</span><h2>Empiric antibiotics by source</h2><span class="src">SMFM #67 Table 4&nbsp;· CMQCC 2020 Tables 9–10 and v2.0 (2025)&nbsp;· IDSA</span></div>
+        <div class="abx-due">
+          <div class="rail"><span class="when">Shock / probable sepsis (Step 2 +)</span><span class="do"><span class="deadline">≤ 1&nbsp;h</span>from recognition</span></div>
+          <div class="rail"><span class="when">Possible sepsis (Step 1 only)</span><span class="do"><span class="deadline ink">≤ 3&nbsp;h</span>if concern persists</span></div>
+        <div class="rail allergy"><span class="when">Unknown source or shock + severe β-lactam allergy</span><span class="do">aztreonam <span class="dose">2&nbsp;g q8h</span> + metronidazole <span class="dose">500&nbsp;mg q8h</span> + vancomycin <span class="muted">(load below)</span>. Other sources → ID / pharmacy.</span></div>
+          <div class="iv-note">IV unless stated&nbsp;· <b>or</b> = alternative&nbsp;· <b>+</b> = add&nbsp;· ( ) = choose one within the combination</div>
+        </div>
+        <table class="t abx stripe">
+          <tbody>
+            <tr><td class="k">Unknown source or septic shock</td><td>
+              <span class="rg"><span class="with">Choose one:</span> <b>piperacillin-tazobactam</b> <span class="dose">4.5&nbsp;g q6h</span><span class="sub">or 4.5&nbsp;g q8h over 4&nbsp;h, after a first dose over 30&nbsp;min</span></span>
+              <span class="rg"><span class="op">or</span><b>meropenem</b> <span class="dose">1&nbsp;g q8h</span> (MDRO risk, recent admission)</span>
+              <span class="rg"><span class="op">+</span><span class="with">With either, add</span> <b>vancomycin</b> <span class="dose">25–30&nbsp;mg/kg load</span> (actual weight; max 3&nbsp;g)</span>
+            </td></tr>
+            <tr><td class="k">Intraamniotic infection</td><td>
+              <span class="rg">Standard: ampicillin <span class="dose">2&nbsp;g q6h</span> + gentamicin <span class="dose">5&nbsp;mg/kg q24h</span> <a href="03-labor-efm.html#p-B" class="xlink"><span class="xref c-lab">3&nbsp;· B</span></a></span>
+              <span class="rg">With end-organ injury, <b>replace</b> with one of these and <b>deliver</b>: ceftriaxone <span class="dose">2&nbsp;g q24h</span> + metronidazole <span class="dose">500&nbsp;mg q8h</span></span>
+              <span class="rg"><span class="op">or</span>piperacillin-tazobactam <span class="dose">4.5&nbsp;g q6h</span></span>
+            </td></tr>
+            <tr><td class="k">Endometritis<span class="kx">routine <a href="08-infections.html#p-E" class="xlink"><span class="xref c-inf">8&nbsp;· E</span></a></span></td><td>
+              <span class="rg">Septic: ampicillin <span class="dose">2&nbsp;g q6h</span> + gentamicin <span class="dose">5&nbsp;mg/kg q24h</span> + (clindamycin <span class="dose">900&nbsp;mg q8h</span> <b>or</b> metronidazole <span class="dose">500&nbsp;mg q8h</span>)</span>
+              <span class="rg"><span class="op">or</span>ceftriaxone <span class="dose">2&nbsp;g q24h</span> + metronidazole <span class="dose">500&nbsp;mg q8h</span></span>
+            </td></tr>
+            <tr><td class="k">Septic abortion&nbsp;· retained tissue</td><td>
+              <span class="rg">Cefoxitin <span class="dose">2&nbsp;g q6h</span> + doxycycline <span class="dose">100&nbsp;mg q12h</span></span>
+              <span class="rg"><span class="op">or</span>clindamycin <span class="dose">900&nbsp;mg q8h</span> + gentamicin <span class="dose">5&nbsp;mg/kg q24h</span>&nbsp;— <span class="with">with either regimen: evacuate.</span></span>
+            </td></tr>
+            <tr><td class="k">Wound&nbsp;· necrotizing soft tissue</td><td>
+              <span class="rg">Vancomycin <span class="muted">(load above)</span> + piperacillin-tazobactam <span class="dose">4.5&nbsp;g q6h</span> + clindamycin <span class="dose">900&nbsp;mg q8h</span>; <b>surgery now</b>.</span>
+              <span class="rg">GAS or <i>Clostridium</i>: penicillin G <span class="dose">4 million units q4h</span> + clindamycin <span class="dose">900&nbsp;mg q8h</span>.</span>
+            </td></tr>
+            <tr><td class="k">Urinary</td><td>
+              <span class="rg">Cefepime <span class="dose">sepsis dose per pharmacy</span> <b>or</b> ampicillin <span class="dose">2&nbsp;g q6h</span> + gentamicin <span class="dose">5&nbsp;mg/kg q24h</span> <span class="muted">· pyelonephritis regimens</span> <a href="08-infections.html#p-A" class="xlink"><span class="xref c-inf">8&nbsp;· A</span></a></span>
+              <span class="rg">ESBL risk → meropenem <span class="dose">1&nbsp;g q8h</span>. Other MDRO → prior cultures + ID.</span>
+            </td></tr>
+            <tr><td class="k">Pneumonia</td><td>
+              <span class="rg">Ceftriaxone <span class="dose">2&nbsp;g q24h</span> + azithromycin <span class="dose">500&nbsp;mg q24h</span></span>
+              <span class="rg"><span class="op">+</span>flu: oseltamivir <span class="dose">75&nbsp;mg PO BID</span> <a href="08-infections.html#p-F" class="xlink"><span class="xref c-inf">8&nbsp;· F</span></a></span>
+            </td></tr>
+          </tbody>
+        </table>
+        <div class="addons">
+          <div class="hd">Add-ons</div>
+          <div class="rail"><span class="when">MRSA risk</span><span class="do"><b>+ vancomycin</b> <span class="muted">(colonized, prior MRSA, wound)</span></span></div>
+          <div class="rail"><span class="when"><i>Pseudomonas</i> risk</span><span class="do">Ensure one active antipseudomonal agent is included</span></div>
+          <div class="rail"><span class="when">High MDR risk only</span><span class="do">Dual gram-negative coverage; de-escalate early <span class="muted">(prior cultures, antibiogram)</span></span></div>
+          <div class="rail"><span class="when">GAS toxic shock</span><span class="do"><b>+ clindamycin or linezolid</b> for toxin suppression</span></div>
+          <div class="rail"><span class="when">Pathogen or source known</span><span class="do"><b>Review daily and narrow antibiotics</b></span></div>
+        </div>
+        <div class="small"><b>Dosing:</b> gentamicin, vancomycin by pharmacy (weight, renal function, levels); <span class="nowrap">β-lactams</span> by prolonged infusion after the first dose (SSC 2021). <b>Lactation:</b> all compatible, metronidazole included.</div>
+        <div class="box local small lf">
+          <span>Antibiogram <i class="fl lun" data-local="antibiogram" title="Not set: ask pharmacy"></i></span>
+          <span>ID / pharmacy pager <i class="fl lun" data-local="id_pharmacy_pager" title="Not set: ask charge RN"></i></span>
+          <span class="w">First-line sepsis regimen on the order set <i class="fl lun" data-local="sepsis_first_line_regimen" title="Not set: ask pharmacy"></i></span>
+        </div>
+      </section>
+    </div>
+
+    <!-- RIGHT -->
+    <div class="col">
+      <section class="panel c-stop" id="p-C">
+        <div class="ph bundle"><span class="num">C</span><h2>First-hour bundle</h2><span class="src">SMFM #67 recs 6–15&nbsp;· CMQCC v2.0&nbsp;· <span class="nowrap">SSC 2021 / 2026</span></span>
+          <div class="urgent-head uh"><span>Every lane starts at time zero, in parallel</span><span class="deadline">Shock / sepsis (Step 2 +): antibiotics ≤ 1&nbsp;h</span><a href="13-sepsis.html#p-D" class="xlink"><span class="xref c-inf">13&nbsp;· D Source control, from time zero</span></a></div></div>
+        <div class="icu-trigger"><b>FM attending + OB/GYN to the bedside now</b> <a href="27-ob-consult.html#p-A" class="xlink"><span class="xref c-wf">27&nbsp;· A</span></a> <b>Call ICU:</b> septic shock / pressor need, MAP &lt; 65 despite 1–2&nbsp;L, new CPAP / BiPAP or ventilation, altered mentation, rising lactate.</div>
+        <img class="flow" src="../../assets/svg/flow-sepsis-bundle.svg" alt="First-hour bundle: parallel lanes from time zero — cultures and lactate, antibiotics within 1 h, 1–2 L crystalloid within 3 h, reassessment q30 min; if MAP &lt; 65 despite initial fluids, norepinephrine (immediately if unstable shock or further fluid unsafe); escalating need, vasopressin; cardiac dysfunction with hypoperfusion, dobutamine or epinephrine; pressor ≥ 4 h, hydrocortisone">
+        <div class="small fluid-action"><span class="lb">Fluids</span>3rd-trimester passive leg raise is unreliable: <b>give a 250–500&nbsp;mL test bolus.</b> <span class="muted">SSC 2026: ≥ 30&nbsp;mL/kg; SMFM: may be too much in pregnancy (lower oncotic pressure).</span></div>
+        <div class="box local small lf">
+          <span>Code Sepsis / OB rapid response <i class="fl lun" data-local="ob_rapid_response" title="Not set: ask charge RN"></i></span>
+          <span>Order set <i class="fl lun" data-local="sepsis_order_set" title="Not set: ask pharmacy"></i></span>
+          <span>Peripheral pressor policy <i class="fl lun" data-local="peripheral_pressor_policy" title="Not set: ask pharmacy"></i></span>
+          <span>Norepinephrine concentration <i class="fl s lun" data-local="norepi_concentration" title="Not set: ask pharmacy"></i> mcg/mL</span>
+          <span class="w ne-h">Norepinephrine dosing: tick one row; every field in that row’s unit</span>
+          <span class="ne-grid"><span class="ne-row"><i class="ck"></i><span class="ne">mcg/min</span><span>start <i class="fl s lun" data-local="norepi_mcgmin_start" title="Not set: ask pharmacy"></i> mcg/min</span><span>step <i class="fl s lun" data-local="norepi_mcgmin_step" title="Not set: ask pharmacy"></i> mcg/min q <i class="fl xs lun" data-local="norepi_mcgmin_interval" title="Not set: ask pharmacy"></i> min</span><span>max <i class="fl s lun" data-local="norepi_mcgmin_max" title="Not set: ask pharmacy"></i> mcg/min</span></span>
+          <span class="ne-row"><i class="ck"></i><span class="ne">mcg/kg/min</span><span>start <i class="fl s lun" data-local="norepi_mcgkgmin_start" title="Not set: ask pharmacy"></i> mcg/kg/min</span><span>step <i class="fl s lun" data-local="norepi_mcgkgmin_step" title="Not set: ask pharmacy"></i> mcg/kg/min q <i class="fl xs lun" data-local="norepi_mcgkgmin_interval" title="Not set: ask pharmacy"></i> min</span><span>max <i class="fl s lun" data-local="norepi_mcgkgmin_max" title="Not set: ask pharmacy"></i> mcg/kg/min</span></span></span>
+        </div>
+      </section>
+
+      <section class="panel c-inf" id="p-D">
+        <div class="ph source-control"><span class="num">D</span><h2>Source control</h2><span class="deadline par">In parallel from time zero</span><span class="src">SMFM #67 recs 9, 18</span></div>
+        <ul class="ls small">
+          <li><b>Uterus is the source → deliver or evacuate promptly, at any gestational age</b> (intraamniotic infection, septic abortion, retained tissue, previable PPROM with infection).</li>
+          <li>Otherwise sepsis alone is not an indication for delivery&nbsp;— deliver for obstetric indications once the mother is stabilizing.</li>
+          <li>Image early: abscess → drain (percutaneous first); necrotizing infection → debridement, hysterectomy if myometrial necrosis; remove infected lines. Higher-level care <a href="27-ob-consult.html#p-E" class="xlink"><span class="xref c-wf">27&nbsp;· E / F</span></a></li>
+        </ul>
+      </section>
+
+      <section class="panel c-fet" id="p-E">
+        <div class="ph"><span class="num">E</span><h2>The fetus</h2><span class="src">SMFM #67&nbsp;· ACOG CPG 10 (2025)</span></div>
+        <ul class="ls small">
+          <li><b>Resuscitate the mother first</b>&nbsp;— restoring maternal perfusion is intrauterine resuscitation. Monitor once she is stabilizing, if viable (at the limit of viability, per family wishes).</li>
+          <li>Fetal tachycardia, minimal variability, late decelerations usually reflect maternal fever, hypoxemia, hypotension or acidosis: correct those, then re-read the strip <a href="03-labor-efm.html#p-A" class="xlink"><span class="xref c-fet">3&nbsp;· A</span></a> <a href="29-fm-response.html#p-D" class="xlink"><span class="xref c-fet">29&nbsp;· D</span></a> before deciding on delivery.</li>
+          <li>Antenatal steroids are not contraindicated by sepsis or hydrocortisone. Call neonatology early.</li>
+        </ul>
+      </section>
+
+      <section class="panel c-wf grow" id="p-F">
+        <div class="ph"><span class="num">F</span><h2>Reassess &amp; follow up</h2><span class="src">SMFM #67 recs 13, 16, 17&nbsp;· CMQCC v2.0&nbsp;· SSC 2021</span></div>
+        <dl class="kv reas c-wf">
+          <dt>Each bolus</dt><dd>Dynamic measures (passive leg raise, pulse-pressure variation, POCUS), lungs, SpO₂.</dd>
+          <dt>Daily</dt><dd>Cultures, source, antibiotic de-escalation&nbsp;· VTE pharmacologic prophylaxis in shock&nbsp;· insulin if glucose &gt; 180&nbsp;mg/dL.</dd>
+          <dt>Discharge</dt><dd>Survivor follow-up: physical, cognitive, mood; postpartum review <a href="06-postpartum.html#p-I" class="xlink"><span class="xref c-wf">6&nbsp;· I</span></a></dd>
+        </dl>
+      </section>
+    </div>
+  </div>
+
+  <footer class="foot has-qr">
+    <div><b>Sources:</b> Society for Maternal-Fetal Medicine Consult Series #67: Maternal sepsis, Am J Obstet Gynecol 2023;229(3):B2–B19 (ACOG-endorsed; replaces #47), recommendations 1–19, Figure 2, Tables 4–5; CMQCC Improving Diagnosis and Treatment of Obstetric Sepsis, V2.0 Toolkit (2025), Obstetric Serious Infection/Sepsis Evaluation Flow Chart and V2.0 launch webinar Q&amp;A (Sep 2025); CMQCC Improving Diagnosis and Treatment of Maternal Sepsis toolkit (2020), Tables 9–10 (antibiotic doses); Evans L et al., Surviving Sepsis Campaign 2021 (Crit Care Med 2021;49:e1063–143); Surviving Sepsis Campaign Adult Guidelines 2026 (Crit Care Med, Mar 2026); Main EK et al., Obstet Gynecol 2024;143:326–35 (screening tool performance); ACOG CPG 10 Intrapartum Fetal Heart Rate Monitoring (2025). Items tagged <b>LOCAL</b> are program policy.<div class="legend"><span><span class="tag local">Local</span> program workflow / policy</span><span><span class="tag new">Updated</span> new or changed guidance</span><span><span class="tag stop">Stop</span> do not</span><span><a href="02-emergencies.html#p-B" class="xlink"><span class="xref">2&nbsp;· B</span></a> sheet&nbsp;· section</span></div></div>
+  <div class="sheet-qr"><img alt="QR: this sheet in the online kit" src="data:image/svg+xml;base64,PHN2ZyB2ZXJzaW9uPSIxLjEiIHZpZXdCb3g9IjAgMCAyOSAyOSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cGF0aCBkPSJNMCwwSDFWMUgwek0xLDBIMlYxSDF6TTIsMEgzVjFIMnpNMywwSDRWMUgzek00LDBINVYxSDR6TTUsMEg2VjFINXpNNiwwSDdWMUg2ek05LDBIMTBWMUg5ek0xMiwwSDEzVjFIMTJ6TTEzLDBIMTRWMUgxM3pNMTgsMEgxOVYxSDE4ek0yMCwwSDIxVjFIMjB6TTIyLDBIMjNWMUgyMnpNMjMsMEgyNFYxSDIzek0yNCwwSDI1VjFIMjR6TTI1LDBIMjZWMUgyNXpNMjYsMEgyN1YxSDI2ek0yNywwSDI4VjFIMjd6TTI4LDBIMjlWMUgyOHpNMCwxSDFWMkgwek02LDFIN1YySDZ6TTksMUgxMFYySDl6TTE0LDFIMTVWMkgxNHpNMTcsMUgxOFYySDE3ek0yMiwxSDIzVjJIMjJ6TTI4LDFIMjlWMkgyOHpNMCwySDFWM0gwek0yLDJIM1YzSDJ6TTMsMkg0VjNIM3pNNCwySDVWM0g0ek02LDJIN1YzSDZ6TTksMkgxMFYzSDl6TTEwLDJIMTFWM0gxMHpNMTIsMkgxM1YzSDEyek0xNiwySDE3VjNIMTZ6TTE4LDJIMTlWM0gxOHpNMTksMkgyMFYzSDE5ek0yMiwySDIzVjNIMjJ6TTI0LDJIMjVWM0gyNHpNMjUsMkgyNlYzSDI1ek0yNiwySDI3VjNIMjZ6TTI4LDJIMjlWM0gyOHpNMCwzSDFWNEgwek0yLDNIM1Y0SDJ6TTMsM0g0VjRIM3pNNCwzSDVWNEg0ek02LDNIN1Y0SDZ6TTgsM0g5VjRIOHpNOSwzSDEwVjRIOXpNMTAsM0gxMVY0SDEwek0xMywzSDE0VjRIMTN6TTE0LDNIMTVWNEgxNHpNMTUsM0gxNlY0SDE1ek0xNiwzSDE3VjRIMTZ6TTE3LDNIMThWNEgxN3pNMjAsM0gyMVY0SDIwek0yMiwzSDIzVjRIMjJ6TTI0LDNIMjVWNEgyNHpNMjUsM0gyNlY0SDI1ek0yNiwzSDI3VjRIMjZ6TTI4LDNIMjlWNEgyOHpNMCw0SDFWNUgwek0yLDRIM1Y1SDJ6TTMsNEg0VjVIM3pNNCw0SDVWNUg0ek02LDRIN1Y1SDZ6TTgsNEg5VjVIOHpNMTEsNEgxMlY1SDExek0xMiw0SDEzVjVIMTJ6TTEzLDRIMTRWNUgxM3pNMTYsNEgxN1Y1SDE2ek0xNyw0SDE4VjVIMTd6TTE4LDRIMTlWNUgxOHpNMTksNEgyMFY1SDE5ek0yMCw0SDIxVjVIMjB6TTIyLDRIMjNWNUgyMnpNMjQsNEgyNVY1SDI0ek0yNSw0SDI2VjVIMjV6TTI2LDRIMjdWNUgyNnpNMjgsNEgyOVY1SDI4ek0wLDVIMVY2SDB6TTYsNUg3VjZINnpNOSw1SDEwVjZIOXpNMTAsNUgxMVY2SDEwek0xNCw1SDE1VjZIMTR6TTE2LDVIMTdWNkgxNnpNMTgsNUgxOVY2SDE4ek0yMCw1SDIxVjZIMjB6TTIyLDVIMjNWNkgyMnpNMjgsNUgyOVY2SDI4ek0wLDZIMVY3SDB6TTEsNkgyVjdIMXpNMiw2SDNWN0gyek0zLDZINFY3SDN6TTQsNkg1VjdINHpNNSw2SDZWN0g1ek02LDZIN1Y3SDZ6TTgsNkg5VjdIOHpNMTAsNkgxMVY3SDEwek0xMiw2SDEzVjdIMTJ6TTE0LDZIMTVWN0gxNHpNMTYsNkgxN1Y3SDE2ek0xOCw2SDE5VjdIMTh6TTIwLDZIMjFWN0gyMHpNMjIsNkgyM1Y3SDIyek0yMyw2SDI0VjdIMjN6TTI0LDZIMjVWN0gyNHpNMjUsNkgyNlY3SDI1ek0yNiw2SDI3VjdIMjZ6TTI3LDZIMjhWN0gyN3pNMjgsNkgyOVY3SDI4ek0xMCw3SDExVjhIMTB6TTExLDdIMTJWOEgxMXpNMTQsN0gxNVY4SDE0ek0xNiw3SDE3VjhIMTZ6TTIwLDdIMjFWOEgyMHpNMCw4SDFWOUgwek0xLDhIMlY5SDF6TTUsOEg2VjlINXpNNiw4SDdWOUg2ek03LDhIOFY5SDd6TTksOEgxMFY5SDl6TTExLDhIMTJWOUgxMXpNMTIsOEgxM1Y5SDEyek0xMyw4SDE0VjlIMTN6TTE0LDhIMTVWOUgxNHpNMTUsOEgxNlY5SDE1ek0xNyw4SDE4VjlIMTd6TTIwLDhIMjFWOUgyMHpNMjQsOEgyNVY5SDI0ek0yNSw4SDI2VjlIMjV6TTMsOUg0VjEwSDN6TTQsOUg1VjEwSDR6TTUsOUg2VjEwSDV6TTgsOUg5VjEwSDh6TTksOUgxMFYxMEg5ek0xMCw5SDExVjEwSDEwek0xMSw5SDEyVjEwSDExek0xMiw5SDEzVjEwSDEyek0xNSw5SDE2VjEwSDE1ek0xNyw5SDE4VjEwSDE3ek0xOCw5SDE5VjEwSDE4ek0xOSw5SDIwVjEwSDE5ek0yMSw5SDIyVjEwSDIxek0yMyw5SDI0VjEwSDIzek0yNCw5SDI1VjEwSDI0ek0yNiw5SDI3VjEwSDI2ek0yNyw5SDI4VjEwSDI3ek0zLDEwSDRWMTFIM3pNNCwxMEg1VjExSDR6TTUsMTBINlYxMUg1ek02LDEwSDdWMTFINnpNOCwxMEg5VjExSDh6TTEwLDEwSDExVjExSDEwek0xMywxMEgxNFYxMUgxM3pNMTUsMTBIMTZWMTFIMTV6TTE3LDEwSDE4VjExSDE3ek0yNCwxMEgyNVYxMUgyNHpNMSwxMUgyVjEySDF6TTIsMTFIM1YxMkgyek00LDExSDVWMTJINHpNOSwxMUgxMFYxMkg5ek0xMSwxMUgxMlYxMkgxMXpNMTIsMTFIMTNWMTJIMTJ6TTE2LDExSDE3VjEySDE2ek0yMywxMUgyNFYxMkgyM3pNMjQsMTFIMjVWMTJIMjR6TTI1LDExSDI2VjEySDI1ek0xLDEySDJWMTNIMXpNMiwxMkgzVjEzSDJ6TTUsMTJINlYxM0g1ek02LDEySDdWMTNINnpNOSwxMkgxMFYxM0g5ek0xMSwxMkgxMlYxM0gxMXpNMTUsMTJIMTZWMTNIMTV6TTE2LDEySDE3VjEzSDE2ek0xOCwxMkgxOVYxM0gxOHpNMjAsMTJIMjFWMTNIMjB6TTIyLDEySDIzVjEzSDIyek0yOCwxMkgyOVYxM0gyOHpNMCwxM0gxVjE0SDB6TTQsMTNINVYxNEg0ek03LDEzSDhWMTRIN3pNOCwxM0g5VjE0SDh6TTExLDEzSDEyVjE0SDExek0xNSwxM0gxNlYxNEgxNXpNMTYsMTNIMTdWMTRIMTZ6TTE3LDEzSDE4VjE0SDE3ek0xOCwxM0gxOVYxNEgxOHpNMTksMTNIMjBWMTRIMTl6TTIwLDEzSDIxVjE0SDIwek0yMiwxM0gyM1YxNEgyMnpNMjMsMTNIMjRWMTRIMjN6TTI0LDEzSDI1VjE0SDI0ek0yNywxM0gyOFYxNEgyN3pNMjgsMTNIMjlWMTRIMjh6TTIsMTRIM1YxNUgyek02LDE0SDdWMTVINnpNNywxNEg4VjE1SDd6TTksMTRIMTBWMTVIOXpNMTAsMTRIMTFWMTVIMTB6TTE0LDE0SDE1VjE1SDE0ek0xNSwxNEgxNlYxNUgxNXpNMTYsMTRIMTdWMTVIMTZ6TTE3LDE0SDE4VjE1SDE3ek0yMSwxNEgyMlYxNUgyMXpNMjIsMTRIMjNWMTVIMjJ6TTIzLDE0SDI0VjE1SDIzek0yNSwxNEgyNlYxNUgyNXpNMjYsMTRIMjdWMTVIMjZ6TTIsMTVIM1YxNkgyek0zLDE1SDRWMTZIM3pNNCwxNUg1VjE2SDR6TTcsMTVIOFYxNkg3ek0xNiwxNUgxN1YxNkgxNnpNMjEsMTVIMjJWMTZIMjF6TTIzLDE1SDI0VjE2SDIzek0yNiwxNUgyN1YxNkgyNnpNMjgsMTVIMjlWMTZIMjh6TTAsMTZIMVYxN0gwek0yLDE2SDNWMTdIMnpNMywxNkg0VjE3SDN6TTUsMTZINlYxN0g1ek02LDE2SDdWMTdINnpNOSwxNkgxMFYxN0g5ek0xMiwxNkgxM1YxN0gxMnpNMTMsMTZIMTRWMTdIMTN6TTE0LDE2SDE1VjE3SDE0ek0xNywxNkgxOFYxN0gxN3pNMjAsMTZIMjFWMTdIMjB6TTI1LDE2SDI2VjE3SDI1ek0yNiwxNkgyN1YxN0gyNnpNMCwxN0gxVjE4SDB6TTMsMTdINFYxOEgzek01LDE3SDZWMThINXpNNywxN0g4VjE4SDd6TTgsMTdIOVYxOEg4ek05LDE3SDEwVjE4SDl6TTExLDE3SDEyVjE4SDExek0xNSwxN0gxNlYxOEgxNXpNMTYsMTdIMTdWMThIMTZ6TTE3LDE3SDE4VjE4SDE3ek0xOCwxN0gxOVYxOEgxOHpNMTksMTdIMjBWMThIMTl6TTIwLDE3SDIxVjE4SDIwek0yMiwxN0gyM1YxOEgyMnpNMjMsMTdIMjRWMThIMjN6TTI0LDE3SDI1VjE4SDI0ek0yNiwxN0gyN1YxOEgyNnpNMjcsMTdIMjhWMThIMjd6TTI4LDE3SDI5VjE4SDI4ek0wLDE4SDFWMTlIMHpNMSwxOEgyVjE5SDF6TTMsMThINFYxOUgzek00LDE4SDVWMTlINHpNNiwxOEg3VjE5SDZ6TTcsMThIOFYxOUg3ek05LDE4SDEwVjE5SDl6TTExLDE4SDEyVjE5SDExek0xNSwxOEgxNlYxOUgxNXpNMTksMThIMjBWMTlIMTl6TTIyLDE4SDIzVjE5SDIyek0yMywxOEgyNFYxOUgyM3pNMjUsMThIMjZWMTlIMjV6TTI4LDE4SDI5VjE5SDI4ek0wLDE5SDFWMjBIMHpNMiwxOUgzVjIwSDJ6TTUsMTlINlYyMEg1ek05LDE5SDEwVjIwSDl6TTEwLDE5SDExVjIwSDEwek0xMSwxOUgxMlYyMEgxMXpNMTIsMTlIMTNWMjBIMTJ6TTE1LDE5SDE2VjIwSDE1ek0yMSwxOUgyMlYyMEgyMXpNMjQsMTlIMjVWMjBIMjR6TTAsMjBIMVYyMUgwek0yLDIwSDNWMjFIMnpNNCwyMEg1VjIxSDR6TTUsMjBINlYyMUg1ek02LDIwSDdWMjFINnpNNywyMEg4VjIxSDd6TTksMjBIMTBWMjFIOXpNMTAsMjBIMTFWMjFIMTB6TTEyLDIwSDEzVjIxSDEyek0xMywyMEgxNFYyMUgxM3pNMTQsMjBIMTVWMjFIMTR6TTE1LDIwSDE2VjIxSDE1ek0xNiwyMEgxN1YyMUgxNnpNMTcsMjBIMThWMjFIMTd6TTE5LDIwSDIwVjIxSDE5ek0yMCwyMEgyMVYyMUgyMHpNMjEsMjBIMjJWMjFIMjF6TTIyLDIwSDIzVjIxSDIyek0yMywyMEgyNFYyMUgyM3pNMjQsMjBIMjVWMjFIMjR6TTI2LDIwSDI3VjIxSDI2ek0yNywyMEgyOFYyMUgyN3pNMjgsMjBIMjlWMjFIMjh6TTgsMjFIOVYyMkg4ek0xMSwyMUgxMlYyMkgxMXpNMTQsMjFIMTVWMjJIMTR6TTE1LDIxSDE2VjIySDE1ek0xOCwyMUgxOVYyMkgxOHpNMjAsMjFIMjFWMjJIMjB6TTI0LDIxSDI1VjIySDI0ek0yNSwyMUgyNlYyMkgyNXpNMCwyMkgxVjIzSDB6TTEsMjJIMlYyM0gxek0yLDIySDNWMjNIMnpNMywyMkg0VjIzSDN6TTQsMjJINVYyM0g0ek01LDIySDZWMjNINXpNNiwyMkg3VjIzSDZ6TTgsMjJIOVYyM0g4ek05LDIySDEwVjIzSDl6TTEwLDIySDExVjIzSDEwek0xMiwyMkgxM1YyM0gxMnpNMTQsMjJIMTVWMjNIMTR6TTE1LDIySDE2VjIzSDE1ek0xNiwyMkgxN1YyM0gxNnpNMTcsMjJIMThWMjNIMTd6TTE4LDIySDE5VjIzSDE4ek0xOSwyMkgyMFYyM0gxOXpNMjAsMjJIMjFWMjNIMjB6TTIyLDIySDIzVjIzSDIyek0yNCwyMkgyNVYyM0gyNHpNMjUsMjJIMjZWMjNIMjV6TTI2LDIySDI3VjIzSDI2ek0wLDIzSDFWMjRIMHpNNiwyM0g3VjI0SDZ6TTgsMjNIOVYyNEg4ek0xMSwyM0gxMlYyNEgxMXpNMTQsMjNIMTVWMjRIMTR6TTE2LDIzSDE3VjI0SDE2ek0xOCwyM0gxOVYyNEgxOHpNMTksMjNIMjBWMjRIMTl6TTIwLDIzSDIxVjI0SDIwek0yNCwyM0gyNVYyNEgyNHpNMCwyNEgxVjI1SDB6TTIsMjRIM1YyNUgyek0zLDI0SDRWMjVIM3pNNCwyNEg1VjI1SDR6TTYsMjRIN1YyNUg2ek05LDI0SDEwVjI1SDl6TTEyLDI0SDEzVjI1SDEyek0xNSwyNEgxNlYyNUgxNXpNMTYsMjRIMTdWMjVIMTZ6TTE4LDI0SDE5VjI1SDE4ek0xOSwyNEgyMFYyNUgxOXpNMjAsMjRIMjFWMjVIMjB6TTIxLDI0SDIyVjI1SDIxek0yMiwyNEgyM1YyNUgyMnpNMjMsMjRIMjRWMjVIMjN6TTI0LDI0SDI1VjI1SDI0ek0yNSwyNEgyNlYyNUgyNXpNMjgsMjRIMjlWMjVIMjh6TTAsMjVIMVYyNkgwek0yLDI1SDNWMjZIMnpNMywyNUg0VjI2SDN6TTQsMjVINVYyNkg0ek02LDI1SDdWMjZINnpNMTEsMjVIMTJWMjZIMTF6TTE0LDI1SDE1VjI2SDE0ek0xNSwyNUgxNlYyNkgxNXpNMTYsMjVIMTdWMjZIMTZ6TTE3LDI1SDE4VjI2SDE3ek0xOCwyNUgxOVYyNkgxOHpNMTksMjVIMjBWMjZIMTl6TTIwLDI1SDIxVjI2SDIwek0yNSwyNUgyNlYyNkgyNXpNMjYsMjVIMjdWMjZIMjZ6TTI3LDI1SDI4VjI2SDI3ek0yOCwyNUgyOVYyNkgyOHpNMCwyNkgxVjI3SDB6TTIsMjZIM1YyN0gyek0zLDI2SDRWMjdIM3pNNCwyNkg1VjI3SDR6TTYsMjZIN1YyN0g2ek05LDI2SDEwVjI3SDl6TTEzLDI2SDE0VjI3SDEzek0xNSwyNkgxNlYyN0gxNXpNMTksMjZIMjBWMjdIMTl6TTIxLDI2SDIyVjI3SDIxek0yMiwyNkgyM1YyN0gyMnpNMjMsMjZIMjRWMjdIMjN6TTI0LDI2SDI1VjI3SDI0ek0yNSwyNkgyNlYyN0gyNXpNMjYsMjZIMjdWMjdIMjZ6TTI3LDI2SDI4VjI3SDI3ek0wLDI3SDFWMjhIMHpNNiwyN0g3VjI4SDZ6TTgsMjdIOVYyOEg4ek0xNCwyN0gxNVYyOEgxNHpNMTUsMjdIMTZWMjhIMTV6TTE2LDI3SDE3VjI4SDE2ek0yMSwyN0gyMlYyOEgyMXpNMjMsMjdIMjRWMjhIMjN6TTI0LDI3SDI1VjI4SDI0ek0yNSwyN0gyNlYyOEgyNXpNMjYsMjdIMjdWMjhIMjZ6TTI4LDI3SDI5VjI4SDI4ek0wLDI4SDFWMjlIMHpNMSwyOEgyVjI5SDF6TTIsMjhIM1YyOUgyek0zLDI4SDRWMjlIM3pNNCwyOEg1VjI5SDR6TTUsMjhINlYyOUg1ek02LDI4SDdWMjlINnpNOCwyOEg5VjI5SDh6TTEwLDI4SDExVjI5SDEwek0xMiwyOEgxM1YyOUgxMnpNMTMsMjhIMTRWMjlIMTN6TTE0LDI4SDE1VjI5SDE0ek0xNSwyOEgxNlYyOUgxNXpNMTYsMjhIMTdWMjlIMTZ6TTE3LDI4SDE4VjI5SDE3ek0xOSwyOEgyMFYyOUgxOXpNMjEsMjhIMjJWMjlIMjF6TTIyLDI4SDIzVjI5SDIyek0yMywyOEgyNFYyOUgyM3pNMjYsMjhIMjdWMjlIMjZ6IiBmaWxsPSIjMDAwMDAwIiBmaWxsLW9wYWNpdHk9IjEiIGZpbGwtcnVsZT0ibm9uemVybyIgc3Ryb2tlPSJub25lIi8+PC9zdmc+"><span>Open on phone</span></div></footer>
+</div></div>
+
+<script>(function(){
+var qn=function(t){return (t||'').toLowerCase().replace(/[\u00a0\u202f\u2009]/g,' ').replace(/\u00ad/g,'').replace(/[\u2080-\u2089]/g,function(d){return String.fromCharCode(d.charCodeAt(0)-0x2050)}).replace(/\s+/g,' ').replace(/\b\d{1,2}b? · [a-z](?![a-z0-9])/g,'').trim()};
+function qHash(h){h=(h||'').replace(/^#/,'');var i=h.indexOf('~q='),q=[];if(i>=0){try{q=decodeURIComponent(h.slice(i+3)).split(';').filter(Boolean).map(function(w){return w.split('|')})}catch(e){}h=h.slice(0,i)}return{id:h,q:q}}
+function qLine(root,q){
+  if(!root||!q.length)return null;
+  var num=function(f){return /^\d+!?$|^\?/.test(f[0])},some=q.some(function(f){return !num(f)}),R=q.map(function(f){var N=some&&num(f);var L=f.map(function(w,i){w=w.replace(/^\?/,'');var x=/!$/.test(w);if(x)w=w.slice(0,-1);return{r:new RegExp('(^|[^a-z0-9])'+w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+(x?'(?![a-z0-9])':'')),k:N?0.5:i?0.9:1}});L.num=N;return L}),
+  hit=function(t){var n=0,k=0;R.forEach(function(F){var b=0;F.forEach(function(x){if(x.k>b&&x.r.test(t))b=x.k});if(b){if(!F.num)n++;k+=b}});return[n,k]},
+  shown=function(e){return e.getClientRects().length>0},E=[].slice.call(root.querySelectorAll('*')).filter(function(e){return !e.closest('.src,.ph>.num,.band>.lt,summary,script,style')&&(!e.closest('svg')||e.matches('svg'))}),
+  C=[],best=0;
+  E.forEach(function(e,i){var t=qn(e.dataset&&e.dataset.q||(e.querySelector('br,div,p,td,li,span')?e.innerText:0)||e.textContent);if(!t||t.length>420&&!e.matches('img,svg'))return;var h=hit(t);if(!h[0]||!shown(e))return;C.push({e:e,n:h[0],k:h[1],t:t,i:i});if(h[0]>best)best=h[0]});
+  C=C.filter(function(c){return c.n===best});C=C.filter(function(c){return !C.some(function(d){return d!==c&&c.e!==d.e&&c.e.contains(d.e)})});
+  if(!C.length)return null;
+  var row=function(e){var x=e.closest('tr,li,.st,.rv-row,.rv-card>*,dd,dt,p,.m,.fld,h3,h4');return x&&root.contains(x)&&qn(x.textContent).length<600?x:e};
+  // a drug's own line beats a passing mention: bold name, near the start, with a dose
+  C.forEach(function(c){var r=c.row=row(c.e),t=qn(r.innerText||r.textContent),head=+getComputedStyle(c.e).fontWeight>=650;
+    c.s=c.k+(head?1.2:0)+(hit(t.slice(0,16))[0]?1:hit(t.slice(0,40))[0]?0.4:0)+(/\d\s?(mg|mcg|g|units?|ml|mmol|meq|milliunits)\b/.test(t)?1.2:/\d\s?(h|wk|min|d)\b|[<>≥≤]\s?\d/.test(t)?0.4:0)-(c.e.matches('img,svg')?0.3:0)-c.i/1e4});
+  C.sort(function(a,b){return b.s-a.s});return C[0].row}
+function qMark(e){[].forEach.call(document.querySelectorAll('.rhit'),function(x){x.classList.remove('rhit')});if(e)e.classList.add('rhit')}
+var s=document.querySelector('.sheet'),b=s.parentNode,cs=getComputedStyle(s),W=parseFloat(cs.getPropertyValue('--w'))*96,H=parseFloat(cs.getPropertyValue('--h'))*96,
+  root=document.documentElement,mode=localStorage.getItem('obwall-fit')||'width',cur=0,moved=false;if(mode==='1')mode=1;
+  function fit(m){mode=m;try{localStorage.setItem('obwall-fit',m)}catch(e){}var vw=root.clientWidth-24,vh=root.clientHeight-70,
+  f=m==='width'?vw/W:m==='page'?Math.min(vw/W,vh/H):1;f=Math.max(.08,Math.min(f,4));if(f===cur)return;
+  var top=b.getBoundingClientRect().top+scrollY,at=cur&&scrollY>top?(scrollY-top)/cur:-1;cur=f;s.style.setProperty('--f',f);b.style.width=W*f+'px';b.style.height=H*f+'px';
+  if(at>=0)scrollTo(0,b.getBoundingClientRect().top+scrollY+at*f)}
+  fit(mode);['wheel','touchmove','keydown'].forEach(function(e){addEventListener(e,function(){moved=true},{once:true,passive:true})});
+  function land(){var x=qHash(location.hash),t=x.id&&document.getElementById(x.id);if(!t)return;var p=t.closest('.panel,section,.block,.stage,[data-panel]')||t,l=qLine(p,x.q);qMark(l);
+  if(l&&l.getBoundingClientRect().bottom-p.getBoundingClientRect().top>innerHeight-80)l.scrollIntoView({block:'center'});else(l?p:t).scrollIntoView({block:'start'})}
+  addEventListener('load',function(){if(!moved)land()});addEventListener('hashchange',land);
+  var rv=document.querySelector('.offnav .rv');rv.onclick=function(){if(/^#(?!poster)/.test(location.hash))rv.hash=location.hash};
+  document.querySelectorAll('[data-fit]').forEach(function(b){b.onclick=function(){fit(b.dataset.fit==='1'?1:b.dataset.fit)}});
+  document.querySelector('.offnav select').onchange=function(e){location.href=e.target.value};
+  addEventListener('resize',function(){if(mode!==1)fit(mode)});})();</script></body></html>

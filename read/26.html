@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="en"><head><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta charset="utf-8"><title>26 Induction &amp; stages of labor</title>
+<link rel="stylesheet" href="../src/css/system.css">
+<style>
+  .sheet { --accent: var(--lab); --body: 10.6pt; --gap: 0.1in; }
+  .sheet > .foot { font-size: calc(7.4pt / var(--k)); }   /* citations stay tiny */
+  .sheet .small { font-size: var(--body); line-height: 1.28; }
+  .sheet .xs { font-size: 11.5pt; line-height: 1.25; }
+  .sheet .panel { gap: 4pt; }
+  .sheet h3 { font-size: 13pt; margin-top: 2pt; }
+  .sheet > .row3, .sheet > .row2, .sheet > .panel, .sheet > .urgent-head { flex: none; }
+  .sheet > * + :is(.row3, .row2, .panel) { margin-top: var(--gap); }
+  .sheet > .masthead + * { margin-top: 0; }
+  .masthead .urgent-head.mh { font-size: 13pt; line-height: 1.2; font-weight: 600; margin-bottom: 5pt; }
+  .masthead .urgent-head.mh b { font-weight: 800; }
+  .masthead .scope { font-size: 11.5pt; line-height: 1.28; }
+  .row2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--gap); align-items: stretch; }
+  .row2.end { grid-template-columns: minmax(0, 2.1fr) minmax(0, 1fr); }
+  .row2.top { grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); }
+  .flow26 .arm > .yn { font-size: 11.5pt; }
+  .row2.de { grid-template-columns: minmax(0, 1.32fr) minmax(0, 1fr); }
+  .ripgrid { display: grid; grid-template-columns: minmax(0, 3.3fr) minmax(0, 1fr); gap: 0.2in; align-items: start; }
+  .ripgrid > .side { border-left: 0.75pt solid var(--rule); padding-left: 0.16in; gap: 4.5pt; }
+  .ripfoot { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.16in; align-items: center; }
+  .ripfoot .box.local { margin-top: 4pt; }
+  .duo2.oxyd { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.25fr); }
+  .duo2 { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); gap: 0.16in; align-items: start; }
+  .row2.top > .panel:first-child .duo2 { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); }
+  .duo2.bsh { grid-template-columns: minmax(0, 1.62fr) minmax(0, 1fr); }
+  .stack { display: flex; flex-direction: column; gap: 6pt; min-width: 0; }
+  .ph.inl.src-right .src { padding-left: 0.2in; }
+  .panel > .box.local:last-child { margin-top: auto; }
+  .lfx { white-space: nowrap; }
+  .lc26 { color: var(--ink); font-weight: 600; }
+  table.rip tr.all td { border-top: 1.2pt solid var(--ink); }
+  .sheet table.t th { font-size: 11.5pt; }
+    .stopt { color: var(--stop); }
+  .sheet .xref { margin-block: calc(-2pt / var(--k)); }   /* chips no longer set the line box (K5-16) */
+  table.rip td.k small.scope26 { color: var(--ink-2); }
+
+  /* condition → action rails */
+  .rail.r26 { grid-template-columns: 1.05in minmax(0, 1fr); font-size: var(--body); line-height: 1.28; }
+  .rail.r26 > .when { color: var(--ink); }
+  .rail.r26 > .do { font-weight: 400; }
+  .rail.r26 + .rail.r26 { margin-top: 5pt; padding-top: 5pt; }
+  .rail.r26 .hero { display: block; font-size: calc(16pt / var(--k)); margin-bottom: 1pt; }
+  .rail.r26 .when small { display: block; font: 600 11.5pt/1.2 "Inter"; color: var(--ink-3); margin-top: 2pt; }
+
+  /* checklists */
+  ul.ls.check.pre { display: grid; grid-template-columns: 1fr 1fr; gap: 3pt 10pt; font-size: var(--body); line-height: 1.24; }
+  ul.ls.check.pre > li { padding-left: 16pt; }
+  ul.ls.check.pre > li::before { width: 9.5pt; height: 9.5pt; top: .16em; border-width: 1.5pt; }
+
+  /* prohibition (stop red only here) */
+  .prohib { border-left: calc(4pt / var(--k)) solid var(--stop); background: var(--t-stop); padding: 4pt 8pt 5pt; font-size: var(--body); line-height: 1.27; }
+  .prohib .tag.stop { margin-right: 3pt; }
+  .prohib b.x { color: var(--stop); }
+
+  /* Bishop */
+  table.bishop { table-layout: fixed; --cell-y: 3.5pt; font-size: 11.5pt; }
+  table.bishop col.f { width: 28%; }
+  table.bishop td, table.bishop th { text-align: center; padding-inline: 3pt; }
+  table.bishop td:first-child, table.bishop th:first-child { text-align: left; }
+  table.bishop thead th:not(:first-child) { font: 800 13pt/1 "Inter"; letter-spacing: 0; color: var(--ink); }
+  .bish-key { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 2pt 8pt; align-items: baseline; font-size: var(--body); line-height: 1.26; }
+  .bish-key .hero { font-size: calc(17pt / var(--k)); }
+
+  /* ripening methods */
+  table.rip { table-layout: fixed; --cell-y: 3.5pt; font-size: 11.5pt; line-height: 1.25; }
+    table.rip col.h { width: 9%; } table.rip col.mi { width: 15.5%; } table.rip col.cv { width: 21%; } table.rip col.pg { width: 19%; }
+  table.rip tr.dz td { background: #fff; }
+  table.rip th { color: var(--ink); text-transform: none; letter-spacing: 0; font: 800 11.5pt/1.2 "Inter"; }
+  table.rip th .nc { font-weight: 600; color: var(--ink-3); }
+  table.rip td.k { white-space: normal; color: var(--ink); }
+  table.rip td.k small { display: block; font: 600 11.5pt/1.2 "Inter"; color: var(--ink-3); }
+  table.rip .dose { font-size: 1.08em; white-space: nowrap; }
+  table.rip .lc { color: var(--ink); font-weight: 600; }
+  table.rip .method-start { border-inline-start: .75pt solid var(--rule); padding-inline-start: 8pt; }   /* method families (fo1 #10) */
+  .rip-note { font-size: var(--body); line-height: 1.27; }
+  .out { border-top: 1.5pt solid var(--ink); padding-top: 4pt; font-size: var(--body); line-height: 1.27; }
+
+  /* oxytocin */
+  .tag.med-alert { border: 1pt solid var(--ink); background: var(--t-ink); color: var(--ink); vertical-align: .14em; margin-left: .3em; }
+  table.oxy { font-size: 11.5pt; }
+  table.oxy th.right { text-align: right; }
+  table.oxy td.num { font-size: 13pt; font-weight: 800; }
+  table.oxy th .nc { font-weight: 600; }
+
+  /* tachysystole */
+  .tachy { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 2pt 10pt; align-items: center; }
+  .tachy .hero { font-size: calc(26pt / var(--k)); font-family: "Inter Display", sans-serif; font-weight: 800; color: var(--ink); }
+  .tachy .def { font-size: var(--body); line-height: 1.26; }
+  ol.steps.s26 { font-size: var(--body); line-height: 1.27; gap: 4pt; margin-bottom: 7pt; }
+  ol.steps.s26 > li { padding-left: calc(24pt / var(--k)); }
+  ol.steps.s26 > li::before { width: calc(14pt / var(--k)); height: calc(14pt / var(--k)); top: calc(0.5pt / var(--k)); font-size: calc(10pt / var(--k)); line-height: calc(14pt / var(--k)); }   /* counter ≥ 10 pt printed (ax1 #8) */
+
+  /* centerpiece chart */
+  .lp { margin: 0; line-height: 0; break-inside: avoid; }
+  .lp > svg { display: block; width: 100%; height: auto; }
+  .lp text { font-family: "Inter", sans-serif; font-weight: 400; fill: var(--ink); }
+  .lp .b { font-weight: 700; } .lp .xb { font-weight: 800; }
+  .lp .mut { fill: var(--ink-3); }
+  .lp .lab { fill: var(--lab); } .lp .lab3 { fill: var(--lab-3); }
+  .lp .inv { fill: #fff; }
+  .lp .stopt { fill: var(--stop); }
+  .lp .grid { fill: none; stroke: var(--rule-2); stroke-width: .7; }
+  .lp .axis { fill: none; stroke: var(--ink-3); stroke-width: 1; }
+  .lp .six { fill: none; stroke: var(--lab); stroke-width: 2.2; }
+  .lp .hist { fill: none; stroke: var(--ink-3); stroke-width: 1.3; stroke-dasharray: 2 3; }
+  .lp .band-lat { fill: color-mix(in srgb, var(--lab-1) 30%, white); }
+  .lp .band-act { fill: color-mix(in srgb, var(--lab) 18%, white); }
+  .lp .stage-1 { fill: var(--lab); } .lp .stage-2 { fill: var(--lab-3); } .lp .stage-3 { fill: color-mix(in srgb, var(--lab-3) 70%, white); }
+  .lp .rib { fill: color-mix(in srgb, var(--lab) 30%, white); stroke: var(--lab); stroke-width: .8; }
+  .lp .rib-soft { fill: color-mix(in srgb, var(--lab-1) 45%, white); stroke: var(--lab); stroke-width: .8; }
+  .lp .crit { fill: none; stroke: var(--lab); stroke-width: 3; stroke-linejoin: miter; }
+  .lp .crit.alt { stroke-dasharray: 7 4; }
+  .lp .cont { fill: none; stroke: var(--lab); stroke-width: 1.6; }
+  .lp .ref { fill: none; stroke: var(--lab-3); stroke-width: 2.2; }
+  .lp .pt { fill: var(--lab); }
+  .lp .evt { fill: var(--paper); stroke: var(--lab); stroke-width: 1.6; }
+  .lp .sep { fill: none; stroke: var(--ink); stroke-width: .9; }
+  .lp-key { display: flex; flex-wrap: wrap; gap: 4pt 16pt; font-size: 11.5pt; line-height: 1.2; color: var(--ink-2); align-items: center; margin-top: 4pt; }
+  .lp-key > span { display: inline-flex; align-items: center; gap: 5pt; white-space: nowrap; }
+  .lp-key svg { width: 26pt; height: 12pt; flex: none; }
+  .lp-cap { font-size: var(--body); line-height: 1.27; display: grid; grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.4fr) minmax(0, 1.63fr); gap: 0.16in; margin-top: 2pt; align-items: start; }
+  .lp-cap > .box.local { margin-top: 6pt; }
+  .lp-cap > .t3c { order: 3; border-top: 1.5pt solid var(--ink); padding-top: 4pt; } .lp-cap .t3c .box.local { margin-top: 8pt; }
+  .lp-cap > div:not(.box) { border-top: 1.5pt solid var(--ink); padding-top: 4pt; }
+
+  /* arrest branches */
+  .flow26 .split { padding-top: 26pt; }
+  .flow26 .split > .arm::before { top: -26pt; height: 20pt; }
+  .flow26 .node { font-size: 11.5pt; line-height: 1.27; padding: 5pt 8pt 6pt; }
+  .flow26 .node.q { font-size: var(--body); }
+  .flow26 .node .act { display: block; margin-top: 4pt; padding-top: 4pt; border-top: .75pt solid var(--ink); font-weight: 800; }
+  .flow26 .node .crit26 { display: block; font: 800 13pt/1.15 "Inter"; color: var(--ink); margin: 2pt 0 3pt; }
+  .flow26 .node .crit26 .or { font: italic 700 11.5pt/1 "Inter"; color: var(--ink-3); padding: 0 3pt; }
+  .flow26 .arm > .yn { top: -21pt; }
+  .flow26 .arrow { height: 12pt; }
+  .g3 { display: grid; grid-template-columns: minmax(0, 0.74fr) minmax(0, 1.02fr) minmax(0, 1.3fr); gap: 0.16in; align-items: stretch; }
+  .flow26 .node .lbl { font-size: 11.5pt; }
+  .doc26 { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 0.16in; align-items: stretch; }
+  .doc26 > .box.local { margin-top: 6pt; }
+
+  /* third stage */
+  table.t3 { font-size: var(--body); --cell-y: 4pt; }
+  table.t3 td.k { font: 800 13pt/1.2 "Inter"; color: var(--ink); white-space: nowrap; }
+  .panel > .urgent-head { font-size: 11.5pt; line-height: 1.25; font-weight: 600; }
+  .panel > .urgent-head b { font-weight: 800; }
+</style><link rel="stylesheet" href="../src/css/reading.css"><script>document.documentElement.className='js'</script></head>
+<body class="reading" style="--rc: #825B1B;"><nav class="rbar"><a href="../index.html" id="rback" aria-label="All sheets"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5l-7 7 7 7"></path></svg><span>All</span></a><a class="here" href="#list"><b>26</b><span>Induction &amp; stages of labor</span></a><a href="../index.html#find" aria-label="Search all sheets"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"></circle><path d="M15 15l5 5"></path></svg></a><a href="../call.html" aria-label="Who to call"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h3.2l1.6 4.2-2 1.6a12 12 0 0 0 5.9 5.9l1.6-2 4.2 1.6V18a2.5 2.5 0 0 1-2.7 2.5A15.8 15.8 0 0 1 3.5 6.2 2.5 2.5 0 0 1 6 3.5z"></path></svg></a><a id="rposter" href="../src/posters/26-induction-labor.html#poster">Poster</a></nav><main class="sheet  c-lab" style="--rc: #825B1B;"><header class="rhead"><p class="rk">L&amp;D · term induction · intrapartum</p><h1><b>26</b>Induction &amp; stages of labor</h1><div class="rsub"><div class="urgent-head mh"><span><b>Maternal / fetal deterioration, Category III or high-risk II, bleeding, instability → act now; do not wait for a labor clock</b> <a href="03.html#p-A" class="xlink"><span class="xref c-fet">3&nbsp;· A</span></a> <a href="02.html#p-A" class="xlink"><span class="xref c-hem">2&nbsp;· A</span></a></span></div><div class="scope"><span class="muted">Term, live singleton, cephalic; ripening assumes intact membranes. PROM / PPROM</span> <a href="01.html#p-D" class="xlink"><span class="xref c-ptl">1&nbsp;· D</span></a> <span class="muted">TOLAC needs its own approved plan</span> <a href="03.html#p-B" class="xlink"><span class="xref c-lab">3&nbsp;· B</span></a></div></div><p class="rsee">See also<a href="03.html">3 Labor &amp; EFM</a><a href="27.html">27 OB/GYN consult</a><a href="07.html">7 Prenatal</a><a href="20.html">20 Neuraxial</a></p></header><p class="rall" id="list"><button class="" type="button" id="rall">Open all</button></p><div class="rp c-lab" data-t="Induce today?" data-id="A"><button class="rsum" type="button" aria-controls="s-A" aria-expanded="false"><b>A</b><span><strong>Induce today?</strong><em>Elective IOL ≥ 39w0d if well dated, low risk, nulliparous, after shared decision; do not defer an earlier indication</em></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 10l6 6 6-6"></path></svg></button><button class="rshut" type="button" aria-controls="s-A" aria-label="Close A, Induce today?"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 14l6-6 6 6"></path></svg></button><div class="rbody" id="s-A"><section class="panel c-lab" id="p-A">
+      <div class="ph inl src-right"><span class="num">A</span><h2>Induce today?</h2><span class="src">SMFM ARRIVE statement (2019, reaff. 2024)&nbsp;· ARRIVE (NICHD MFMU 2018)&nbsp;· ACOG/SMFM CO 831 (2021)&nbsp;· ACOG FAQ154</span></div>
+      <div class="duo2 rv-stack">
+        <div class="stack">
+          <div class="rail r26"><span class="when">Medical indication</span><span class="do">Hypertension, diabetes, growth restriction, oligohydramnios, infection, ROM or prolonged pregnancy. <b>Condition-specific timing</b> <a href="07.html#p-H" class="xlink"><span class="xref c-wf">7&nbsp;· H</span></a> Do not defer an earlier indication to 39&nbsp;wk only to reach an elective threshold.</span></div>
+          <div class="rail r26"><span class="when"><span class="hero">≥ 39w0d</span>Elective</span><span class="do">Reasonable for a well-dated, low-risk <b>nulliparous</b> patient after shared decision-making. <b>ARRIVE</b> (scheduled IOL 39w0d–39w4d): cesarean <b>18.6% vs 22.2%</b> expectant; primary adverse neonatal composite <b>not significantly reduced</b>. Discuss ripening, L&amp;D time, monitoring, alternatives, preference; ensure staffing + delivery resources.</span></div>
+          <div class="rail r26 fd26"><span class="when">Fetal death</span><span class="do"><b>Not these doses</b>: method + dose by GA and uterine history. evaluation → <b>FM attending</b> <span class="lc26"><span class="tag local">Local</span> <span class="lfx">pathway <span class="lfv lun" data-local="stillbirth_pathway" title="Not set: ask charge RN">Not set: ask charge RN</span></span></span></span></div>
+        </div>
+        <div class="stack">
+          <div class="prohib"><span class="tag stop">Stop</span><b class="x">Not the routine IOL pathway:</b> any contraindication to vaginal birth (previa, vasa previa); transverse lie; cord prolapse; active genital HSV lesions / prodrome <a href="08.html#p-D" class="xlink"><span class="xref c-inf">8&nbsp;· D</span></a>; prior classical incision, rupture or other scar requiring cesarean; compromise requiring immediate delivery → <b>call FM attending; involve OB/GYN.</b></div>
+          <h3>Before starting</h3>
+          <ul class="ls check pre rv-lv">
+            <li>Indication + dating</li><li>Presentation</li>
+            <li>Placental location</li><li>Uterine operative history</li>
+            <li>Maternal status + vitals</li><li>Membrane status</li>
+            <li>Baseline fetal assessment</li><li>Contractions + cervical exam</li>
+            <li>GBS plan</li><li>Consent</li>
+          </ul>
+          <div class="box local small"><span class="lfx">Order set <span class="lfv lun" data-local="induction_order_set" title="Not set: ask charge RN">not set</span></span>&nbsp;· <span class="lfx rv-soft">FM attending notification / OB/GYN backup <span class="lfv lun" data-local="induction_attending_notification" title="Not set: ask attending">Not set: ask attending</span></span></div>
+        </div>
+      </div>
+    </section><p class="rerr"><a class="" href="../report.html#26/A">Report an error in 26 · A</a></p></div></div><div class="rp c-lab" data-t="Assess readiness" data-id="B"><button class="rsum" type="button" aria-controls="s-B" aria-expanded="false"><b>B</b><span><strong>Assess readiness</strong><em>Bishop ≤ 6 often unfavorable → ripen; &gt; 8 favorable → amniotomy / oxytocin; 7–8 → weigh parity + exam</em></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 10l6 6 6-6"></path></svg></button><button class="rshut" type="button" aria-controls="s-B" aria-label="Close B, Assess readiness"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 14l6-6 6 6"></path></svg></button><div class="rbody" id="s-B"><section class="panel c-lab" id="p-B">
+      <div class="ph inl src-right"><span class="num">B</span><h2>Assess readiness</h2><span class="src">ACOG CPG 9 (2025) Table 1&nbsp;· NICHD/SMFM/ACOG workshop (2012)&nbsp;· NICE NG207 (2021) §1.3</span></div>
+      <div class="duo2 bsh rv-stack">
+        <div class="stack">
+          <table class="t tight bishop rv-tight rv-tight2">
+            <colgroup><col class="f"><col><col><col><col></colgroup>
+            <thead><tr><th>Bishop</th><th>0</th><th>1</th><th>2</th><th>3</th></tr></thead>
+            <tbody>
+              <tr><td class="k">Dilation, cm</td><td>Closed</td><td>1–2</td><td>3–4</td><td>5–6</td></tr>
+              <tr><td class="k">Effacement, %</td><td>0–30</td><td>40–50</td><td>60–70</td><td>≥ 80</td></tr>
+              <tr><td class="k">Station</td><td>−3</td><td>−2</td><td>−1, 0</td><td>+1, +2</td></tr>
+              <tr><td class="k">Consistency</td><td>Firm</td><td>Medium</td><td>Soft</td><td>—</td></tr>
+              <tr><td class="k">Position</td><td>Posterior</td><td>Mid</td><td>Anterior</td><td>—</td></tr>
+            </tbody>
+          </table>
+          <div class="small"><b>Add all five factors; total 0–13.</b> Higher = more favorable.</div>
+        </div>
+        <div class="stack">
+          <div class="bish-key">
+            <span class="hero">&gt; 8</span><span>favorable (traditional teaching)</span>
+            <span class="hero">7–8</span><span>no universal cutoff (CPG 9): weigh parity + exam</span>
+            <span class="hero">≤ 6</span><span>often unfavorable</span>
+          </div>
+          <div class="box decision small"><b>Unfavorable → ripen (C). Favorable → amniotomy / oxytocin (D).</b> A low score never cancels an indicated delivery.</div>
+          <div class="box local small"><span class="lfx rv-soft">Ripening threshold <span class="lfv lun" data-local="ripening_threshold" title="Not set: ask charge RN">Not set: ask charge RN</span></span></div>
+        </div>
+      </div>
+      <div class="out"><b>Membrane sweep</b> from <b>39w0d</b>: consent; placental location known; separate membranes digitally through the cervix. May bring on labor and reduce formal induction; discomfort, spotting, ROM possible.</div>
+    </section><p class="rerr"><a class="" href="../report.html#26/B">Report an error in 26 · B</a></p></div></div><div class="rp c-lab" data-t="Ripen when needed" data-id="C"><button class="rsum" type="button" aria-controls="s-C" aria-expanded="false"><b>C</b><span><strong>Ripen when needed</strong><em>Term, live fetus: miSOPROStol 25 mcg PO q2h or PV q3–6h; not if prior cesarean or surgery affecting uterine wall</em></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 10l6 6 6-6"></path></svg></button><button class="rshut" type="button" aria-controls="s-C" aria-label="Close C, Ripen when needed"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 14l6-6 6 6"></path></svg></button><div class="rbody" id="s-C"><section class="panel c-lab" id="p-C">
+    <div class="ph inl src-right"><span class="num">C</span><h2>Ripen when needed</h2><span class="src">ACOG CPG 9 (2025) Box 1, Pharmacologic / Mechanical / Outpatient, pp.151–156&nbsp;· Cervidil PI (Ferring, 2020) §§2, 4, 5, 7.1&nbsp;· Prepidil PI (Pfizer, 2025)&nbsp;· Cytotec label (Pfizer, 2026)</span></div>
+    <div class="prohib"><span class="tag stop">Stop</span><b class="x">Prior cesarean or uterine surgery affecting wall integrity: no miSOPROStol / dinoprostone, and no miSOPROStol combination.</b> Confirm labor eligibility; balloon ± oxytocin may be options <a href="03.html#p-B" class="xlink"><span class="xref c-lab">3&nbsp;· B</span></a></div>
+    <div class="ripgrid rv-stack">
+      <div class="stack">
+        <div class="rv-by"><div class="rv-card"><div class=""><b>miSOPROStol PO</b></div><div class="rv-row"><div class="rv-lab">Dose / use term, live fetus</div><div class="rv-val"><span class="dose">25&nbsp;mcg q2h</span><br>selected starting regimen; SL / buccal not routine</div></div><div class="rv-row"><div class="rv-lab">Key limits</div><div class="rv-val">PO: preparation / max doses <span class="lc"><span class="tag local">Local</span> <span class="lfv lun" data-local="miso_po_prep_max" title="Not set: ask charge RN">Not set: ask charge RN</span></span>&nbsp;· PV: schedule / maximum doses <span class="lc"><span class="tag local">Local</span> <span class="lfv lun" data-local="miso_pv_schedule_max" title="Not set: ask charge RN">not set</span></span> Not removable after administration. <b>Grand multiparity: Cytotec label advises against use</b>&nbsp;— confirm method with FM attending.</div></div><div class="rv-row"><div class="rv-lab">→ Oxytocin</div><div class="rv-val"><b>Never coadminister.</b> Oxytocin <b>≥ 4&nbsp;h after last miSOPROStol</b> (label-based; not set by CPG 9) with acceptable FHR / uterine activity. <span class="lc"><span class="tag local">Local</span> longer unit interval <span class="lfv lun" data-local="miso_oxytocin_interval" title="Not set: ask charge RN">not set</span></span></div></div></div><div class="rv-card"><div class=""><b>miSOPROStol PV</b></div><div class="rv-row"><div class="rv-lab">Dose / use term, live fetus</div><div class="rv-val"><span class="dose">25&nbsp;mcg q3–6h</span><br>ripening dose; PPH dose <a href="02.html#p-A" class="xlink"><span class="xref c-hem">2&nbsp;· A</span></a></div></div><div class="rv-row"><div class="rv-lab">Key limits</div><div class="rv-val">PO: preparation / max doses <span class="lc"><span class="tag local">Local</span> <span class="lfv lun" data-local="miso_po_prep_max" title="Not set: ask charge RN">Not set: ask charge RN</span></span>&nbsp;· PV: schedule / maximum doses <span class="lc"><span class="tag local">Local</span> <span class="lfv lun" data-local="miso_pv_schedule_max" title="Not set: ask charge RN">not set</span></span> Not removable after administration. <b>Grand multiparity: Cytotec label advises against use</b>&nbsp;— confirm method with FM attending.</div></div><div class="rv-row"><div class="rv-lab">→ Oxytocin</div><div class="rv-val"><b>Never coadminister.</b> Oxytocin <b>≥ 4&nbsp;h after last miSOPROStol</b> (label-based; not set by CPG 9) with acceptable FHR / uterine activity. <span class="lc"><span class="tag local">Local</span> longer unit interval <span class="lfv lun" data-local="miso_oxytocin_interval" title="Not set: ask charge RN">not set</span></span></div></div></div><div class="rv-card"><div class=""><b>Dinoprostone insert <span class="nc">(Cervidil)</span></b></div><div class="rv-row"><div class="rv-lab">Dose / use term, live fetus</div><div class="rv-val"><span class="dose">10&nbsp;mg PV</span> once; <b>≤ 12&nbsp;h</b>; hospital use</div></div><div class="rv-row"><div class="rv-lab">Key limits</div><div class="rv-val">Remove at labor onset, tachysystole / hypertonus, concerning FHR, ROM; before amniotomy; by 12&nbsp;h. <b>Contraindicated:</b> ≥ 6 previous term pregnancies; unexplained bleeding this pregnancy.</div></div><div class="rv-row"><div class="rv-lab">→ Oxytocin</div><div class="rv-val"><b>≥ 30&nbsp;min after removal</b></div></div></div><div class="rv-card"><div class=""><b>Dinoprostone gel <span class="nc">(Prepidil, endocervical)</span></b></div><div class="rv-row"><div class="rv-lab">Dose / use term, live fetus</div><div class="rv-val"><span class="dose">0.5&nbsp;mg</span> below internal os; repeat <b>q6h</b> if needed; <b>max 1.5&nbsp;mg/24&nbsp;h</b>; hospital use</div></div><div class="rv-row"><div class="rv-lab">Key limits</div><div class="rv-val"><b>Not recommended:</b> ≥ 6 previous term pregnancies; previa or unexplained bleeding this pregnancy.</div></div><div class="rv-row"><div class="rv-lab">→ Oxytocin</div><div class="rv-val"><b>6–12&nbsp;h after administration</b></div></div></div><div class="rv-card"><div class=""><b>Balloon / Foley</b></div><div class="rv-row"><div class="rv-lab">Dose / use term, live fetus</div><div class="rv-val">Single or double balloon; studied fills <b>30–80&nbsp;mL</b>; little gain after 6&nbsp;h</div></div><div class="rv-row"><div class="rv-lab">Key limits</div><div class="rv-val">Follow device limits. <span class="lc"><span class="tag local">Local</span> <span class="lfx">device <span class="lfv lun" data-local="balloon_device" title="Not set: ask charge RN">not set</span></span>&nbsp;· <span class="lfx">fill <span class="lfv lun" data-local="balloon_fill" title="Not set: ask charge RN">not set</span> mL</span>&nbsp;· <span class="lfx">dwell <span class="lfv lun" data-local="balloon_dwell" title="Not set: ask charge RN">not set</span> h</span>&nbsp;· <span class="lfx">removal <span class="lfv lun" data-local="balloon_removal" title="Not set: ask charge RN">not set</span></span></span></div></div><div class="rv-row"><div class="rv-lab">→ Oxytocin</div><div class="rv-val">Balloon + oxytocin or balloon + miSOPROStol may shorten induction in appropriate candidates.</div></div></div><div class="rv-all"><b>All:</b> <b>Monitor fetal status + uterine activity during pharmacologic ripening; reassess before repeat dosing.</b> Tachysystole or concerning FHR → hold further prostaglandin (E).</div></div>
+      </div>
+      <div class="stack side" style="border-left: 0px; padding-left: 0px;">
+        <div class="small"><b>Choose the method</b> by clinical findings, history, preference and setting.</div>
+        <div class="box local small"><span class="lfx">Monitoring schedule <span class="lfv lun" data-local="ripening_monitoring_schedule" title="Not set: ask charge RN">not set</span></span>&nbsp;· <span class="lfx">reassessment <span class="lfv lun" data-local="ripening_reassessment" title="Not set: ask charge RN">not set</span></span></div>
+        <div class="small"><b>Outpatient ripening:</b> selected low-risk patients without an indication for ongoing monitoring; only on the <b>approved program pathway</b> (below). Cervidil + Prepidil require hospital use; Cytotec labeling specifies hospital use for obstetric administration. Return for ROM, bleeding, reduced movement, painful regular contractions, severe pain or concern <a href="21.html" class="xlink"><span class="xref c-wf">Sheet&nbsp;21</span></a></div>
+        <div class="box local small"><span class="lfx">Eligibility / method <span class="lfv lun" data-local="outpatient_ripening_eligibility" title="Not set: ask charge RN">not set</span></span>&nbsp;· <span class="lfx">fetal assessment / observation <span class="lfv lun" data-local="outpatient_ripening_fetal_assessment" title="Not set: ask charge RN">not set</span></span>&nbsp;· <span class="lfx rv-soft">return time / contact / access <span class="lfv lun" data-local="outpatient_ripening_return" title="Not set: ask charge RN">not set</span></span></div>
+      </div>
+    </div>
+  </section><p class="rerr"><a class="" href="../report.html#26/C">Report an error in 26 · C</a></p></div></div><div class="rp c-lab" data-t="Amniotomy + oxytocin" data-id="D"><button class="rsum" type="button" aria-controls="s-D" aria-expanded="false"><b>D</b><span><strong>Amniotomy + oxytocin</strong><em>Oxytocin milliunits/min q15–40 min: low 0.5–2, ↑ 1–2; high ≥ 4, ↑ 3–6; IV pump, one approved unit order</em></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 10l6 6 6-6"></path></svg></button><button class="rshut" type="button" aria-controls="s-D" aria-label="Close D, Amniotomy + oxytocin"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 14l6-6 6 6"></path></svg></button><div class="rbody" id="s-D"><section class="panel c-lab" id="p-D">
+      <div class="ph inl src-right"><span class="num">D</span><h2>Amniotomy + oxytocin</h2><span class="src">ACOG CPG 8 (2024) pp.152–154, Table 3&nbsp;· AHRQ Labor Dystocia (2020) Table 67&nbsp;· NICE NG207 §1.7.5&nbsp;· CRICO OB Guideline 15 (2026)&nbsp;· AHRQ Safe Oxytocin tool (2023)</span></div>
+      <div class="duo2 oxyd rv-stack">
+        <div class="stack">
+          <div class="small"><b>Amniotomy</b> shortens induced / augmented labor. Confirm presentation, a stable, well-applied presenting part and placental site. <b>High / mobile head → cord prolapse risk: FM attending assesses first.</b> <b>FHR</b> before and immediately after; sudden fall → examine for cord <a href="29.html#p-A" class="xlink"><span class="xref c-fet">29&nbsp;· A</span></a> Document ROM time + fluid.</div>
+          <div class="small out"><b>On oxytocin, also assess</b> maternal vital signs, fluid intake / output, resting tone, pain and bleeding; escalate signs of uterine rupture or water intoxication. Intervals <span class="tag local">Local</span></div>
+        </div>
+        <div class="stack">
+          <table class="t tight oxy rv-tight rv-tight2">
+            <thead><tr><th>Oxytocin <span class="tag med-alert">High alert&nbsp;· IV pump</span><br><span class="nc">milliunits/min</span></th><th class="right">Start</th><th class="right">Increase</th><th class="right">Interval</th></tr></thead>
+            <tbody>
+              <tr><td class="k">Low-dose</td><td class="num">0.5–2</td><td class="num">1–2</td><td class="num">15–40&nbsp;min</td></tr>
+              <tr><td class="k">High-dose</td><td class="num">≥ 4</td><td class="num">3–6</td><td class="num">15–40&nbsp;min</td></tr>
+            </tbody>
+          </table>
+          <div class="small">Published regimen categories; <b>use one approved unit order</b>. Either is reasonable; high-dose is not an individualized starting order. <b>Monitor FHR + uterine activity continuously</b>; validate the signals <a href="28.html#p-A" class="xlink"><span class="xref c-fet">28&nbsp;· A</span></a> <a href="28.html#p-D" class="xlink"><span class="xref c-fet">28&nbsp;· D</span></a>. Titrate to clinical response.</div>
+        </div>
+      </div>
+      <div class="box local small"><span class="lfx">Bag concentration <span class="lfv lun" data-local="oxytocin_concentration" title="Not set: ask charge RN">Not set: ask charge RN</span></span>&nbsp;· <span class="lfx">start / increment / interval <span class="lfv lun" data-local="oxytocin_start_increment_interval" title="Not set: ask charge RN">not set</span></span>&nbsp;· <span class="lfx"><b>maximum rate <span class="lfv lun" data-local="oxytocin_max_rate" title="Not set: ask charge RN">not set</span></b></span>&nbsp;· <span class="lfx">escalation threshold <span class="lfv lun" data-local="oxytocin_escalation_threshold" title="Not set: ask charge RN">not set</span></span>&nbsp;· <span class="lfx rv-soft">restart rules / who authorizes <span class="lfv lun" data-local="oxytocin_restart_rules" title="Not set: ask charge RN">not set</span></span>&nbsp;· <span class="lfx">RN standing-order actions <span class="lfv lun" data-local="oxytocin_rn_standing_orders" title="Not set: ask charge RN">not set</span></span></div>
+    </section><p class="rerr"><a class="" href="../report.html#26/D">Report an error in 26 · D</a></p></div></div><div class="rp c-lab" data-t="Too many contractions?" data-id="E"><button class="rsum" type="button" aria-controls="s-E" aria-expanded="false"><b>E</b><span><strong>Too many contractions?</strong><em>&gt; 5 contractions / 10 min: reduce / stop oxytocin, hold miSOPROStol, remove insert; concerning FHR → respond now</em></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 10l6 6 6-6"></path></svg></button><button class="rshut" type="button" aria-controls="s-E" aria-label="Close E, Too many contractions?"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 14l6-6 6 6"></path></svg></button><div class="rbody" id="s-E"><section class="panel c-lab" id="p-E">
+      <div class="ph inl src-right"><span class="num">E</span><h2>Too many contractions?</h2><span class="src">ACOG CPG 10 (2025) Tables 1–2, pp.589–590, 594–595</span></div>
+      <div class="tachy rv-lv"><span class="hero">&gt; 5 / 10&nbsp;min</span><span class="def"><b>Tachysystole</b>, averaged over 30&nbsp;min. Assess FHR, resting time, context <a href="28.html#p-E" class="xlink"><span class="xref c-fet">28&nbsp;· E</span></a> Also assess prolonged contractions and incomplete relaxation. <b>Concerning FHR → respond now</b>; do not wait to complete the 30‑min average.</span></div>
+      <ol class="steps s26">
+        <li><b>Reduce / stop induction agents</b>; withhold further miSOPROStol; remove dinoprostone insert.</li>
+        <li><b>Call FM attending; Category III → + OB/GYN to the bedside now, alert anesthesia + neonatal team</b> <a href="03.html#p-A" class="xlink"><span class="xref c-fet">3&nbsp;· A</span></a> Hypertonus after neuraxial <a href="29.html#p-B" class="xlink"><span class="xref c-fet">29&nbsp;· B</span></a></li>
+        <li>Persistent <b>Category III or high-risk II</b> after oxytocin off → <b>uterine relaxant:</b> terbutaline <span class="dose">0.25&nbsp;mg SUBQ</span> <span class="tag local">Local</span> per approved order. Category III not resolving → <b>expedite delivery</b>; relaxant never delays it.</li>
+        <li>Resume only when resolved + FHR reassuring, per restart orders.</li>
+      </ol>
+      <div class="box local small"><span class="lfx rv-soft">Notification / hold criteria <span class="lfv lun" data-local="uterine_activity_hold_criteria" title="Not set: ask charge RN">Not set: ask charge RN</span></span>&nbsp;· <span class="lfx rv-soft">relaxant repeat limits / hold rules <span class="lfv lun" data-local="uterine_relaxant_protocol" title="Not set: ask charge RN">not set</span></span></div>
+    </section><p class="rerr"><a class="" href="../report.html#26/E">Report an error in 26 · E</a></p></div></div><div class="rp c-lab" data-t="Stages of labor — name the stage, use the right clock" data-id="F"><button class="rsum" type="button" aria-controls="s-F" aria-expanded="false"><b>F</b><span><strong>Stages of labor — name the stage, use the right clock</strong><em>Active phase starts at 6 cm; no latent-arrest cutoff; pushing prolonged: nulliparous &gt; 3 h, multiparous &gt; 2 h</em></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 10l6 6 6-6"></path></svg></button><button class="rshut" type="button" aria-controls="s-F" aria-label="Close F, Stages of labor — name the stage, use the right clock"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 14l6-6 6 6"></path></svg></button><div class="rbody" id="s-F"><section class="panel c-lab" data-tile-keep="" id="p-F">
+    <div class="ph inl src-right"><span class="num">F</span><h2>Stages of labor&nbsp;— name the stage, use the right clock</h2><span class="src">ACOG CPG 8 (2024) Normal / Latent / Active Labor, Second Stage, pp.149–158&nbsp;· NICHD Consortium on Safe Labor (Zhang 2010)&nbsp;· WHO/FIGO/ICM PPH (2025) Rec. 30–31</span></div>
+    <figure class="lp" aria-label="Stages of labor chart">
+<!--LP-->
+<div class="rv-x" tabindex="0"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1192.32 346" role="img" aria-labelledby="lp26-t lp26-d" style="max-width: none; width: 1100px; height: auto;"><title id="lp26-t">Stages of labor: dilation bands, clocks, descriptive durations and decision criteria</title><desc id="lp26-d">First stage: latent phase from labor onset to under 6&nbsp;cm (more than 16&nbsp;h may be called prolonged; no validated arrest cutoff); active phase 6 to 10&nbsp;cm with a 1&nbsp;cm per 2&nbsp;h protraction reference. Failed induction: oxytocin at least 12 to 18&nbsp;h after ROM. Active-phase arrest: at least 6&nbsp;cm with ROM and no change for 4&nbsp;h with adequate or 6&nbsp;h with inadequate contractions on oxytocin. Second stage: prolonged pushing more than 3&nbsp;h nulliparous, more than 2&nbsp;h multiparous. Third stage: action points at 15&nbsp;min (reassess) and 30&nbsp;min (prepare manual removal).</desc><rect x="66.0" y="0.0" width="646.0" height="22.0" class="stage-1"></rect><text x="74.0" y="15.5" font-size="12" text-anchor="start" class="xb inv">FIRST STAGE</text><rect x="752.0" y="0.0" width="214.0" height="22.0" class="stage-2"></rect><text x="760.0" y="15.5" font-size="12" text-anchor="start" class="xb inv">SECOND STAGE</text><rect x="1000.0" y="0.0" width="192.3" height="22.0" class="stage-3"></rect><text x="1008.0" y="15.5" font-size="12" text-anchor="start" class="xb inv">THIRD STAGE</text><text x="172.0" y="15.5" font-size="12" text-anchor="start" class="inv">onset → complete (10&nbsp;cm)</text><text x="868.0" y="15.5" font-size="12" text-anchor="start" class="inv">→ birth</text><text x="1106.0" y="15.5" font-size="12" text-anchor="start" class="inv">→ placenta</text><text x="66.0" y="44.0" font-size="16" text-anchor="start" class="xb">Latent phase</text><text x="176.0" y="44.0" font-size="12.5" text-anchor="start" class="b lab3">labor onset → &lt; 6&nbsp;cm</text><text x="428.0" y="44.0" font-size="16" text-anchor="start" class="xb">Active phase</text><text x="540.0" y="44.0" font-size="12.5" text-anchor="start" class="b lab3">6&nbsp;cm → complete, 10&nbsp;cm</text><text x="752.0" y="44.0" font-size="16" text-anchor="start" class="xb">Complete → birth</text><text x="1000.0" y="44.0" font-size="16" text-anchor="start" class="xb">Birth → placenta</text><rect x="66.0" y="130.8" width="338.0" height="91.2" class="band-lat"></rect><rect x="428.0" y="70.0" width="284.0" height="60.8" class="band-act"></rect><path d="M66 222.0H404 M428 222.0H712" class="grid"></path><text x="52.0" y="226.0" font-size="12" text-anchor="end" class="mut">0</text><path d="M66 191.6H404 M428 191.6H712" class="grid"></path><text x="52.0" y="195.6" font-size="12" text-anchor="end" class="mut">2</text><path d="M66 161.2H404 M428 161.2H712" class="grid"></path><text x="52.0" y="165.2" font-size="12" text-anchor="end" class="mut">4</text><path d="M66 130.8H404 M428 130.8H712" class="grid"></path><path d="M66 100.4H404 M428 100.4H712" class="grid"></path><text x="52.0" y="104.4" font-size="12" text-anchor="end" class="mut">8</text><path d="M66 70.0H404 M428 70.0H712" class="grid"></path><text x="52.0" y="74.0" font-size="12" text-anchor="end" class="mut">10</text><text x="52.0" y="135.8" font-size="15" text-anchor="end" class="xb lab">6</text><text x="0.0" y="58.0" font-size="11.5" text-anchor="start" class="b mut">cm dilated</text><path d="M66 130.8H712" class="six"></path><path d="M66 161.2H404" class="hist"></path><text x="74.0" y="90.0" font-size="12" text-anchor="start" class="b">Ripening before labor is not</text><text x="74.0" y="104.0" font-size="12" text-anchor="start" class="b">itself latent labor.</text><text x="74.0" y="155.2" font-size="11.5" text-anchor="start" class="mut">≈ 4&nbsp;cm: historical active-phase start (Friedman)</text><text x="74.0" y="122.8" font-size="13" text-anchor="start" class="xb lab3">6&nbsp;cm: active phase begins (Zhang; CPG 8)</text><path d="M66 70V222H404 M428 70V222H712" class="axis"></path><path d="M66.0 222v5" class="axis"></path><text x="66.0" y="239.0" font-size="12" text-anchor="start">0</text><path d="M133.6 222v5" class="axis"></path><text x="133.6" y="239.0" font-size="12" text-anchor="middle">4</text><path d="M201.2 222v5" class="axis"></path><text x="201.2" y="239.0" font-size="12" text-anchor="middle">8</text><path d="M268.8 222v5" class="axis"></path><text x="268.8" y="239.0" font-size="12" text-anchor="middle">12</text><path d="M336.4 222v5" class="axis"></path><text x="336.4" y="239.0" font-size="12" text-anchor="middle">16</text><path d="M404.0 222v5" class="axis"></path><text x="404.0" y="239.0" font-size="12" text-anchor="end">20</text><text x="66.0" y="254.0" font-size="11.5" text-anchor="start" class="mut">hours from labor onset</text><text x="74.0" y="179.2" font-size="12" text-anchor="start" class="b">Progress before 6&nbsp;cm can be slow.</text><path d="M336.4 134.8V222" class="grid"></path><rect x="336.4" y="206.0" width="67.6" height="11.0" class="rib"></rect><text x="330.4" y="202.0" font-size="12" text-anchor="end" class="b">&gt; 16&nbsp;h may be called prolonged</text><text x="330.4" y="216.0" font-size="12" text-anchor="end">no validated latent-arrest cutoff</text><path d="M428.0 222v5" class="axis"></path><text x="428.0" y="239.0" font-size="12" text-anchor="start">0</text><path d="M499.0 222v5" class="axis"></path><text x="499.0" y="239.0" font-size="12" text-anchor="middle">2</text><path d="M570.0 222v5" class="axis"></path><text x="570.0" y="239.0" font-size="12" text-anchor="middle">4</text><path d="M641.0 222v5" class="axis"></path><text x="641.0" y="239.0" font-size="12" text-anchor="middle">6</text><path d="M712.0 222v5" class="axis"></path><text x="712.0" y="239.0" font-size="12" text-anchor="end">8</text><text x="428.0" y="254.0" font-size="11.5" text-anchor="start" class="mut">hours in active phase</text><path d="M450 108H521V92.8" class="ref"></path><text x="436.0" y="88.0" font-size="15" text-anchor="start" class="xb lab3">1&nbsp;cm / 2&nbsp;h</text><text x="485.5" y="123.0" font-size="12" text-anchor="middle" class="b lab3">2&nbsp;h</text><text x="527.0" y="104.0" font-size="12" text-anchor="start" class="b lab3">1&nbsp;cm</text><text x="704.0" y="104.8" font-size="12" text-anchor="end" class="b">slower = protraction</text><text x="704.0" y="119.8" font-size="12" text-anchor="end">→ assess (G)</text><text x="436.0" y="150.8" font-size="12" text-anchor="start" class="b">Active-phase rules apply only</text><text x="436.0" y="164.8" font-size="12" text-anchor="start">from 6&nbsp;cm. Slow-but-progressing</text><text x="436.0" y="178.8" font-size="12" text-anchor="start">labor with reassuring status is</text><text x="436.0" y="192.8" font-size="12" text-anchor="start">not a cesarean indication.</text><text x="66.0" y="270.0" font-size="12.5" text-anchor="start" class="xb">Induced, not yet active</text><text x="218.0" y="270.0" font-size="12" text-anchor="start" class="mut">· clock = oxytocin after ROM</text><path d="M66 324H404" class="axis"></path><path d="M66.0 324v5" class="axis"></path><text x="66.0" y="341.0" font-size="12" text-anchor="start">0</text><path d="M133.6 324v5" class="axis"></path><text x="133.6" y="341.0" font-size="12" text-anchor="middle">6</text><path d="M201.2 324v5" class="axis"></path><text x="201.2" y="341.0" font-size="12" text-anchor="middle">12</text><path d="M268.8 324v5" class="axis"></path><text x="268.8" y="341.0" font-size="12" text-anchor="middle">18</text><path d="M336.4 324v5" class="axis"></path><text x="336.4" y="341.0" font-size="12" text-anchor="middle">24</text><path d="M404.0 324v5" class="axis"></path><text x="404.0" y="341.0" font-size="12" text-anchor="end">30&nbsp;h</text><path d="M73.0 281.0l7 7 -7 7 -7 -7z" class="evt"></path><text x="86.0" y="292.0" font-size="12" text-anchor="start">ROM + oxytocin</text><path d="M201.2 304.0V313.0H268.8V304.0" class="crit"></path><text x="235.0" y="300.0" font-size="13" text-anchor="middle" class="xb lab3">≥ 12–18&nbsp;h</text><text x="195.2" y="312.0" font-size="12" text-anchor="end" class="b">before failed induction</text><text x="274.8" y="312.0" font-size="12" text-anchor="start">&gt; 18&nbsp;h: individualize</text><text x="428.0" y="270.0" font-size="12.5" text-anchor="start" class="xb">≥ 6&nbsp;cm + ROM</text><text x="518.0" y="270.0" font-size="12" text-anchor="start" class="mut">· clock = no cervical change</text><path d="M428 324H712" class="axis"></path><path d="M428.0 324v5" class="axis"></path><text x="428.0" y="341.0" font-size="12" text-anchor="start">0</text><path d="M471.0 324v5" class="axis"></path><text x="471.0" y="341.0" font-size="12" text-anchor="middle">1</text><path d="M514.1 324v5" class="axis"></path><text x="514.1" y="341.0" font-size="12" text-anchor="middle">2</text><path d="M557.1 324v5" class="axis"></path><text x="557.1" y="341.0" font-size="12" text-anchor="middle">3</text><path d="M600.1 324v5" class="axis"></path><text x="600.1" y="341.0" font-size="12" text-anchor="middle">4</text><path d="M643.2 324v5" class="axis"></path><text x="643.2" y="341.0" font-size="12" text-anchor="middle">5</text><path d="M686.2 324v5" class="axis"></path><text x="686.2" y="341.0" font-size="12" text-anchor="middle">6&nbsp;h</text><path d="M428.0 283.0V292.0H600.1V283.0" class="crit"></path><text x="435.0" y="288.0" font-size="12" text-anchor="start" class="xb">4&nbsp;h adequate activity</text><path d="M428.0 304.0V313.0H686.2V304.0" class="crit alt"></path><text x="435.0" y="309.0" font-size="12" text-anchor="start" class="xb">6&nbsp;h inadequate activity + oxytocin</text><path d="M614.1 281.0l7 7 -7 7 -7 -7z" class="pt"></path><text x="626.1" y="292.0" font-size="12" text-anchor="start" class="b">arrest</text><path d="M698.2 302.0l7 7 -7 7 -7 -7z" class="pt"></path><path d="M759.0 67.0l7 7 -7 7 -7 -7z" class="evt"></path><text x="772.0" y="78.0" font-size="12" text-anchor="start">record complete time</text><text x="772.0" y="92.0" font-size="12" text-anchor="start">+ pushing start</text><text x="752.0" y="111.0" font-size="12.5" text-anchor="start" class="xb">Nulliparous</text><rect x="752.0" y="118.0" width="160.5" height="11.0" class="rib"></rect><path d="M912.5 112.0V135.0" class="crit"></path><path d="M916.5 123.5H964.0m-8 -4.5l8 4.5 -8 4.5" class="cont"></path><text x="918.5" y="111.0" font-size="13" text-anchor="start" class="xb lab3">&gt; 3&nbsp;h</text><text x="752.0" y="153.0" font-size="12.5" text-anchor="start" class="xb">Multiparous</text><rect x="752.0" y="160.0" width="107.0" height="11.0" class="rib"></rect><path d="M859.0 154.0V177.0" class="crit"></path><path d="M863.0 165.5H964.0m-8 -4.5l8 4.5 -8 4.5" class="cont"></path><text x="865.0" y="153.0" font-size="13" text-anchor="start" class="xb lab3">&gt; 2&nbsp;h</text><text x="752.0" y="192.0" font-size="12" text-anchor="start" class="b">with or without epidural:</text><text x="752.0" y="206.0" font-size="12" text-anchor="start">prolonged → individualized review</text><path d="M752 222H966" class="axis"></path><path d="M752.0 222v5" class="axis"></path><text x="752.0" y="239.0" font-size="12" text-anchor="start">0</text><path d="M805.5 222v5" class="axis"></path><text x="805.5" y="239.0" font-size="12" text-anchor="middle">1</text><path d="M859.0 222v5" class="axis"></path><text x="859.0" y="239.0" font-size="12" text-anchor="middle">2</text><path d="M912.5 222v5" class="axis"></path><text x="912.5" y="239.0" font-size="12" text-anchor="middle">3</text><path d="M966.0 222v5" class="axis"></path><text x="966.0" y="239.0" font-size="12" text-anchor="end">4&nbsp;h</text><text x="752.0" y="254.0" font-size="11.5" text-anchor="start" class="mut">hours of pushing</text><text x="752.0" y="270.0" font-size="12.5" text-anchor="start" class="xb">Earlier arrest</text><text x="752.0" y="285.0" font-size="12" text-anchor="start">no rotation / descent despite</text><text x="752.0" y="299.0" font-size="12" text-anchor="start">adequate contractions, effort</text><text x="752.0" y="313.0" font-size="12" text-anchor="start">and time → FM attending +</text><text x="752.0" y="327.0" font-size="12" text-anchor="start" class="b">OB/GYN early → assess operative</text><text x="752.0" y="341.0" font-size="12" text-anchor="start" class="b">vaginal birth before cesarean</text><path d="M1007.0 67.0l7 7 -7 7 -7 -7z" class="pt"></path><text x="1020.0" y="78.0" font-size="12" text-anchor="start">uterotonic per birth orders</text><text x="1020.0" y="92.0" font-size="12" text-anchor="start">QBL&nbsp;· tone</text><text x="1000.0" y="111.0" font-size="12.5" text-anchor="start" class="xb">No PPH, placenta pending</text><path d="M1070.6 116.5l7 7 -7 7 -7 -7z" class="pt"></path><text x="1058.6" y="128.0" font-size="13" text-anchor="end" class="xb lab3">15&nbsp;min</text><text x="1000.0" y="146.0" font-size="12" text-anchor="start">reassess&nbsp;· empty bladder&nbsp;· assist</text><text x="1000.0" y="160.0" font-size="12" text-anchor="start">(trained controlled cord traction)</text><path d="M1141.2 170.5l7 7 -7 7 -7 -7z" class="pt"></path><text x="1129.2" y="182.0" font-size="13" text-anchor="end" class="xb lab3">30&nbsp;min</text><text x="1000.0" y="200.0" font-size="12" text-anchor="start">prepare manual removal: FM</text><text x="1000.0" y="214.0" font-size="12" text-anchor="start">attending + anesthesia ± OB/GYN</text><path d="M1000 222H1188.32" class="axis"></path><path d="M1000.0 222v5" class="axis"></path><text x="1000.0" y="239.0" font-size="12" text-anchor="start">0</text><path d="M1070.6 222v5" class="axis"></path><text x="1070.6" y="239.0" font-size="12" text-anchor="middle">15</text><path d="M1141.2 222v5" class="axis"></path><text x="1141.2" y="239.0" font-size="12" text-anchor="middle">30</text><text x="1188.3" y="239.0" font-size="12" text-anchor="end" class="mut">min</text><text x="1000.0" y="254.0" font-size="11.5" text-anchor="start" class="mut">minutes after birth</text><text x="1000.0" y="270.0" font-size="12.5" text-anchor="start" class="xb stopt">Bleeding / instability</text><text x="1000.0" y="285.0" font-size="12" text-anchor="start">→ immediate response (2&nbsp;· A)</text><text x="1000.0" y="299.0" font-size="12" text-anchor="start">No placental time cutoff;</text><text x="1000.0" y="313.0" font-size="12" text-anchor="start">removal timing individualized.</text><path d="M732.0 30V346" class="grid"></path><path d="M983.0 30V346" class="grid"></path></svg></div>
+<!--/LP-->
+    </figure>
+    <div class="lp-key">
+      <span><svg viewBox="0 0 26 12" aria-hidden="true" focusable="false"><rect x="0" y="1" width="26" height="10" style="fill:color-mix(in srgb,var(--lab-1) 30%,white)"></rect><rect x="13" y="1" width="13" height="10" style="fill:color-mix(in srgb,var(--lab) 18%,white)"></rect></svg>Phase by dilation</span>
+      <span class="rv-soft"><svg viewBox="0 0 26 12" aria-hidden="true" focusable="false"><rect x="0" y="2" width="26" height="8" style="fill:color-mix(in srgb,var(--lab) 30%,white);stroke:var(--lab);stroke-width:.8"></rect></svg>Descriptive duration&nbsp;— no decision</span>
+      <span><svg viewBox="0 0 26 12" aria-hidden="true" focusable="false"><path d="M1 2V10H25V2" style="fill:none;stroke:var(--lab);stroke-width:3"></path></svg>Decision criterion</span>
+      <span><svg viewBox="0 0 26 12" aria-hidden="true" focusable="false"><path d="M1 2V10H25V2" style="fill:none;stroke:var(--lab);stroke-width:3;stroke-dasharray:6 3"></path></svg>Alternative condition</span>
+      <span><svg viewBox="0 0 26 12" aria-hidden="true" focusable="false"><path d="M13 1l5 5-5 5-5-5z" style="fill:var(--lab)"></path></svg>Action</span>
+      <span><svg viewBox="0 0 26 12" aria-hidden="true" focusable="false"><path d="M13 1l5 5-5 5-5-5z" style="fill:#fff;stroke:var(--lab);stroke-width:1.5"></path></svg>Clock starts&nbsp;— record the time</span>
+      <span><svg viewBox="0 0 26 12" aria-hidden="true" focusable="false"><path d="M1 6H25" style="stroke:var(--ink-3);stroke-width:1.3;stroke-dasharray:2 3"></path></svg>Historical</span>
+    </div>
+    <div class="lp-cap rv-stack">
+      <div><b>Timing criteria, not a dilation trajectory.</b> Population curves describe patterns; they do not prescribe an individual cesarean deadline.</div>
+      <div class="t3c"><b>Manual removal: antibiotic prophylaxis recommended</b> (WHO). No extra uterotonic solely for retained placenta without PPH. <b>No separation plane → suspect PAS: stop forceful removal;</b> surgeon, anesthesia, blood bank <a href="27.html#p-B" class="xlink"><span class="xref c-wf">27&nbsp;· B</span></a> <span class="tag local">Local</span> <span class="lc26">agent / dose / allergy alternative <span class="lfv lun" data-local="manual_removal_antibiotic" title="Not set: ask charge RN">Not set: ask charge RN</span>&nbsp;· retained-placenta pathway <span class="lfv lun" data-local="retained_placenta_pathway" title="Not set: ask charge RN">not set</span></span></div>
+      <div><b>Support throughout:</b> continuous support person; explain progress + next assessment; mobility / position changes as feasible; clear fluids when appropriate; hydration, bladder, coping. Offer pain relief; <b>neuraxial may be offered at any dilation</b> <a href="20.html" class="xlink"><span class="xref c-wf">Sheet&nbsp;20</span></a> Home coping <a href="21.html" class="xlink"><span class="xref c-wf">Sheet&nbsp;21</span></a></div>
+    </div>
+  </section><p class="rerr"><a class="" href="../report.html#26/F">Report an error in 26 · F</a></p></div></div><div class="rp c-lab" data-t="Slow progress, arrest or failed induction?" data-id="G"><button class="rsum" type="button" aria-controls="s-G" aria-expanded="false"><b>G</b><span><strong>Slow progress, arrest or failed induction?</strong><em>Arrest: ≥ 6 cm + ROM, no change despite 4 h adequate or 6 h inadequate + oxytocin; FM attending confirms → OB/GYN</em></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 10l6 6 6-6"></path></svg></button><button class="rshut" type="button" aria-controls="s-G" aria-label="Close G, Slow progress, arrest or failed induction?"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 14l6-6 6 6"></path></svg></button><div class="rbody" id="s-G"><section class="panel c-lab" id="p-G">
+    <div class="ph inl src-right"><span class="num">G</span><h2>Slow progress, arrest or failed induction?</h2><span class="src">ACOG CPG 8 (2024) Protraction / Arrest pp.149–150&nbsp;· Induced Labor pp.151–152&nbsp;· Second Stage pp.150–151, 155–158</span></div>
+    <div class="flow flow26">
+      <div class="g3 rv-stack">
+        <div class="node tint"><span class="lbl">Induced&nbsp;· not yet active</span><b>Failed induction?</b> Reassuring status → allow oxytocin
+            <span class="crit26">≥ 12–18&nbsp;h after ROM</span>
+            before declaring failure; beyond 18&nbsp;h individualize. Ripening time excluded. Latent phase &gt; 16&nbsp;h is not latent arrest; 4 → 5&nbsp;cm can take &gt; 6&nbsp;h.
+            <span class="act">Criteria not met → continue; reassess</span></div>
+        <div class="node tint"><span class="lbl">Active&nbsp;· ≥ 6&nbsp;cm</span><b>Protraction &lt; 1&nbsp;cm / 2&nbsp;h</b> → assess; optimize amniotomy / oxytocin; ROM + protraction or unclear contractions → IUPC <a href="28.html#p-E" class="xlink"><span class="xref c-fet">28&nbsp;· E</span></a> <b>Arrest:</b> ≥ 6&nbsp;cm + ROM, no change despite
+            <span class="crit26">4&nbsp;h adequate <span class="or">or</span> 6&nbsp;h inadequate + oxytocin</span>
+            Adequacy convention <b>&gt; 200&nbsp;MVU / 10&nbsp;min</b> by IUPC <a href="28.html#p-F" class="xlink"><span class="xref c-fet">28&nbsp;· F</span></a>; interpret clinically.
+            <span class="act">FM attending confirms arrest → OB/GYN for cesarean <a href="27.html#p-B" class="xlink"><span class="xref c-wf">27&nbsp;· B</span></a></span></div>
+        <div class="node tint"><span class="lbl">Second stage</span><b>Push from complete;</b> no routine “laboring down.” Decelerations with pushing <a href="29.html#p-C" class="xlink"><span class="xref c-fet">29&nbsp;· C</span></a> Prolonged pushing
+            <span class="crit26">Nulliparous: &gt; 3&nbsp;h <span class="or">·</span> Multiparous: &gt; 2&nbsp;h</span>
+            with or without epidural → individualized review; no automatic extra epidural hour. Earlier arrest: absent rotation / descent despite adequate contractions, effort and time. Persistent OP / OT → confirm position; consider manual rotation (trained operator).
+            <span class="act">FM attending + OB/GYN early <a href="27.html#p-B" class="xlink"><span class="xref c-wf">27&nbsp;· B</span></a> → assess operative vaginal birth before cesarean <a href="03.html#p-B" class="xlink"><span class="xref c-lab">3&nbsp;· B</span></a></span></div>
+      </div>
+    </div>
+    <div class="doc26 rv-stack">
+      <div class="box decision small"><b>First confirm maternal / fetal status, contractions, position, bladder and support.</b> Document ROM time, oxytocin start, interruptions and each cervical change; record complete time and pushing start.</div>
+      <div class="box local small"><span class="lfx rv-soft">FM attending → OB/GYN consult trigger <span class="lfv lun" data-local="obgyn_consult_trigger" title="Not set: ask attending">Not set: ask attending</span></span>&nbsp;· <span class="lfx rv-soft">contact / backup <span class="lfv lun" data-local="obgyn_first_call" title="Not set: ask charge RN">Not set: ask charge RN</span></span></div>
+    </div>
+  </section><p class="rerr"><a class="" href="../report.html#26/G">Report an error in 26 · G</a></p></div></div><details class="rsrc"><summary>Sources</summary><div><b>Sources:</b> SMFM Statement on Elective IOL in Low-Risk Nulliparous Women at Term&nbsp;— ARRIVE (2019, reaff. 2024); Grobman et al., NICHD MFMU ARRIVE, NEJM 2018; ACOG/SMFM CO 831 Medically Indicated Late-Preterm and Early-Term Deliveries (2021); ACOG FAQ154 Labor Induction (2022, rev. 2025); ACOG CPG 9 Cervical Ripening in Pregnancy (2025); NICHD/SMFM/ACOG Workshop, Preventing the First Cesarean (2012); NICE NG207 Inducing Labour (2021); Cervidil PI (Ferring, rev. 2020); Prepidil PI (Pfizer, rev. 2025); Cytotec labeling (Pfizer, 2026); ACOG CPG 8 First and Second Stage Labor Management (2024; correction 2025); AHRQ Labor Dystocia (2020); AHRQ Safe Medication Administration: Oxytocin (reviewed 2023); CRICO OB Guideline 15 (2026); ACOG CPG 10 Intrapartum FHR Monitoring (2025); Zhang et al., Consortium on Safe Labor, Obstet Gynecol 2010; ACOG CO 766 Limiting Intervention During Labor (2019); WHO/FIGO/ICM Consolidated PPH Guidelines (2025). Items tagged <b>LOCAL</b> are program policy.</div></details></main><nav class="rfoot"><a id="rprev" aria-label="Previous section"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 14l6-6 6 6"></path></svg></a><a class="now" id="rnow" href="#list"><b></b><span>Sections</span></a><a id="rnext" aria-label="Next section"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 10l6 6 6-6"></path></svg></a></nav><script>(function(){
+var qn=function(t){return (t||'').toLowerCase().replace(/[\u00a0\u202f\u2009]/g,' ').replace(/\u00ad/g,'').replace(/[\u2080-\u2089]/g,function(d){return String.fromCharCode(d.charCodeAt(0)-0x2050)}).replace(/\s+/g,' ').replace(/\b\d{1,2}b? · [a-z](?![a-z0-9])/g,'').trim()};
+function qHash(h){h=(h||'').replace(/^#/,'');var i=h.indexOf('~q='),q=[];if(i>=0){try{q=decodeURIComponent(h.slice(i+3)).split(';').filter(Boolean).map(function(w){return w.split('|')})}catch(e){}h=h.slice(0,i)}return{id:h,q:q}}
+function qLine(root,q){
+  if(!root||!q.length)return null;
+  var num=function(f){return /^\d+!?$|^\?/.test(f[0])},some=q.some(function(f){return !num(f)}),R=q.map(function(f){var N=some&&num(f);var L=f.map(function(w,i){w=w.replace(/^\?/,'');var x=/!$/.test(w);if(x)w=w.slice(0,-1);return{r:new RegExp('(^|[^a-z0-9])'+w.replace(/[.*+?^${}()|[\]\\]/g,'\\</body>')+(x?'(?![a-z0-9])':'')),k:N?0.5:i?0.9:1}});L.num=N;return L}),
+  hit=function(t){var n=0,k=0;R.forEach(function(F){var b=0;F.forEach(function(x){if(x.k>b&&x.r.test(t))b=x.k});if(b){if(!F.num)n++;k+=b}});return[n,k]},
+  shown=function(e){return e.getClientRects().length>0},E=[].slice.call(root.querySelectorAll('*')).filter(function(e){return !e.closest('.src,.ph>.num,.band>.lt,summary,script,style')&&(!e.closest('svg')||e.matches('svg'))}),
+  C=[],best=0;
+  E.forEach(function(e,i){var t=qn(e.dataset&&e.dataset.q||(e.querySelector('br,div,p,td,li,span')?e.innerText:0)||e.textContent);if(!t||t.length>420&&!e.matches('img,svg'))return;var h=hit(t);if(!h[0]||!shown(e))return;C.push({e:e,n:h[0],k:h[1],t:t,i:i});if(h[0]>best)best=h[0]});
+  C=C.filter(function(c){return c.n===best});C=C.filter(function(c){return !C.some(function(d){return d!==c&&c.e!==d.e&&c.e.contains(d.e)})});
+  if(!C.length)return null;
+  var row=function(e){var x=e.closest('tr,li,.st,.rv-row,.rv-card>*,dd,dt,p,.m,.fld,h3,h4');return x&&root.contains(x)&&qn(x.textContent).length<600?x:e};
+  // a drug's own line beats a passing mention: bold name, near the start, with a dose
+  C.forEach(function(c){var r=c.row=row(c.e),t=qn(r.innerText||r.textContent),head=+getComputedStyle(c.e).fontWeight>=650;
+    c.s=c.k+(head?1.2:0)+(hit(t.slice(0,16))[0]?1:hit(t.slice(0,40))[0]?0.4:0)+(/\d\s?(mg|mcg|g|units?|ml|mmol|meq|milliunits)\b/.test(t)?1.2:/\d\s?(h|wk|min|d)\b|[<>≥≤]\s?\d/.test(t)?0.4:0)-(c.e.matches('img,svg')?0.3:0)-c.i/1e4});
+  C.sort(function(a,b){return b.s-a.s});return C[0].row}
+function qMark(e){[].forEach.call(document.querySelectorAll('.rhit'),function(x){x.classList.remove('rhit')});if(e)e.classList.add('rhit')}
+
+var P=[].slice.call(document.querySelectorAll('.rp[data-id]')),now=document.getElementById('rnow'),po=document.getElementById('rposter'),pv=document.getElementById('rprev'),nx=document.getElementById('rnext'),b=now.querySelector('b'),s=now.querySelector('span'),all=document.getElementById('rall'),cur=-2,D=document,root=D.documentElement;
+var body=function(p){return p.querySelector('.rbody')},isOpen=function(p){return p.classList.contains('open')};
+function show(p,on){p.classList.toggle('open',on);p.querySelector('.rsum').setAttribute('aria-expanded',on);if(on)body(p).removeAttribute('hidden');else body(p).setAttribute('hidden','until-found');all.textContent=P.every(isOpen)?'Close all':'Open all'}
+var start=!!D.querySelector('main').dataset.open;P.forEach(function(p){show(p,start);
+  p.querySelector('.rsum').addEventListener('click',function(){show(p,true);history.replaceState(null,'','#p-'+p.dataset.id);var t=p.getBoundingClientRect().top;if(t<60)top_(p);p.querySelector('.rshut').focus({preventScroll:true});at()});
+  p.querySelector('.rshut').addEventListener('click',function(){show(p,false);if(location.hash)history.replaceState(null,'',location.pathname);if(p.getBoundingClientRect().top<60)top_(p);p.querySelector('.rsum').focus({preventScroll:true});at()});
+  body(p).addEventListener('beforematch',function(){show(p,true)})});
+root.classList.add('jr');
+all.addEventListener('click',function(){var on=!P.every(isOpen);P.forEach(function(p){show(p,on)});at()});
+addEventListener('beforeprint',function(){P.forEach(function(p){p._o=isOpen(p);show(p,true)})});addEventListener('afterprint',function(){P.forEach(function(p){show(p,p._o)})});
+function pad(){return parseFloat(getComputedStyle(root).scrollPaddingTop)||60}
+function top_(e){scrollBy(0,e.getBoundingClientRect().top-pad())}
+// #p-B opens section B; #p-B~q=words also goes to the line that has them
+function go(h){var x=qHash(h);if(!x.id||x.id==='list'){return false}var e=D.getElementById(x.id);if(!e)return false;var p=e.closest('.rp[data-id]');if(p)show(p,true);var l=p&&qLine(body(p),x.q);qMark(l||(p&&e.closest('.rp')===p&&/^p-/.test(x.id)?p.querySelector('.band,.ph')||null:e));
+  if(l){var r=l.getBoundingClientRect(),a=p.getBoundingClientRect().top;if(r.bottom-a<innerHeight-pad()-70)top_(p);else scrollBy(0,r.top-Math.max(pad()+16,innerHeight*.22))}else top_(p&&/^p-/.test(x.id)&&e.getBoundingClientRect().top-p.getBoundingClientRect().top<90?p:e);at();return true}
+function set(i){if(i===cur)return;cur=i;var p=P[i];po.hash=p?'p-'+p.dataset.id:'poster';b.textContent=p&&/^[A-Z]$/.test(p.dataset.id)?p.dataset.id:'';s.textContent=p?p.dataset.t:'Sections';[[pv,i-1],[nx,i+1]].forEach(function(x){var q=P[x[1]];if(x[1]===-1&&i===0){x[0].href='#list';x[0].removeAttribute('aria-disabled')}else if(q){x[0].href='#p-'+q.dataset.id;x[0].removeAttribute('aria-disabled')}else{x[0].removeAttribute('href');x[0].setAttribute('aria-disabled','true')}})}
+function at(){var i=-1;for(var k=0;k<P.length;k++)if(isOpen(P[k])&&P[k].getBoundingClientRect().top<=140)i=k;if(i>=0&&P[i].getBoundingClientRect().bottom<60)i=-1;set(i)}
+var q=0;addEventListener('scroll',function(){if(!q)q=requestAnimationFrame(function(){q=0;at()})},{passive:true});at();
+[pv,nx].forEach(function(a){a.addEventListener('click',function(e){var h=a.getAttribute('href');if(!h||h==='#list')return;e.preventDefault();if(P[cur])show(P[cur],false);history.replaceState(null,'',h);go(h)})});
+addEventListener('hashchange',function(){go(location.hash)});
+D.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a||a===pv||a===nx)return;var h=a.getAttribute('href');if(h==='#list'){e.preventDefault();history.replaceState(null,'',location.pathname);scrollTo(0,0);return}if(h===location.hash){e.preventDefault();go(h)}});
+// links to another sheet remember the tapped link and its height on screen (pixels alone drift when the font loads); the back control there returns to it.
+// The gestational-age pick on 01 survives that round trip only: opened afresh, 01 starts at All (next patient).
+var S=sessionStorage,here=location.pathname,get=function(k){try{return JSON.parse(S.getItem(k))}catch(e){return null}},put=function(k,v){try{S.setItem(k,JSON.stringify(v))}catch(e){}},st=get('rv-stack')||[],y=get('rv-y'),bk=D.getElementById('rback'),opened=function(){return P.filter(isOpen).map(function(p){return p.dataset.id})},reopen=function(o){P.forEach(function(p){if(o&&o.indexOf(p.dataset.id)>=0)show(p,true)})};
+if(st.length&&st[st.length-1].p===here){st.pop();put('rv-stack',st)}
+var pk=D.querySelectorAll('.gapick input'),g=get('rv-ga');if(pk.length&&!(y&&y.p===here))put('rv-ga',null);
+// a new pick hides rows: the row being read stays where it is on the screen (focusing the hidden radio would scroll away from it)
+var B=[].slice.call(D.querySelectorAll('.rp,.gr,.gl')),T=[],snap=function(){T=B.map(function(e){return e.getClientRects().length?e.getBoundingClientRect().top:null})},hold=function(){var k=-1,d=1e9;B.forEach(function(e,i){if(T[i]!=null&&e.getClientRects().length&&Math.abs(T[i]-130)<d){d=Math.abs(T[i]-130);k=i}});if(k>=0&&scrollY>200)scrollBy(0,B[k].getBoundingClientRect().top-T[k])};
+pk.forEach(function(r){if(g===r.id&&y&&y.p===here)r.checked=true;var l=D.querySelector('label[for='+r.id+']');l.addEventListener('click',function(e){e.preventDefault();if(r.checked)return;snap();r.checked=true;r.focus({preventScroll:true});hold();put('rv-ga',r.id)});r.addEventListener('keydown',snap);r.addEventListener('change',function(){hold();put('rv-ga',r.id)})});
+var moved=0;['touchstart','wheel','keydown'].forEach(function(n){addEventListener(n,function(){moved=1},{once:true,passive:true})});
+var settle=function(f){f();if(D.fonts)D.fonts.ready.then(function(){requestAnimationFrame(function(){if(!moved)f()})})},nav=(performance.getEntriesByType('navigation')[0]||{}).type,was=get('rv-was:'+here);
+if(y&&y.p===here&&!location.hash){reopen(y.o);var L=D.querySelectorAll('main a[href]')[y.i];scrollTo(0,y.y);settle(function(){if(L)scrollBy(0,L.getBoundingClientRect().top-y.t);else scrollTo(0,y.y);at()})}
+else if(nav==='back_forward'&&was){reopen(was.o);settle(function(){scrollTo(0,was.y);at()})}
+else if(location.hash)settle(function(){go(location.hash)});
+put('rv-y',null);addEventListener('pagehide',function(){put('rv-was:'+here,{o:opened(),y:scrollY})});
+var top=st[st.length-1];var hq=null;try{hq=S.getItem('rv-q')}catch(e){}if(hq)bk.href='../index.html'+hq;
+if(top&&top.to===here){bk.querySelector('span').textContent=top.n;bk.setAttribute('aria-label','Back to '+(/^\d/.test(top.n)?'sheet ':'')+top.n);bk.onclick=function(e){e.preventDefault();put('rv-y',{p:top.p,y:top.y,i:top.i,t:top.t,o:top.o});location.href=top.p}}
+D.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('main a[href]');if(!a||a.origin!==location.origin||a.pathname===here||!/\/read\//.test(a.pathname))return;st.push({p:here,to:a.pathname,y:scrollY,o:opened(),i:[].indexOf.call(D.querySelectorAll('main a[href]'),a),t:a.getBoundingClientRect().top,n:D.querySelector('.rbar .here b').textContent});put('rv-stack',st.slice(-20))});
+if('serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('../sw.js').catch(function(){});})();</script></body></html>

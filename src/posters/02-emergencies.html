@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="en"><head><meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=10"><meta charset="utf-8"><title>OB emergencies</title>
+<link rel="stylesheet" href="../css/system.css">
+<style>
+  /* four crisis tiles, 2 x 2, shortest clocks on top; every size on this sheet is a printed size (--k 1) */
+  .sheet { --accent: var(--wf); --gap: .3in; }
+  .tiles { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); gap: .28in .46in; }
+  .two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: .3in; }
+
+  /* D arrest: steps left, 0 / 4 / 5 min clock right */
+  .act { display: grid; grid-template-columns: minmax(0, 1fr) 4.5in; column-gap: .32in; }
+  .act .lc { display: flex; flex-direction: column; }
+  .act .cx-steps { flex: 1; } .act .cx-steps > .st { flex: 1 1 auto; } .act .cx-steps > .st:first-child { border-top: 0; }
+  .clock { border: 1.5pt solid var(--ink); display: flex; flex-direction: column; }
+  .clock h3 { border: 0; margin: 0; font: 700 16pt/1.15 "Inter"; padding: 6pt 12pt; }
+  .clock h3 small { font: 400 13.5pt/1.2 "Inter"; color: var(--ink-2); margin-left: 4pt; }
+  .clock .ck { border-top: .75pt solid var(--ink); padding: 8pt 12pt 9pt; flex: 1 1 auto; display: grid; grid-template-columns: 58pt minmax(0, 1fr); align-content: start; }
+  .clock .t { font: 800 44pt/.82 "Inter Display"; letter-spacing: -.02em; } .clock .t small { display: block; font: 700 13.5pt/1 "Inter"; letter-spacing: 0; margin-top: 5pt; }
+  .clock .go { background: var(--stop); color: #fff; border-top: 0; } .clock .go + .ck { border-top: 0; } .clock .go .lfv { border-color: #fff; }
+  .fld { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 7pt; align-items: end; font: 700 13.5pt/1.2 "Inter"; margin-top: 4pt; }
+  .fld .lfv { border-bottom: 1pt dashed var(--ink-2); min-height: 21pt; }
+  .causes { display: grid; grid-template-columns: auto auto auto auto; justify-content: space-between; column-gap: 12pt; padding-top: 5pt; font: 400 15.5pt/1.38 "Inter"; }
+  table.ca { width: 100%; border-collapse: collapse; } .ca td { padding: 3pt 0 4pt; border-bottom: .75pt solid var(--rule); vertical-align: baseline; } .ca tr:last-child td { border-bottom: 0; }
+  .ca .big { font: 800 24pt/1.05 "Inter Display"; white-space: nowrap; padding-right: 8pt; }
+  .pairs { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 3pt 10pt; font: 400 13.5pt/1.27 "Inter"; margin: 4pt 0 6pt; } .pairs > b { font-weight: 700; }
+
+  /* C dystocia: six maneuvers, one drawing each */
+  #shoulder .cx-steps { flex: 1; } #shoulder .cx-steps > .st { flex: 1 1 auto; align-items: center; grid-template-columns: 58pt minmax(0, 1fr) 1.8in; column-gap: 0; padding-block: 5pt; }
+  #shoulder .st .n { align-self: start; } #shoulder .st > div { align-self: start; padding-right: 12pt; }
+  #shoulder .st > img { width: 1.8in; margin-block: -2pt; height: auto; display: block; }
+  #shoulder .st .n small { display: block; font: 700 11pt/1 "Inter"; color: var(--ink-3); margin-top: 7pt; }
+  #shoulder .any4 { border-top: 1.5pt solid var(--ink); padding: 5pt 0; font: 400 13.5pt/1.27 "Inter"; } #shoulder .any4 + .st { border-top: 0; }
+  .next { font-weight: 700; }
+
+  /* A hemorrhage */
+  .trig { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 12pt; align-items: center; border-top: 1.5pt solid var(--ink); padding: 6pt 0 7pt; }
+  .trig .big { font: 800 24pt/1.1 "Inter Display"; letter-spacing: -.012em; white-space: nowrap; }
+  .trig p { font-size: 13.5pt; line-height: 1.27; }
+  .look dl.defs { gap: 2pt 12pt; } 
+  .bundle-h { display: flex; align-items: baseline; gap: 10pt; border-top: 1.5pt solid var(--ink); padding-top: 5pt; }
+  .bundle-h small { font: 400 13.5pt/1.2 "Inter"; color: var(--ink-2); }
+  .motive { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: .3in; }
+  .motive .m { display: grid; grid-template-columns: 42pt minmax(0, 1fr); align-items: start; padding: 7pt 0 7pt; border-top: .75pt solid var(--rule); }
+  .motive .m:nth-child(-n+2) { border-top: 0; }
+  .say .tag { vertical-align: 3pt; margin-left: 4pt; }
+  .motive .L { font: 800 36pt/.86 "Inter Display"; color: var(--c); }
+  .stages { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: .3in; padding-top: 7pt; }
+  .stage h3 { border: 0; margin: 0; padding: 0; display: flex; align-items: baseline; gap: 8pt; font: 800 24pt/1.05 "Inter Display"; letter-spacing: -.012em; }
+  .stage .tr { font: 400 13.5pt/1.27 "Inter"; padding: 3pt 0 5pt; border-bottom: .75pt solid var(--rule); margin-bottom: 5pt; } .stage .tr b { white-space: nowrap; }
+  .stage ul { list-style: none; } .stage li { font-size: 13.5pt; line-height: 1.27; padding-left: 12pt; position: relative; } .stage li + li { margin-top: 3pt; }
+  .stage li::before { content: ""; position: absolute; left: 1pt; top: .52em; width: 5pt; height: 5pt; background: var(--ink); }
+  table.ut { width: 100%; border-collapse: collapse; } .ut th { text-align: left; font: 700 11pt/1.15 "Inter"; color: var(--ink-2); padding: 2pt 10pt 3pt 0; border-bottom: .75pt solid var(--ink); }
+  .ut td { padding: 5pt 10pt 5pt 0; border-bottom: .75pt solid var(--rule); vertical-align: top; font-size: 13pt; line-height: 1.24; } .ut tr > :last-child { padding-right: 0; }
+  .ut .nm { font: 800 15.5pt/1.1 "Inter"; } .ut .nm small { display: block; font: 400 11.5pt/1.2 "Inter"; color: var(--ink-2); margin-top: 1pt; }
+  .ut .ds { font: 800 17pt/1.15 "Inter"; } .ut .ds small { display: block; font: 500 13pt/1.24 "Inter"; }
+  .ut .av { color: var(--stop); font-weight: 700; }
+  #htn .cx-steps > .st { padding-block: 3pt; } #htn .cx-steps > .st:first-child { border-top: 0; }
+  #pph .stages, #pph .look { padding-top: 0; margin-top: 12pt; }
+  .look dl { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 3pt 9pt; padding-top: 3pt; } .look dt { font-weight: 700; } .look dd, .look dt { font-size: 13pt; line-height: 1.24; }
+  .inv { list-style: none; counter-reset: i; padding-top: 3pt; } .inv li { counter-increment: i; font-size: 13pt; line-height: 1.27; padding-left: 16pt; position: relative; } .inv li::before { content: counter(i); position: absolute; left: 0; font-weight: 800; }
+
+  /* B severe BP */
+  #htn .trigger .n { font: 800 28pt/1.05 "Inter Display"; }
+  #htn .trigger { border-bottom: 0; padding: 6pt 0 7pt; display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; column-gap: 14pt; font: 400 13.5pt/1.27 "Inter"; }
+  #htn .flow { margin: 3pt 0 9pt; display: block; width: 100%; height: auto; }
+  .ctl { padding: 1pt 0 6pt; } .ctl b { font-weight: 700; }
+  .mg-top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.22fr); column-gap: .3in; padding-top: 3pt; }
+  .ren { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 1pt 12pt; border-top: .75pt solid var(--rule); margin-top: 5pt; padding: 4pt 0 0; font: 400 13.5pt/1.27 "Inter"; } .ren > p { grid-column: 1 / -1; } .ren > b { font-weight: 700; }
+  .mgd { display: grid; grid-template-columns: max-content max-content minmax(0, 1fr); column-gap: 10pt; align-items: baseline; font: 400 13.5pt/1.25 "Inter"; } .mgd b { font: 800 24pt/1.2 "Inter Display"; letter-spacing: -.012em; white-space: nowrap; }
+  .mglv { width: 100%; border-collapse: collapse; margin-top: 4pt; } .mglv th { font: 700 11pt/1.15 "Inter"; color: var(--ink-2); text-align: left; padding: 2pt 8pt 2pt 0; vertical-align: bottom; } .mglv td { font: 700 13.5pt/1.2 "Inter"; padding: 3pt 8pt 3pt 0; border-top: .75pt solid var(--rule); white-space: nowrap; } .mglv td:first-child { font-weight: 400; }
+</style><style>a.xlink{color:inherit;text-decoration:none}a.xlink:hover>*{outline:calc(2px / var(--f,1)) solid #1B5FA8;outline-offset:calc(1px / var(--f,1));cursor:pointer}
+  .offnav{position:sticky;top:0;z-index:99;display:flex;gap:6px;align-items:center;flex-wrap:wrap;padding:8px 12px;background:#12151C;color:#fff;font:600 14px/1 Inter,system-ui,sans-serif}
+  .offnav a,.offnav button,.offnav select{font:inherit;color:#fff;background:rgba(255,255,255,.1);border:0;border-radius:6px;padding:8px 10px;text-decoration:none;cursor:pointer}
+  .offnav select{max-width:320px}.offnav .sp{flex:1}.offnav a:hover,.offnav button:hover{background:rgba(255,255,255,.22)}
+  .offnav .me{display:none}html{scroll-padding-top:62px}
+  @media(max-width:760px){.offnav{flex-wrap:nowrap;height:48px;padding:0 6px;box-sizing:border-box;gap:4px}.offnav>*{display:none!important}.offnav>.all,.offnav>.me,.offnav>.rv{display:flex!important;align-items:center}
+    .offnav>.all,.offnav>.rv{flex:none;height:44px;padding:0 10px;box-sizing:border-box;background:none}.offnav>.all{font-size:0}.offnav>.all::before{content:"‹ All";font-size:15px}.offnav>.rv{font-size:15px;background:rgba(255,255,255,.16);height:36px}
+    .offnav>.me{flex:1;min-width:0;font-weight:600;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block!important;line-height:48px}}
+  html{-webkit-text-size-adjust:100%;text-size-adjust:100%}body{margin:0;background:#2A2E36}.fitw{margin:12px auto;box-shadow:0 2px 24px rgba(0,0,0,.45)}
+  .sheet{transform:scale(var(--f,1));transform-origin:0 0}:target{outline:calc(4px / var(--f,1)) solid #1B5FA8;outline-offset:calc(4px / var(--f,1))}
+  .rhit{outline:calc(4px / var(--f,1)) solid #1B5FA8;outline-offset:calc(4px / var(--f,1));background-color:#FFF1B8}
+  .lun{position:relative;cursor:help}.lun::after{content:"not set";position:absolute;left:0;bottom:.12em;font:600 .66em/1 Inter,system-ui,sans-serif;letter-spacing:0;color:#5B626B;white-space:nowrap}
+  @media print{.lun::after{content:none}.rhit{outline:0;background:none}.offnav{display:none}body{background:none}.fitw{display:contents}.sheet{transform:none}}</style></head>
+<body><nav class="offnav"><a href="../../index.html" title="All sheets" class="all">☰ All sheets</a><b class="me">2 OB emergencies</b><a class="rv" href="../../read/02.html">Reading view</a><a href="01-triage.html" title="OB triage">‹ 01</a>
+    <select aria-label="Go to sheet"><option value="00-start-here.html">00 · Start here</option><option value="01-triage.html">01 · OB triage</option><option value="02-emergencies.html" selected="">02 · OB emergencies</option><option value="03-labor-efm.html">03 · Labor &amp; fetal monitoring</option><option value="04-workflow.html">04 · Workflow</option><option value="05-newborn.html">05 · Newborn</option><option value="06-postpartum.html">06 · Postpartum</option><option value="07-prenatal.html">07 · Prenatal &amp; Timing</option><option value="08-infections.html">08 · Infections</option><option value="09-early-pregnancy.html">09 · Early pregnancy</option><option value="10-feeding.html">10 · Feeding</option><option value="11-bp-meds.html">11 · BP maintenance</option><option value="12-diabetes.html">12 · Diabetes</option><option value="13-sepsis.html">13 · Maternal sepsis</option><option value="14-pp-headache.html">14 · Postpartum headache</option><option value="15-sick-newborn.html">15 · The sick newborn</option><option value="16-pe-dvt.html">16 · Suspected PE / DVT</option><option value="17-syphilis-newborn.html">17 · Maternal syphilis → newborn</option><option value="17b-syphilis-back.html">17b · Syphilis serology patterns</option><option value="18-nursery.html">18 · Nursery card</option><option value="19-med-card.html">19 · Medication companion</option><option value="20-neuraxial.html">20 · Neuraxial &amp; anticoagulation</option><option value="21-before-discharge.html">21 · Before discharge</option><option value="22-hearing-cmv.html">22 · Failed hearing screen · cCMV</option><option value="23-nicu-transfer.html">23 · NICU transferstabilize until transport</option><option value="24-substance-dyad.html">24 · Opioid- or THC-exposed dyad</option><option value="25-dyad-discharge.html">25 · Mother-baby discharge</option><option value="26-induction-labor.html">26 · Induction &amp; stages of labor</option><option value="27-ob-consult.html">27 · When to call OB/GYN</option><option value="28-fm-signal.html">28 · Fetal monitoring: signal</option><option value="29-fm-response.html">29 · Fetal monitoring: response</option></select>
+    <a href="03-labor-efm.html" title="Labor &amp; fetal monitoring">03 ›</a><span class="sp"></span>
+    <button type="button" data-fit="width">Fit width</button><button type="button" data-fit="page">Fit page</button><button type="button" data-fit="1">Actual size</button>
+    <a href="../../pdf/02-emergencies.pdf">PDF</a></nav>
+<div class="fitw" style=""><div class="sheet portrait-24x36" style="--k: 1;">
+  <header class="masthead">
+    <div>
+      <div class="kicker"><i class="dot"></i>Labor &amp; delivery&nbsp;· act in the first 15 minutes</div>
+      <h1><span class="sid">02</span>OB emergencies</h1>
+    </div>
+    <div class="sub">Adult doses; IV unless stated. Read the large line aloud, do it, go to the next number.<br><b>Cord prolapse</b> <a href="03-labor-efm.html#p-E" class="xlink"><span class="xref c-stop">3&nbsp;· E</span></a></div>
+    <nav class="setnav rel"><em>See also</em><a href="01-triage.html" class="xlink"><span><b>1</b>Triage</span></a><a href="03-labor-efm.html" class="xlink"><span><b>3</b>Labor &amp; EFM</span></a><a href="06-postpartum.html" class="xlink"><span><b>6</b>Postpartum</span></a><a href="11-bp-meds.html" class="xlink"><span><b>11</b>BP meds</span></a><a href="27-ob-consult.html" class="xlink"><span><b>27</b>OB/GYN consult</span></a></nav>
+  </header>
+
+  <div class="tiles">
+  <!-- ======================= D · ARREST ======================= -->
+  <section class="block cx c-ink" id="arrest"><span id="p-D" aria-hidden="true" style="position: absolute; width: 0px; height: 0px; overflow: hidden;"></span>
+    <div class="band"><div class="lt">D</div><h2>Maternal arrest</h2><div class="by">4‑min clock</div></div>
+    <div class="cx-call"><b>Call</b><span>Code<span class="lfv lun" data-local="maternal_code_activation" title="Not set: ask charge RN">____</span></span><span>OB/GYN<span class="lfv lun" data-local="obgyn_first_call" title="Not set: ask charge RN">____</span></span><span>Anesthesia<span class="lfv lun" data-local="anesthesia_contact" title="Not set: ask charge RN">____</span></span><span>Neonatal<span class="lfv lun" data-local="neonatal_code" title="Not set: ask charge RN">____</span></span><span>FM attending<span class="lfv lun" data-local="fm_attending_contact" title="Not set: ask charge RN">____</span></span></div>
+    <div class="act">
+      <div class="lc">
+        <div class="cx-h">Start now<small>and continue throughout</small></div>
+        <ol class="cx-steps">
+          <li class="st"><span class="n">1</span><div><div class="say">High-quality CPR, defibrillation</div><div class="det">Standard ACLS drugs and doses, unchanged in pregnancy (except local anesthetic toxicity, below).</div></div></li>
+          <li class="st"><span class="n">2</span><div><div class="say">Manual left uterine displacement</div><div class="det">Patient supine, continuously if fundus ≥ umbilicus.</div></div></li>
+        </ol>
+        <div class="cx-h">In parallel<small>leader assigns; recorder calls time aloud</small></div>
+        <ol class="cx-steps">
+          <li class="st"><span class="n">3</span><div><div class="say">IV/IO above the diaphragm</div><div class="det">Early advanced airway by most experienced; 100% O₂.</div></div></li>
+          <li class="st"><span class="n">4</span><div><div class="say">Stop oxytocin, magnesium, epidural infusion</div><div class="det">Remove fetal monitors.</div></div></li>
+        </ol>
+      </div>
+      <div class="clock">
+        <h3>Fundus ≥ umbilicus <small>clock starts at arrest</small></h3>
+        <div class="ck"><div class="t">0<small>min</small></div><div><div class="say">Prepare resuscitative delivery now</div><div class="det">OB/GYN to bedside.</div><div class="fld">Kit <span class="lfv lun" data-local="hysterotomy_kit_location" title="Not set: ask charge RN">____</span></div></div></div>
+        <div class="ck go"><div class="t">4<small>min</small></div><div><div class="say">No ROSC → resuscitative delivery</div><div class="det">At the bedside (“perimortem CS”). If OB/GYN not at bedside by 4&nbsp;min:</div><div class="fld">Operator <span class="lfv lun" data-local="resuscitative_hysterotomy_operator" title="Not set: ask attending">____</span></div></div></div>
+        <div class="ck"><div class="t">5<small>min</small></div><div><div class="say">Aim delivery by 5&nbsp;min</div><div class="det">It resuscitates the mother.</div></div></div>
+      </div>
+    </div>
+    <div class="cx-not" style="margin-top:.16in">At the same time → think of the cause</div>
+    <div class="causes"><span>Hemorrhage</span><span>Magnesium</span><span>Cardiac</span><span>Eclampsia</span><span>Amniotic fluid embolism → <b>MTP + TXA now</b></span><span>LAST / high block</span><span>PE</span><span>Sepsis</span></div>
+    <div class="two" style="margin-top:9pt">
+      <div><div class="cx-h">If receiving magnesium during arrest</div>
+        <table class="ca" data-read="lines"><tbody><tr><td>Calcium <b>chloride</b> 10%</td><td class="big">10&nbsp;mL</td><td>(1&nbsp;g) IV push</td></tr><tr><td>or calcium <b>gluconate</b> 10%</td><td class="big">30&nbsp;mL</td><td>(3&nbsp;g) IV push</td></tr></tbody></table></div>
+      <div><div class="cx-h">Local anesthetic systemic toxicity (LAST)</div>
+        <div class="pairs"><b>Lipid 20%</b><span>1.5&nbsp;mL/kg (≥ 70&nbsp;kg: 100&nbsp;mL) over 2–3&nbsp;min, then 0.25&nbsp;mL/kg/min</span><b>Epinephrine</b><span>&lt; 1&nbsp;mcg/kg&nbsp;· anesthesia leads</span></div>
+        <div class="cx-no"><b>No</b> vasopressin, lidocaine, β- or Ca-blockers</div></div>
+    </div>
+  </section>
+
+  <!-- ======================= C · SHOULDER DYSTOCIA ======================= -->
+  <section class="block cx c-lab" id="shoulder"><span id="p-C" aria-hidden="true" style="position: absolute; width: 0px; height: 0px; overflow: hidden;"></span>
+    <div class="band"><div class="lt">C</div><h2>Shoulder dystocia</h2><div class="by">Say each minute aloud</div></div>
+    <div class="cx-call"><b>Call</b><span>OB/GYN<span class="lfv lun" data-local="obgyn_first_call" title="Not set: ask charge RN">____</span></span><span>Peds<span class="lfv lun" data-local="peds_nicu_oncall" title="Not set: ask charge RN">____</span></span><span>Anesthesia<span class="lfv lun" data-local="anesthesia_contact" title="Not set: ask charge RN">____</span></span><span>FM attending<span class="lfv lun" data-local="fm_attending_contact" title="Not set: ask charge RN">____</span></span></div>
+    <div class="cx-no"><b>No fundal pressure.</b> No lateral or excessive traction. Episiotomy only to make room for hands.</div>
+    <ol class="cx-steps" style="margin-top:6pt">
+      <li class="st"><span class="n">1<small>Help</small></span><div style="grid-column:2 / 4"><div class="say">Stop pushing. Call for help out loud. Note the time.</div><div class="det">Axial traction fails (turtle sign, no restitution). Extra RN. Stop oxytocin. Recorder: head-delivery time.</div></div></li>
+      <li class="st"><span class="n">2<small>Legs</small></span><div><div class="say">McRoberts</div><div class="det">Hyperflex hips onto abdomen. First-line. Axial traction only.</div></div><img src="../../assets/svg/sd-legs.svg" alt="Patient supine, thighs brought back onto the abdomen"></li>
+      <li class="st"><span class="n">3<small>Pressure</small></span><div><div class="say">Suprapubic pressure, with McRoberts</div><div class="det">Downward + lateral, toward the fetal face. <span class="next">Not resolved → posterior arm</span></div></div><img src="../../assets/svg/sd-pressure.svg" alt="Arrow above the pubic bone, down and toward the side of the fetal face"></li>
+      <li class="any4"><b>Then 4, 5, 6 in any order.</b> Posterior arm succeeds most often (86%).</li>
+      <li class="st"><span class="n">4<small>Remove</small></span><div><div class="say">Posterior arm</div><div class="det">Hand in posteriorly; grasp wrist; draw arm out gently in a straight line. <span class="next">Not resolved → rotate</span></div></div><img src="../../assets/svg/sd-arm.svg" alt="Hand in along the sacrum, wrist grasped, arm drawn straight out"></li>
+      <li class="st"><span class="n">5<small>Enter</small></span><div><div class="say">Rotate</div><div class="det">Rubin II (push back of anterior shoulder toward chest)&nbsp;· Woods screw (via posterior shoulder).</div></div><img src="../../assets/svg/sd-rotate.svg" alt="Arrows on the back of the anterior shoulder and the front of the posterior shoulder; both turn the shoulders the same way"></li>
+      <li class="st"><span class="n">6<small>Roll</small></span><div><div class="say">All-fours</div><div class="det">Gaskin (unmedicated patient).</div></div><img src="../../assets/svg/sd-roll.svg" alt="Patient on hands and knees"></li>
+    </ol>
+    <div class="cx-not">Not working → last resort<small>after standard maneuvers fail</small></div>
+    <div class="two" style="grid-template-columns:.78fr 1fr;margin-top:6pt">
+      <div><p>Posterior-axilla traction (sling: case reports, injury risk)&nbsp;· <b>OB/GYN + OR:</b> Zavanelli → CS, abdominal rescue&nbsp;· clavicle fracture.</p></div>
+      <div><p><b>Document:</b> head + body delivery times (head-to-body interval)&nbsp;· <b>which shoulder was anterior</b>&nbsp;· each maneuver, order, duration, who&nbsp;· traction&nbsp;· team arrival times&nbsp;· Apgars, paired cord gases, arm movement, birth weight&nbsp;· maternal lacerations, QBL&nbsp;· debrief.</p></div>
+    </div>
+    <div class="cx-src">Drawings: grey = mother, ochre = fetus; 3 and 5 as seen by the person delivering. <span class="rd-skip">Small words = HELPERR (ALSO).</span></div>
+  </section>
+
+  <!-- ======================= A · PPH ======================= -->
+  <section class="block cx c-hem" id="pph"><span id="p-A" aria-hidden="true" style="position: absolute; width: 0px; height: 0px; overflow: hidden;"></span>
+    <div class="band"><div class="lt">A</div><h2>Postpartum hemorrhage</h2><div class="by">Start all in 15&nbsp;min</div></div>
+    <div class="cx-call"><b>Call</b><span>FM attending<span class="lfv lun" data-local="fm_attending_contact" title="Not set: ask charge RN">____</span></span><span>Anesthesia<span class="lfv lun" data-local="anesthesia_contact" title="Not set: ask charge RN">____</span></span><span>OB/GYN<span class="lfv lun" data-local="obgyn_first_call" title="Not set: ask charge RN">____</span></span><span>MTP / blood bank<span class="lfv lun" data-local="mtp_activation" title="Not set: ask charge RN">____</span></span><span>Cart + fridge<span class="lfv lun" data-local="hemorrhage_cart_location" title="Not set: ask charge RN">____</span></span></div>
+    <div class="trig"><span class="big">Act at ≥ 500&nbsp;mL measured<br>or ≥ 300&nbsp;mL + an abnormal sign</span><p><b>Abnormal sign = any:</b> HR &gt; 100, SBP &lt; 100, DBP &lt; 60, <span class="nowrap">shock index (HR ÷ SBP) &gt; 1.</span><br><b>Unstable VS → stage 3 now.</b></p></div>
+    <div class="bundle-h"><span class="say">Do all six together; call first</span><small>stage 1&nbsp;· clock starts at the trigger above (WHO 2025)</small></div>
+    <div class="motive">
+      <div class="m"><div class="L">M</div><div><div class="say">Massage</div><div class="det">Fundal / bimanual. Empty bladder.</div></div></div>
+      <div class="m"><div class="L">O</div><div><div class="say">Oxytocin up <span class="tag med-alert">High alert</span></div><div class="det"><b>10–40&nbsp;units in 500–1,000&nbsp;mL</b> continuous IV, or 10&nbsp;units IM. <b class="no">No rapid IV push</b> (hypotension). Prolonged high dose → hyponatremia. Then 2nd-line.</div><div class="fld"><span><span class="tag local">Local</span> bag&nbsp;· rate&nbsp;· max</span> <span class="lfv lun" data-local="pph_oxytocin_rate" title="Not set: ask charge RN">____</span></div></div></div>
+      <div class="m"><div class="L">T</div><div><div class="say">Tranexamic acid 1&nbsp;g IV</div><div class="det">Over 10&nbsp;min, <b>≤ 3&nbsp;h</b> from birth, any cause. Repeat 1&nbsp;g once if bleeding continues 30&nbsp;min after the first dose or recurs ≤ 24&nbsp;h. <b class="no">Avoid: thromboembolic event in pregnancy.</b> IV only (IM is investigational). Not for prophylaxis (WOMAN-2).</div></div></div>
+      <div class="m"><div class="L">I</div><div><div class="say">IV fluids</div><div class="det">2 large-bore IVs, warmed isotonic crystalloid. Type &amp; crossmatch 2&nbsp;units RBC.</div></div></div>
+      <div class="m"><div class="L">V</div><div><div class="say">Vaginal exam</div><div class="det">Lacerations, hematoma, retained tissue. <b class="no">Inversion → stop oxytocin.</b></div></div></div>
+      <div class="m"><div class="L">E</div><div><div class="say">Escalate</div><div class="det">FM attending, anesthesia, charge RN. Prepare OR.</div></div></div>
+    </div>
+    <div class="cx-not">Still bleeding → stage 2 or 3 <a href="27-ob-consult.html#p-A" class="xlink"><span class="xref c-wf">27&nbsp;· A / D</span></a></div>
+    <div class="stages">
+      <div class="stage"><h3>Stage 2</h3>
+        <div class="tr">Still bleeding after stage 1 steps, cumulative blood loss (CBL) <b>&lt; 1,500&nbsp;mL</b>, or VS still abnormal</div>
+        <ul><li><b>OB/GYN to bedside</b>; OR; MTP standby</li><li>2nd-line uterotonic; 2nd IV</li><li>Balloon or vacuum device</li><li>CBC, coags + fibrinogen, CMP, ABG</li><li>Transfuse; emergency-release O-neg if unstable</li></ul></div>
+      <div class="stage"><h3>Stage 3</h3>
+        <div class="tr">Continued bleeding + CBL <b>&gt; 1,500&nbsp;mL</b>, or &gt; 2&nbsp;units RBC given, <b>unstable VS</b>, or <b>suspected DIC</b></div>
+        <ul><li><b>Activate MTP</b></li><li>Labs q30–60&nbsp;min; warm fluids + patient</li><li><b>OB/GYN:</b> compression sutures, artery ligation; IR if stable</li><li>Hysterectomy&nbsp;— don’t delay</li></ul></div>
+    </div>
+    <div class="cx-h" style="margin-top:14pt">2nd-line uterotonics<small>choose by contraindication</small></div>
+    <table class="ut">
+      <colgroup><col style="width:19%"><col style="width:26%"><col style="width:27%"><col style="width:28%"></colgroup>
+      <thead><tr><th>Drug</th><th>Dose</th><th>Not if</th><th>Know</th></tr></thead>
+      <tbody>
+        <tr><td class="nm">Methylergonovine<small>Methergine</small></td><td class="ds">0.2&nbsp;mg IM<small>q2–4h</small></td><td class="av">HTN, preeclampsia, CV disease. Not IV.</td><td>Avoid with strong/moderate CYP3A4 inhibitors (protease inhibitors, macrolides, azoles).</td></tr>
+        <tr><td class="nm">Carboprost<small>Hemabate&nbsp;· PGF₂α</small></td><td class="ds">0.25&nbsp;mg IM<small>or intramyometrial, q15–90&nbsp;min, max 8&nbsp;doses (2&nbsp;mg)</small></td><td class="av">Asthma; active cardiac, pulmonary, renal or hepatic disease.</td><td>Caution: HTN. Diarrhea, fever, bronchospasm. Refrigerated.</td></tr>
+        <tr><td class="nm">miSOPROStol<small>Cytotec</small></td><td class="ds">600&nbsp;mcg PO<small>or 800&nbsp;mcg SL, or 800–1,000&nbsp;mcg rectal&nbsp;· once</small></td><td colspan="2" data-rl="Use"><b>When HTN <i>and</i> asthma rule out the others.</b> Shivering, fever. Slower onset; adjunct to oxytocin adds little.</td></tr>
+      </tbody>
+    </table>
+    <div class="two look">
+      <div><div class="cx-h">Uterine inversion</div>
+        <ol class="inv"><li><b>Stop uterotonics</b>, oxytocin included</li><li>Call anesthesia</li><li><b>Replace the uterus now</b>, attached placenta left on</li><li>Fails → relaxant or laparotomy</li><li>Replaced → restart uterotonic</li></ol>
+        <div class="cx-h" style="margin-top:6pt">Placenta won’t detach</div>
+        <p style="font-size:13pt">Suspect accreta: stop manual removal; <b>OB/GYN</b>, OR.</p></div>
+      <div><div class="cx-h">Blood &amp; devices</div>
+        <dl><dt>MTP</dt><dd>RBC : FFP : platelets ≈ <b>1 : 1 : 1</b> (1 apheresis pack ≈ 6&nbsp;units)</dd>
+          <dt>Fibrinogen</dt><dd><b>&lt; 200&nbsp;mg/dL</b> → target ≥ 200: fibrinogen 3–4&nbsp;g or cryo <span class="lfv lun" data-local="cryo_dose" title="Not set: ask charge RN">____</span>; recheck. Give early in abruption / AFE.</dd>
+          <dt>Bakri</dt><dd>Fill <b>300–500&nbsp;mL</b> fluid (max 500). Remove ≤ 24&nbsp;h.</dd>
+          <dt>JADA</dt><dd>Vacuum <b>80&nbsp;mmHg</b> (max 90); cervix ≥ 3&nbsp;cm; seal 60&nbsp;mL sterile fluid (up to 120&nbsp;mL, never air); ≤ 24&nbsp;h. For ≥ 28&nbsp;wk (2026 IFU); PAS not studied.</dd></dl></div>
+    </div>
+    <div class="look"><div class="cx-h">Find the cause</div>
+      <p style="font-size:13pt"><b>Tone</b> atony (70–80%)&nbsp;· <b>Trauma</b> laceration, hematoma, rupture, inversion&nbsp;· <b>Tissue</b> retained placenta → manual removal + abx (unless it won’t detach)&nbsp;· <b>Thrombin</b> DIC, abruption, AFE, HELLP</p></div>
+    <div class="two look"><div><div class="cx-h">Tell anesthesia, document</div><p style="font-size:13pt">QBL + VS trend&nbsp;· uterotonics / TXA + times&nbsp;· products&nbsp;· epidural in?&nbsp;· who came when&nbsp;· debrief. Watch closely for the first 2&nbsp;h.</p></div><div><div class="cx-h">Every birth (stage 0)</div><p style="font-size:13pt">Hemorrhage risk assessment on admission&nbsp;· oxytocin after every birth (10&nbsp;units IM or dilute IV)&nbsp;· QBL for every birth.</p></div></div>
+    <div class="look"><div class="cx-h">Staging and definitions</div><dl class="defs"><dt>Stage 1 (CMQCC)</dt><dd>≥ 500&nbsp;mL vaginal / ≥ 1,000&nbsp;mL CS with ongoing bleeding, or HR ≥ 110, BP ≤ 85/45, SpO₂ &lt; 95%, shock index ≥ 0.9, confusion</dd><dt>Definition (ACOG)</dt><dd>≥ 1,000&nbsp;mL cumulative <i>or</i> any loss with signs of hypovolemia, within 24&nbsp;h of birth, any route. &gt; 500&nbsp;mL at vaginal birth is abnormal → act.</dd></dl></div>
+  </section>
+
+  <!-- ======================= B · SEVERE BP + SEIZURE ======================= -->
+  <section class="block cx c-htn" id="htn"><span id="p-B" aria-hidden="true" style="position: absolute; width: 0px; height: 0px; overflow: hidden;"></span>
+    <div class="band"><div class="lt">B</div><h2>Severe BP &amp; eclampsia</h2><div class="by">Severe BP: treat in 30–60&nbsp;min</div></div>
+    <div class="cx-call"><b>Call</b><span>Rapid response<span class="lfv lun" data-local="ob_rapid_response" title="Not set: ask charge RN">____</span></span><span>FM attending<span class="lfv lun" data-local="fm_attending_contact" title="Not set: ask charge RN">____</span></span><span>OB/GYN<span class="lfv lun" data-local="obgyn_first_call" title="Not set: ask charge RN">____</span></span><span>Anesthesia<span class="lfv lun" data-local="anesthesia_contact" title="Not set: ask charge RN">____</span></span></div>
+    <div class="cx-h" id="htn-seizing" data-jump="Seizing">Seizing<small>severe BP without seizure → start at the BP rows below</small></div>
+    <ol class="cx-steps">
+      <li class="st"><span class="n">1</span><div><div class="say">Protect the airway; call</div><div class="det">Left lateral&nbsp;· O₂, suction&nbsp;· don’t restrain.</div></div></li>
+      <li class="st"><span class="n">2</span><div><div class="say">Magnesium 4–6&nbsp;g IV over 20–30&nbsp;min</div><div class="det">No IV access: <b>10&nbsp;g IM</b> (5&nbsp;g each buttock). Renal dosing below.</div></div></li>
+      <li class="st"><span class="n">3</span><div><div class="say">Seizes on magnesium → 2–4&nbsp;g more IV over 5&nbsp;min</div></div></li>
+      <li class="st"><span class="n">4</span><div><div class="say">Seizing after the extra 2–4&nbsp;g → lorazepam 4&nbsp;mg IV</div><div class="det">Over 3–5&nbsp;min (no IV: midazolam 10&nbsp;mg IM). Keep magnesium running. <b>Anesthesia: airway.</b> Still seizing → fosphenytoin 20&nbsp;mg PE/kg IV ≤ 150&nbsp;mg PE/min on monitor; neurology; image head.</div></div></li>
+      <li class="st"><span class="n">5</span><div><div class="say">Treat BP, stabilize, then deliver</div><div class="det">Late (&gt; 48–72&nbsp;h postpartum) or breakthrough seizure → magnesium still applies; image. Abnormal FHR once stable <a href="29-fm-response.html#p-A" class="xlink"><span class="xref c-fet">29&nbsp;· A</span></a></div></div></li>
+    </ol>
+    <div class="trigger" id="htn-bp" data-jump="BP doses"><b class="n">SBP ≥ 160 or DBP ≥ 110</b><span>Recheck ≤ 15&nbsp;min (sooner OK)&nbsp;· tell FM attending now&nbsp;· still severe → treat within <b class="clock-w">30–60&nbsp;min</b>&nbsp;· goal <b>130–150 / 80–100</b>, don’t normalize.<br><b class="no">SBP ≥ 180 or DBP ≥ 120</b> at any check, or refractory → <b>escalate</b>.</span></div>
+    <p class="ctl rd-skip"><b>Pick one row.</b> Every IV dose over 2&nbsp;min&nbsp;· max total dose → switch class&nbsp;· once controlled: maintenance <a href="11-bp-meds.html#p-C" class="xlink"><span class="xref c-htn">11&nbsp;· C</span></a></p>
+    <!-- bp-list:start (build/flows.py) --><div class="rd-only bp-list"><p><b>Pick one drug.</b> Every IV dose over 2&nbsp;min. At the max total dose, switch class.</p><p><b>Recheck BP at each time.</b> Still SBP ≥ 160 or DBP ≥ 110 → next line. Below both → monitoring, after the three drugs.</p><h4>Labetalol <small>IV&nbsp;· max total <b>300&nbsp;mg</b></small></h4><p class="no"><b>Avoid: asthma, heart block, bradycardia, decompensated cardiac disease.</b></p><dl><dt>First</dt><dd><b>20&nbsp;mg</b> IV over 2&nbsp;min</dd><dt>+ 10&nbsp;min</dt><dd><b>40&nbsp;mg</b> IV</dd><dt>+ 10&nbsp;min</dt><dd><b>80&nbsp;mg</b> IV</dd><dt>+ 10&nbsp;min</dt><dd><b class="sw">hydrALAZINE</b> <b>10&nbsp;mg</b> IV&nbsp;· rescue + consult</dd><dt>+ 20&nbsp;min</dt><dd><b>Escalate:</b> FM attending → OB/GYN&nbsp;· anesthesia&nbsp;· MFM/ICU</dd></dl><h4>hydrALAZINE <small>IV&nbsp;· max total <b>20&nbsp;mg</b></small></h4><p class="no"><b>Watch: hypotension, FHR changes.</b></p><dl><dt>First</dt><dd><b>5–10&nbsp;mg</b> IV over 2&nbsp;min</dd><dt>+ 20&nbsp;min</dt><dd><b>10&nbsp;mg</b> IV</dd><dt>+ 20&nbsp;min</dt><dd><b class="sw">Labetalol</b> <b>20&nbsp;mg</b> IV<br><span class="no"><b>Labetalol: avoid</b> in asthma, heart block, bradycardia, decompensated cardiac disease.</span></dd><dt>+ 10&nbsp;min</dt><dd><b class="sw">Labetalol</b> <b>40&nbsp;mg</b> IV&nbsp;· rescue + consult</dd><dt>Recheck</dt><dd><b>Escalate:</b> FM attending → OB/GYN&nbsp;· MFM</dd></dl><h4>NIFEdipine <small>immediate release, no IV needed&nbsp;· PO&nbsp;· max <b>180&nbsp;mg/day</b></small></h4><p class=""><b>Swallow whole&nbsp;— never SL/punctured.</b></p><dl><dt>First</dt><dd><b>10&nbsp;mg</b> PO</dd><dt>+ 20&nbsp;min</dt><dd><b>20&nbsp;mg</b> PO</dd><dt>+ 20&nbsp;min</dt><dd><b>20&nbsp;mg</b> PO</dd><dt>+ 20&nbsp;min</dt><dd><b class="sw">Labetalol</b> <b>20&nbsp;mg</b> IV&nbsp;· rescue + consult<br><span class="no"><b>Labetalol: avoid</b> in asthma, heart block, bradycardia, decompensated cardiac disease.</span></dd><dt>Recheck</dt><dd><b>Escalate:</b> FM attending → OB/GYN&nbsp;· MFM</dd></dl><p class="mon"><b>Once below both:</b> BP q10&nbsp;min × 1&nbsp;h → q15&nbsp;min × 1&nbsp;h → q30&nbsp;min × 1&nbsp;h → q1h × 4&nbsp;h. Then maintenance <a href="11-bp-meds.html#p-C" class="xlink"><span class="xref c-htn">11&nbsp;· C</span></a></p></div><!-- bp-list:end -->
+    <img class="flow rd-skip" src="../../assets/svg/flow-bp-lanes.svg" alt="First-line lanes for labetalol IV, hydrALAZINE IV and NIFEdipine immediate-release PO, each lane labelled with its maximum dose and caution; every IV dose over 2 min; a blood-pressure recheck before each next dose: still SBP ≥ 160 or DBP ≥ 110 → next dose; SBP below 160 and DBP below 110 → monitoring schedule; emergent consult at the rescue dose; escalation to FM attending → OB/GYN, plus anesthesia and MFM/ICU on the labetalol lane, MFM on the others">
+    <div class="cx-h" id="htn-mag" data-jump="Magnesium">Magnesium sulfate<small>high alert&nbsp;· with the first BP dose&nbsp;· not an antihypertensive</small></div>
+    <p><b>Give for</b> eclampsia or preeclampsia with severe features <a href="01-triage.html#p-C" class="xlink"><span class="xref c-htn">1&nbsp;· C</span></a> (gestational HTN: severe BP alone counts), before or after birth.</p>
+    <div class="mg-top">
+      <div>
+        <div class="mgd"><span>Load</span><b>4–6&nbsp;g IV</b><span>over 20–30&nbsp;min</span><span>Then</span><b>1–2&nbsp;g/h</b><span>≥ 24&nbsp;h after birth or last seizure, whichever later; run through CS</span></div>
+        <p>If no IV access: <b>10&nbsp;g IM</b> (5&nbsp;g each buttock), then <b class="nowrap">5&nbsp;g IM q4h</b>.</p>
+        <p style="margin-top:4pt"><b>Load from a separate premixed piggy-back bag on a pump</b>, never by raising the maintenance rate.</p>
+      </div>
+      <div>
+        <div class="cx-no"><b>Avoid</b> (alternative anticonvulsant only for these): myasthenia gravis, hypocalcemia, heart block, cardiac ischemia, myocarditis. <b>Moderate–severe renal failure:</b> PB 222 contraindicates; FDA label allows the reduced dose below.</div>
+        <p style="margin-top:4pt">Check reflexes, RR, hourly urine output: reflexes vanish first; kidneys clear magnesium. <b>Absent reflexes:</b> stop magnesium + stat level. <b>RR &lt; 12:</b> stop → toxicity. <b>After any stop: restart only on a new order.</b></p>
+      </div>
+    </div>
+    <div class="ren"><p><b>Renal impairment, severe included: still load; cut maintenance.</b> If both rows fit, use the second.</p>
+      <b>Cr 1.0–1.5&nbsp;mg/dL or UOP &lt; 30&nbsp;mL/h × 4&nbsp;h</b><span><b>Load 4–6&nbsp;g → 1&nbsp;g/h</b>; level q4h; FM attending + MFM</span>
+      <b>Cr &gt; 1.5, UOP &lt; 100&nbsp;mL / 4&nbsp;h, or anuria</b><span><b>Load 4&nbsp;g</b>; maintenance only by level, ≤ 1&nbsp;g/h; <b>max 20&nbsp;g / 48&nbsp;h including load</b> (1&nbsp;g/h reaches it at 16&nbsp;h); level q2h; MFM + pharmacy now. <b>Already infusing → stop, stat level.</b></span></div>
+    <div class="cx-no" id="htn-tox" data-jump="Toxicity" style="margin-top:6pt"><b>Toxicity</b> (not in arrest): stop magnesium → <b>calcium gluconate 10% 10&nbsp;mL (1&nbsp;g) IV over 3&nbsp;min</b>; furosemide; airway.</div>
+    <table class="mglv"><thead><tr><th>Mg level</th><th>Therapeutic</th><th>Loss of patellar reflex</th><th>Respiratory paralysis</th><th>Cardiac arrest</th></tr></thead>
+      <tbody><tr><td><span class="rd-only in">Magnesium level, </span>mg/dL</td><td>4.8–8.4</td><td>&gt; 8.4</td><td>&gt; 12</td><td>&gt; 30</td></tr><tr><td><span class="rd-only in">Magnesium level, </span>mEq/L</td><td>4–7</td><td>&gt; 7</td><td>&gt; 10</td><td>&gt; 25</td></tr></tbody></table>
+    <p style="padding-top:5pt"><b>Level &gt; 9.6&nbsp;mg/dL → stop;</b> level q2h; restart lower, on a new order, when &lt; 8.4&nbsp;mg/dL.</p>
+    <p style="border-top:.75pt solid var(--rule);margin-top:5pt;padding-top:4pt"><span class="tag local">Local</span> <span class="lfx">load: double check <span class="lfv lun" data-local="magnesium_loading_check" title="Not set: ask charge RN">____</span></span>&nbsp;· <span class="lfx">RN checks <span class="lfv lun" data-local="magnesium_assessment_schedule" title="Not set: ask charge RN">____</span></span>&nbsp;· <span class="lfx">stop = pump off; notify / RN actions <span class="lfv lun" data-local="magnesium_rn_response" title="Not set: ask charge RN">____</span></span></p>
+  </section>
+  </div>
+
+  <footer class="foot has-qr">
+    <div><b>Sources:</b> ACOG PB 183 Postpartum Hemorrhage (2017, reaff. 2024); ACOG Clinical Practice Update, Nonsurgical Hemorrhage-Control Devices (2025); WHO/FIGO/ICM Consolidated PPH Guidelines (Oct 2025); CMQCC OB Hemorrhage Toolkit v3.0; E-MOTIVE (NEJM 2023); WOMAN (Lancet 2017); WOMAN-2 (Lancet 2024); ACOG PB 178 Shoulder Dystocia (reaff. 2024); RCOG GTG 42 (2026); ACOG PB 222 Gestational Hypertension &amp; Preeclampsia (reaff. 2026); ACOG PB 203 Chronic Hypertension in Pregnancy (reaff. 2024; order sets Boxes 4–6); ACOG CHAP Practice Advisory (reaff. 2025); ACOG eclampsia &amp; acute HTN algorithms (2023); CMQCC HDP Toolkit (2021); FDA label, Magnesium Sulfate in 5% Dextrose (2024) §2.3, §5.2; AHA Guidelines for CPR &amp; ECC (2025); ASRA LAST checklist (2020). Match staging and MTP activation to your unit protocol.<div class="legend"><span><span class="tag local">Local</span> program workflow / policy</span><span><span class="tag med-alert">High alert</span> ISMP high-alert drug</span><span><a href="02-emergencies.html#p-B" class="xlink"><span class="xref">2&nbsp;· B</span></a> sheet&nbsp;· section</span></div></div>
+  <div class="sheet-qr"><img alt="QR: this sheet in the online kit" src="data:image/svg+xml;base64,PHN2ZyB2ZXJzaW9uPSIxLjEiIHZpZXdCb3g9IjAgMCAyOSAyOSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cGF0aCBkPSJNMCwwSDFWMUgwek0xLDBIMlYxSDF6TTIsMEgzVjFIMnpNMywwSDRWMUgzek00LDBINVYxSDR6TTUsMEg2VjFINXpNNiwwSDdWMUg2ek0xMSwwSDEyVjFIMTF6TTEyLDBIMTNWMUgxMnpNMTUsMEgxNlYxSDE1ek0xNywwSDE4VjFIMTd6TTE4LDBIMTlWMUgxOHpNMTksMEgyMFYxSDE5ek0yMCwwSDIxVjFIMjB6TTIyLDBIMjNWMUgyMnpNMjMsMEgyNFYxSDIzek0yNCwwSDI1VjFIMjR6TTI1LDBIMjZWMUgyNXpNMjYsMEgyN1YxSDI2ek0yNywwSDI4VjFIMjd6TTI4LDBIMjlWMUgyOHpNMCwxSDFWMkgwek02LDFIN1YySDZ6TTgsMUg5VjJIOHpNMTAsMUgxMVYySDEwek0xMSwxSDEyVjJIMTF6TTE0LDFIMTVWMkgxNHpNMTUsMUgxNlYySDE1ek0xNiwxSDE3VjJIMTZ6TTE4LDFIMTlWMkgxOHpNMjIsMUgyM1YySDIyek0yOCwxSDI5VjJIMjh6TTAsMkgxVjNIMHpNMiwySDNWM0gyek0zLDJINFYzSDN6TTQsMkg1VjNINHpNNiwySDdWM0g2ek04LDJIOVYzSDh6TTEwLDJIMTFWM0gxMHpNMTEsMkgxMlYzSDExek0xMiwySDEzVjNIMTJ6TTE1LDJIMTZWM0gxNXpNMTcsMkgxOFYzSDE3ek0xOCwySDE5VjNIMTh6TTE5LDJIMjBWM0gxOXpNMjIsMkgyM1YzSDIyek0yNCwySDI1VjNIMjR6TTI1LDJIMjZWM0gyNXpNMjYsMkgyN1YzSDI2ek0yOCwySDI5VjNIMjh6TTAsM0gxVjRIMHpNMiwzSDNWNEgyek0zLDNINFY0SDN6TTQsM0g1VjRINHpNNiwzSDdWNEg2ek0xMSwzSDEyVjRIMTF6TTEyLDNIMTNWNEgxMnpNMTgsM0gxOVY0SDE4ek0xOSwzSDIwVjRIMTl6TTIyLDNIMjNWNEgyMnpNMjQsM0gyNVY0SDI0ek0yNSwzSDI2VjRIMjV6TTI2LDNIMjdWNEgyNnpNMjgsM0gyOVY0SDI4ek0wLDRIMVY1SDB6TTIsNEgzVjVIMnpNMyw0SDRWNUgzek00LDRINVY1SDR6TTYsNEg3VjVINnpNOCw0SDlWNUg4ek05LDRIMTBWNUg5ek0xMSw0SDEyVjVIMTF6TTEyLDRIMTNWNUgxMnpNMTQsNEgxNVY1SDE0ek0xNSw0SDE2VjVIMTV6TTE2LDRIMTdWNUgxNnpNMTcsNEgxOFY1SDE3ek0xOCw0SDE5VjVIMTh6TTIyLDRIMjNWNUgyMnpNMjQsNEgyNVY1SDI0ek0yNSw0SDI2VjVIMjV6TTI2LDRIMjdWNUgyNnpNMjgsNEgyOVY1SDI4ek0wLDVIMVY2SDB6TTYsNUg3VjZINnpNOCw1SDlWNkg4ek0xMCw1SDExVjZIMTB6TTEyLDVIMTNWNkgxMnpNMTMsNUgxNFY2SDEzek0xNSw1SDE2VjZIMTV6TTE2LDVIMTdWNkgxNnpNMTksNUgyMFY2SDE5ek0yMiw1SDIzVjZIMjJ6TTI4LDVIMjlWNkgyOHpNMCw2SDFWN0gwek0xLDZIMlY3SDF6TTIsNkgzVjdIMnpNMyw2SDRWN0gzek00LDZINVY3SDR6TTUsNkg2VjdINXpNNiw2SDdWN0g2ek04LDZIOVY3SDh6TTEwLDZIMTFWN0gxMHpNMTIsNkgxM1Y3SDEyek0xNCw2SDE1VjdIMTR6TTE2LDZIMTdWN0gxNnpNMTgsNkgxOVY3SDE4ek0yMCw2SDIxVjdIMjB6TTIyLDZIMjNWN0gyMnpNMjMsNkgyNFY3SDIzek0yNCw2SDI1VjdIMjR6TTI1LDZIMjZWN0gyNXpNMjYsNkgyN1Y3SDI2ek0yNyw2SDI4VjdIMjd6TTI4LDZIMjlWN0gyOHpNOCw3SDlWOEg4ek05LDdIMTBWOEg5ek0xMiw3SDEzVjhIMTJ6TTE0LDdIMTVWOEgxNHpNMTUsN0gxNlY4SDE1ek0xNyw3SDE4VjhIMTd6TTE4LDdIMTlWOEgxOHpNMjAsN0gyMVY4SDIwek0wLDhIMVY5SDB6TTEsOEgyVjlIMXpNMyw4SDRWOUgzek02LDhIN1Y5SDZ6TTcsOEg4VjlIN3pNMTAsOEgxMVY5SDEwek0xMiw4SDEzVjlIMTJ6TTEzLDhIMTRWOUgxM3pNMTQsOEgxNVY5SDE0ek0xNiw4SDE3VjlIMTZ6TTIwLDhIMjFWOUgyMHpNMjIsOEgyM1Y5SDIyek0yMyw4SDI0VjlIMjN6TTI0LDhIMjVWOUgyNHpNMjYsOEgyN1Y5SDI2ek0yNyw4SDI4VjlIMjd6TTIsOUgzVjEwSDJ6TTMsOUg0VjEwSDN6TTQsOUg1VjEwSDR6TTcsOUg4VjEwSDd6TTEzLDlIMTRWMTBIMTN6TTE0LDlIMTVWMTBIMTR6TTE2LDlIMTdWMTBIMTZ6TTIwLDlIMjFWMTBIMjB6TTIyLDlIMjNWMTBIMjJ6TTI1LDlIMjZWMTBIMjV6TTI4LDlIMjlWMTBIMjh6TTIsMTBIM1YxMUgyek0zLDEwSDRWMTFIM3pNNiwxMEg3VjExSDZ6TTksMTBIMTBWMTFIOXpNMTAsMTBIMTFWMTFIMTB6TTE0LDEwSDE1VjExSDE0ek0xNywxMEgxOFYxMUgxN3pNMTksMTBIMjBWMTFIMTl6TTIwLDEwSDIxVjExSDIwek0yMSwxMEgyMlYxMUgyMXpNMjQsMTBIMjVWMTFIMjR6TTI1LDEwSDI2VjExSDI1ek0yNiwxMEgyN1YxMUgyNnpNMjcsMTBIMjhWMTFIMjd6TTIsMTFIM1YxMkgyek0zLDExSDRWMTJIM3pNOCwxMUg5VjEySDh6TTExLDExSDEyVjEySDExek0xMywxMUgxNFYxMkgxM3pNMTQsMTFIMTVWMTJIMTR6TTE1LDExSDE2VjEySDE1ek0xNiwxMUgxN1YxMkgxNnpNMTgsMTFIMTlWMTJIMTh6TTE5LDExSDIwVjEySDE5ek0yMCwxMUgyMVYxMkgyMHpNMjEsMTFIMjJWMTJIMjF6TTIzLDExSDI0VjEySDIzek0yNiwxMUgyN1YxMkgyNnpNMjcsMTFIMjhWMTJIMjd6TTEsMTJIMlYxM0gxek0yLDEySDNWMTNIMnpNNSwxMkg2VjEzSDV6TTYsMTJIN1YxM0g2ek0xMywxMkgxNFYxM0gxM3pNMTYsMTJIMTdWMTNIMTZ6TTE3LDEySDE4VjEzSDE3ek0xOCwxMkgxOVYxM0gxOHpNMTksMTJIMjBWMTNIMTl6TTIwLDEySDIxVjEzSDIwek0yMSwxMkgyMlYxM0gyMXpNMjIsMTJIMjNWMTNIMjJ6TTIzLDEySDI0VjEzSDIzek0yNSwxMkgyNlYxM0gyNXpNMjcsMTJIMjhWMTNIMjd6TTI4LDEySDI5VjEzSDI4ek0wLDEzSDFWMTRIMHpNMSwxM0gyVjE0SDF6TTMsMTNINFYxNEgzek01LDEzSDZWMTRINXpNOCwxM0g5VjE0SDh6TTEwLDEzSDExVjE0SDEwek0xMiwxM0gxM1YxNEgxMnpNMTksMTNIMjBWMTRIMTl6TTIwLDEzSDIxVjE0SDIwek0yMSwxM0gyMlYxNEgyMXpNMSwxNEgyVjE1SDF6TTMsMTRINFYxNUgzek00LDE0SDVWMTVINHpNNiwxNEg3VjE1SDZ6TTgsMTRIOVYxNUg4ek05LDE0SDEwVjE1SDl6TTEwLDE0SDExVjE1SDEwek0xMSwxNEgxMlYxNUgxMXpNMTQsMTRIMTVWMTVIMTR6TTI1LDE0SDI2VjE1SDI1ek0yNiwxNEgyN1YxNUgyNnpNMjcsMTRIMjhWMTVIMjd6TTI4LDE0SDI5VjE1SDI4ek0wLDE1SDFWMTZIMHpNMSwxNUgyVjE2SDF6TTgsMTVIOVYxNkg4ek0xMSwxNUgxMlYxNkgxMXpNMTIsMTVIMTNWMTZIMTJ6TTEzLDE1SDE0VjE2SDEzek0xNCwxNUgxNVYxNkgxNHpNMTUsMTVIMTZWMTZIMTV6TTE3LDE1SDE4VjE2SDE3ek0xOCwxNUgxOVYxNkgxOHpNMTksMTVIMjBWMTZIMTl6TTIwLDE1SDIxVjE2SDIwek0yMiwxNUgyM1YxNkgyMnpNMjQsMTVIMjVWMTZIMjR6TTI1LDE1SDI2VjE2SDI1ek0yNywxNUgyOFYxNkgyN3pNMSwxNkgyVjE3SDF6TTQsMTZINVYxN0g0ek02LDE2SDdWMTdINnpNNywxNkg4VjE3SDd6TTgsMTZIOVYxN0g4ek0xMCwxNkgxMVYxN0gxMHpNMTIsMTZIMTNWMTdIMTJ6TTE1LDE2SDE2VjE3SDE1ek0xNywxNkgxOFYxN0gxN3pNMTksMTZIMjBWMTdIMTl6TTIxLDE2SDIyVjE3SDIxek0yNywxNkgyOFYxN0gyN3pNMiwxN0gzVjE4SDJ6TTQsMTdINVYxOEg0ek01LDE3SDZWMThINXpNNywxN0g4VjE4SDd6TTEwLDE3SDExVjE4SDEwek0xMSwxN0gxMlYxOEgxMXpNMTIsMTdIMTNWMThIMTJ6TTEzLDE3SDE0VjE4SDEzek0xNCwxN0gxNVYxOEgxNHpNMTYsMTdIMTdWMThIMTZ6TTE3LDE3SDE4VjE4SDE3ek0yMSwxN0gyMlYxOEgyMXpNMjIsMTdIMjNWMThIMjJ6TTIzLDE3SDI0VjE4SDIzek0yNSwxN0gyNlYxOEgyNXpNMjgsMTdIMjlWMThIMjh6TTAsMThIMVYxOUgwek0yLDE4SDNWMTlIMnpNNCwxOEg1VjE5SDR6TTUsMThINlYxOUg1ek02LDE4SDdWMTlINnpNOCwxOEg5VjE5SDh6TTksMThIMTBWMTlIOXpNMTMsMThIMTRWMTlIMTN6TTE3LDE4SDE4VjE5SDE3ek0yMSwxOEgyMlYxOUgyMXpNMjIsMThIMjNWMTlIMjJ6TTI3LDE4SDI4VjE5SDI3ek0yOCwxOEgyOVYxOUgyOHpNMiwxOUgzVjIwSDJ6TTksMTlIMTBWMjBIOXpNMTAsMTlIMTFWMjBIMTB6TTE2LDE5SDE3VjIwSDE2ek0xNywxOUgxOFYyMEgxN3pNMTgsMTlIMTlWMjBIMTh6TTIyLDE5SDIzVjIwSDIyek0yMywxOUgyNFYyMEgyM3pNMjcsMTlIMjhWMjBIMjd6TTI4LDE5SDI5VjIwSDI4ek0wLDIwSDFWMjFIMHpNMiwyMEgzVjIxSDJ6TTMsMjBINFYyMUgzek01LDIwSDZWMjFINXpNNiwyMEg3VjIxSDZ6TTgsMjBIOVYyMUg4ek05LDIwSDEwVjIxSDl6TTExLDIwSDEyVjIxSDExek0xMiwyMEgxM1YyMUgxMnpNMTMsMjBIMTRWMjFIMTN6TTE0LDIwSDE1VjIxSDE0ek0xOSwyMEgyMFYyMUgxOXpNMjAsMjBIMjFWMjFIMjB6TTIxLDIwSDIyVjIxSDIxek0yMiwyMEgyM1YyMUgyMnpNMjMsMjBIMjRWMjFIMjN6TTI0LDIwSDI1VjIxSDI0ek0yNiwyMEgyN1YyMUgyNnpNOCwyMUg5VjIySDh6TTEwLDIxSDExVjIySDEwek0xMiwyMUgxM1YyMkgxMnpNMTMsMjFIMTRWMjJIMTN6TTE2LDIxSDE3VjIySDE2ek0xNywyMUgxOFYyMkgxN3pNMTksMjFIMjBWMjJIMTl6TTIwLDIxSDIxVjIySDIwek0yNCwyMUgyNVYyMkgyNHpNMjYsMjFIMjdWMjJIMjZ6TTI3LDIxSDI4VjIySDI3ek0yOCwyMUgyOVYyMkgyOHpNMCwyMkgxVjIzSDB6TTEsMjJIMlYyM0gxek0yLDIySDNWMjNIMnpNMywyMkg0VjIzSDN6TTQsMjJINVYyM0g0ek01LDIySDZWMjNINXpNNiwyMkg3VjIzSDZ6TTgsMjJIOVYyM0g4ek0xMCwyMkgxMVYyM0gxMHpNMTIsMjJIMTNWMjNIMTJ6TTEzLDIySDE0VjIzSDEzek0xNiwyMkgxN1YyM0gxNnpNMTcsMjJIMThWMjNIMTd6TTE4LDIySDE5VjIzSDE4ek0yMCwyMkgyMVYyM0gyMHpNMjIsMjJIMjNWMjNIMjJ6TTI0LDIySDI1VjIzSDI0ek0yNywyMkgyOFYyM0gyN3pNMCwyM0gxVjI0SDB6TTYsMjNIN1YyNEg2ek0xMSwyM0gxMlYyNEgxMXpNMTIsMjNIMTNWMjRIMTJ6TTEzLDIzSDE0VjI0SDEzek0xNSwyM0gxNlYyNEgxNXpNMTYsMjNIMTdWMjRIMTZ6TTIwLDIzSDIxVjI0SDIwek0yNCwyM0gyNVYyNEgyNHpNMjUsMjNIMjZWMjRIMjV6TTI2LDIzSDI3VjI0SDI2ek0yNywyM0gyOFYyNEgyN3pNMCwyNEgxVjI1SDB6TTIsMjRIM1YyNUgyek0zLDI0SDRWMjVIM3pNNCwyNEg1VjI1SDR6TTYsMjRIN1YyNUg2ek05LDI0SDEwVjI1SDl6TTExLDI0SDEyVjI1SDExek0xMiwyNEgxM1YyNUgxMnpNMTMsMjRIMTRWMjVIMTN6TTE2LDI0SDE3VjI1SDE2ek0xNywyNEgxOFYyNUgxN3pNMTgsMjRIMTlWMjVIMTh6TTIwLDI0SDIxVjI1SDIwek0yMSwyNEgyMlYyNUgyMXpNMjIsMjRIMjNWMjVIMjJ6TTIzLDI0SDI0VjI1SDIzek0yNCwyNEgyNVYyNUgyNHpNMjcsMjRIMjhWMjVIMjd6TTI4LDI0SDI5VjI1SDI4ek0wLDI1SDFWMjZIMHpNMiwyNUgzVjI2SDJ6TTMsMjVINFYyNkgzek00LDI1SDVWMjZINHpNNiwyNUg3VjI2SDZ6TTgsMjVIOVYyNkg4ek05LDI1SDEwVjI2SDl6TTEwLDI1SDExVjI2SDEwek0xMiwyNUgxM1YyNkgxMnpNMTQsMjVIMTVWMjZIMTR6TTE5LDI1SDIwVjI2SDE5ek0yMCwyNUgyMVYyNkgyMHpNMjEsMjVIMjJWMjZIMjF6TTIyLDI1SDIzVjI2SDIyek0yMywyNUgyNFYyNkgyM3pNMjQsMjVIMjVWMjZIMjR6TTI1LDI1SDI2VjI2SDI1ek0yNiwyNUgyN1YyNkgyNnpNMCwyNkgxVjI3SDB6TTIsMjZIM1YyN0gyek0zLDI2SDRWMjdIM3pNNCwyNkg1VjI3SDR6TTYsMjZIN1YyN0g2ek05LDI2SDEwVjI3SDl6TTEwLDI2SDExVjI3SDEwek0xMSwyNkgxMlYyN0gxMXpNMTMsMjZIMTRWMjdIMTN6TTE2LDI2SDE3VjI3SDE2ek0xNywyNkgxOFYyN0gxN3pNMTksMjZIMjBWMjdIMTl6TTI0LDI2SDI1VjI3SDI0ek0yNSwyNkgyNlYyN0gyNXpNMjYsMjZIMjdWMjdIMjZ6TTI4LDI2SDI5VjI3SDI4ek0wLDI3SDFWMjhIMHpNNiwyN0g3VjI4SDZ6TTgsMjdIOVYyOEg4ek05LDI3SDEwVjI4SDl6TTEwLDI3SDExVjI4SDEwek0xMSwyN0gxMlYyOEgxMXpNMTIsMjdIMTNWMjhIMTJ6TTEzLDI3SDE0VjI4SDEzek0xNywyN0gxOFYyOEgxN3pNMTgsMjdIMTlWMjhIMTh6TTE5LDI3SDIwVjI4SDE5ek0yMCwyN0gyMVYyOEgyMHpNMjIsMjdIMjNWMjhIMjJ6TTI3LDI3SDI4VjI4SDI3ek0wLDI4SDFWMjlIMHpNMSwyOEgyVjI5SDF6TTIsMjhIM1YyOUgyek0zLDI4SDRWMjlIM3pNNCwyOEg1VjI5SDR6TTUsMjhINlYyOUg1ek02LDI4SDdWMjlINnpNOCwyOEg5VjI5SDh6TTksMjhIMTBWMjlIOXpNMTAsMjhIMTFWMjlIMTB6TTEyLDI4SDEzVjI5SDEyek0xNiwyOEgxN1YyOUgxNnpNMTcsMjhIMThWMjlIMTd6TTIwLDI4SDIxVjI5SDIwek0yMiwyOEgyM1YyOUgyMnpNMjMsMjhIMjRWMjlIMjN6TTI1LDI4SDI2VjI5SDI1ek0yNywyOEgyOFYyOUgyN3oiIGZpbGw9IiMwMDAwMDAiIGZpbGwtb3BhY2l0eT0iMSIgZmlsbC1ydWxlPSJub256ZXJvIiBzdHJva2U9Im5vbmUiLz48L3N2Zz4="><span>Open on phone</span></div></footer>
+</div></div>
+
+<script>(function(){
+var qn=function(t){return (t||'').toLowerCase().replace(/[\u00a0\u202f\u2009]/g,' ').replace(/\u00ad/g,'').replace(/[\u2080-\u2089]/g,function(d){return String.fromCharCode(d.charCodeAt(0)-0x2050)}).replace(/\s+/g,' ').replace(/\b\d{1,2}b? · [a-z](?![a-z0-9])/g,'').trim()};
+function qHash(h){h=(h||'').replace(/^#/,'');var i=h.indexOf('~q='),q=[];if(i>=0){try{q=decodeURIComponent(h.slice(i+3)).split(';').filter(Boolean).map(function(w){return w.split('|')})}catch(e){}h=h.slice(0,i)}return{id:h,q:q}}
+function qLine(root,q){
+  if(!root||!q.length)return null;
+  var num=function(f){return /^\d+!?$|^\?/.test(f[0])},some=q.some(function(f){return !num(f)}),R=q.map(function(f){var N=some&&num(f);var L=f.map(function(w,i){w=w.replace(/^\?/,'');var x=/!$/.test(w);if(x)w=w.slice(0,-1);return{r:new RegExp('(^|[^a-z0-9])'+w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+(x?'(?![a-z0-9])':'')),k:N?0.5:i?0.9:1}});L.num=N;return L}),
+  hit=function(t){var n=0,k=0;R.forEach(function(F){var b=0;F.forEach(function(x){if(x.k>b&&x.r.test(t))b=x.k});if(b){if(!F.num)n++;k+=b}});return[n,k]},
+  shown=function(e){return e.getClientRects().length>0},E=[].slice.call(root.querySelectorAll('*')).filter(function(e){return !e.closest('.src,.ph>.num,.band>.lt,summary,script,style')&&(!e.closest('svg')||e.matches('svg'))}),
+  C=[],best=0;
+  E.forEach(function(e,i){var t=qn(e.dataset&&e.dataset.q||(e.querySelector('br,div,p,td,li,span')?e.innerText:0)||e.textContent);if(!t||t.length>420&&!e.matches('img,svg'))return;var h=hit(t);if(!h[0]||!shown(e))return;C.push({e:e,n:h[0],k:h[1],t:t,i:i});if(h[0]>best)best=h[0]});
+  C=C.filter(function(c){return c.n===best});C=C.filter(function(c){return !C.some(function(d){return d!==c&&c.e!==d.e&&c.e.contains(d.e)})});
+  if(!C.length)return null;
+  var row=function(e){var x=e.closest('tr,li,.st,.rv-row,.rv-card>*,dd,dt,p,.m,.fld,h3,h4');return x&&root.contains(x)&&qn(x.textContent).length<600?x:e};
+  // a drug's own line beats a passing mention: bold name, near the start, with a dose
+  C.forEach(function(c){var r=c.row=row(c.e),t=qn(r.innerText||r.textContent),head=+getComputedStyle(c.e).fontWeight>=650;
+    c.s=c.k+(head?1.2:0)+(hit(t.slice(0,16))[0]?1:hit(t.slice(0,40))[0]?0.4:0)+(/\d\s?(mg|mcg|g|units?|ml|mmol|meq|milliunits)\b/.test(t)?1.2:/\d\s?(h|wk|min|d)\b|[<>≥≤]\s?\d/.test(t)?0.4:0)-(c.e.matches('img,svg')?0.3:0)-c.i/1e4});
+  C.sort(function(a,b){return b.s-a.s});return C[0].row}
+function qMark(e){[].forEach.call(document.querySelectorAll('.rhit'),function(x){x.classList.remove('rhit')});if(e)e.classList.add('rhit')}
+var s=document.querySelector('.sheet'),b=s.parentNode,cs=getComputedStyle(s),W=parseFloat(cs.getPropertyValue('--w'))*96,H=parseFloat(cs.getPropertyValue('--h'))*96,
+  root=document.documentElement,mode=localStorage.getItem('obwall-fit')||'width',cur=0,moved=false;if(mode==='1')mode=1;
+  function fit(m){mode=m;try{localStorage.setItem('obwall-fit',m)}catch(e){}var vw=root.clientWidth-24,vh=root.clientHeight-70,
+  f=m==='width'?vw/W:m==='page'?Math.min(vw/W,vh/H):1;f=Math.max(.08,Math.min(f,4));if(f===cur)return;
+  var top=b.getBoundingClientRect().top+scrollY,at=cur&&scrollY>top?(scrollY-top)/cur:-1;cur=f;s.style.setProperty('--f',f);b.style.width=W*f+'px';b.style.height=H*f+'px';
+  if(at>=0)scrollTo(0,b.getBoundingClientRect().top+scrollY+at*f)}
+  fit(mode);['wheel','touchmove','keydown'].forEach(function(e){addEventListener(e,function(){moved=true},{once:true,passive:true})});
+  function land(){var x=qHash(location.hash),t=x.id&&document.getElementById(x.id);if(!t)return;var p=t.closest('.panel,section,.block,.stage,[data-panel]')||t,l=qLine(p,x.q);qMark(l);
+  if(l&&l.getBoundingClientRect().bottom-p.getBoundingClientRect().top>innerHeight-80)l.scrollIntoView({block:'center'});else(l?p:t).scrollIntoView({block:'start'})}
+  addEventListener('load',function(){if(!moved)land()});addEventListener('hashchange',land);
+  var rv=document.querySelector('.offnav .rv');rv.onclick=function(){if(/^#(?!poster)/.test(location.hash))rv.hash=location.hash};
+  document.querySelectorAll('[data-fit]').forEach(function(b){b.onclick=function(){fit(b.dataset.fit==='1'?1:b.dataset.fit)}});
+  document.querySelector('.offnav select').onchange=function(e){location.href=e.target.value};
+  addEventListener('resize',function(){if(mode!==1)fit(mode)});})();</script></body></html>

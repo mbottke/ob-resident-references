@@ -1,0 +1,397 @@
+<!doctype html>
+<html lang="en"><head><meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=10"><meta charset="utf-8"><title>Mother-baby discharge</title>
+<link rel="stylesheet" href="../css/system.css">
+<style>
+  .sheet { --accent: var(--wf); --body: 10.6pt; --gap: 0.125in; }
+  .sheet .small { font-size: var(--body); line-height: 1.22; }
+  .sheet .xs { font-size: 11.5pt; line-height: 1.24; }
+  .sheet .panel { gap: 4.5pt; padding-top: 6pt; }
+  /* patient label inside a panel title */
+  .ph h2 .who { font: 800 11.5pt/1 "Inter"; font-feature-settings: "case" 1, "ss04" 1; color: var(--ink); }
+  /* patient label sits at the right end of the panel's top rule, leaving the title line clean (pv1 #2, ax1 #7) */
+  .dyad-lanes .panel { position: relative; }
+  .dyad-lanes .ph h2 .who { position: absolute; right: 0; top: calc(-2.5pt / var(--k)); transform: translateY(-50%); margin: 0; padding: 1pt calc(6pt / var(--k)); background: var(--paper); }
+  .dyad-lanes .ph h2 .who { font-size: calc(14pt / var(--k)); color: #fff; background: var(--ink-fill); padding: calc(2pt / var(--k)) calc(8pt / var(--k)); }   /* K5-18: lane label readable at 1–2 m */
+  .uh .sub { font-weight: 600; }
+  .uh .deadline { margin: 0 2pt; }
+  .sheet h3 { font-size: 11.5pt; margin-top: 1pt; padding-top: 3pt; }
+  /* checklists (sheet 21 sizes) */
+  .sheet ul.ls.check { gap: 3.5pt; font-size: var(--body); line-height: 1.22; }
+  .sheet ul.ls.check > li { padding-left: 17pt; }
+  .sheet ul.ls.check > li::before { width: 10pt; height: 10pt; top: .12em; border-width: 1.6pt; }
+  b.k { color: var(--ink); }
+  .check-key { font-weight: 700; color: var(--ink); }
+  .ref-tail { white-space: nowrap; }
+  /* A: gate — three columns */
+  .gate { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.05fr) minmax(0, 0.9fr); gap: 6pt 0.22in; align-items: start; }
+  .gate .box { font-size: var(--body); line-height: 1.22; }
+  .g3 { display: flex; flex-direction: column; gap: 5pt; }
+  .term { font-size: var(--body); line-height: 1.22; border-left: 4pt solid var(--ink); padding: 2pt 0 2pt 7pt; }
+  .term b { color: var(--ink); }
+  .uh { font-size: 11.5pt; line-height: 1.24; font-weight: 600; }
+  .uh b { font-weight: 800; }
+  .uh.c-htn { --c: var(--htn); }
+  .uh .hero.sm { font-size: calc(14pt / var(--k)); }
+  /* B–G: patient lanes (mother | newborn) */
+  .dyad-lanes { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: var(--gap); align-items: stretch; flex: none; }
+  .dyad-lane { display: flex; flex-direction: column; gap: var(--gap); min-width: 0; }
+  .dyad-lane > .panel.grow { flex: 1; }
+  .dyad-lane > .panel.grow > .box.local:last-child { margin-top: auto; }
+  .note { font-size: var(--body); line-height: 1.22; }
+  .wtrow { display: grid; grid-template-columns: minmax(0, 1fr) 2.05in; gap: 0.16in; align-items: center; }
+  .wtrow .box.local { margin-top: 3pt; font-weight: 600; line-height: 1.45; }
+  .rail.dcr { grid-template-columns: 0.95in minmax(0, 1fr); font-size: var(--body); line-height: 1.22; }
+  .rail.dcr > .do { font-weight: 400; }
+  .rail.dcr > .when { color: var(--ink); }
+  /* E: bilirubin follow-up table */
+  .elig { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2pt 10pt; }
+  .elig .hero { font-size: calc(14pt / var(--k)); white-space: normal; line-height: 1.12; }
+  .bili2 { display: grid; grid-template-columns: minmax(0, 0.74fr) minmax(0, 1fr); gap: 0.18in; align-items: start; }
+  .bl { display: flex; flex-direction: column; gap: 5pt; min-width: 0; }
+  .delta { font-weight: 700; padding: 3pt 7pt; background: #fff; border-left: 4pt solid var(--ink); }
+  table.bili { table-layout: fixed; --cell-y: 2.6pt; --table-leading: 1.22; }
+  table.bili td { font-size: 11.5pt; }
+  table.bili thead th { font-size: 11.5pt; padding-bottom: 3pt; }
+  table.bili td:first-child { font-weight: 800; color: var(--ink); padding-left: 6pt; border-left: 3pt solid var(--ink); white-space: normal; }
+  /* Δ range and its qualifier on separate tracks (fo1 #6) */
+  .bili-key { display: grid; grid-template-columns: 6.2ch minmax(0, 1fr); gap: 5pt; align-items: baseline; }
+  .bili-key > .tn { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  table.bili .bili-key > small { font: 600 11.5pt/1.2 "Inter"; color: var(--ink-2); margin-left: 0; }
+  /* clinical-judgment rows: a group heading instead of a shading key (ax2 #12) */
+  table.bili tr.cj-key th { text-align: left; font: 800 11.5pt/1.2 "Inter"; letter-spacing: 0; text-transform: none; color: var(--ink);
+    border-top: 1.2pt solid var(--ink); padding: 4pt 0 2pt 6pt; }
+  .bili-exits { display: grid; grid-template-columns: auto auto minmax(0, 1fr); gap: 3pt 12pt; font-size: var(--body); line-height: 1.22; }
+  .bili-exits > span { border-left: 3pt solid var(--ink); padding-left: 6pt; min-width: 0; }
+  /* shared band */
+  .sheet > .panel, .sheet > .dyad-lanes { flex: none; }
+  .sheet > .panel + .panel, .sheet > .panel + .dyad-lanes, .sheet > .dyad-lanes + .panel { margin-top: var(--gap); }
+  .paired { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: 5pt var(--gap); align-items: start; }   /* same mother | newborn axis as B–G (ax1 #2) */
+  .paired > div { min-width: 0; display: flex; flex-direction: column; gap: 4pt; }
+  .pt { font: 800 11.5pt/1.15 "Inter"; font-feature-settings: "case" 1, "ss04" 1; color: var(--ink);
+    border-bottom: 1.5pt solid var(--ink); padding-bottom: 3pt; }
+  .pt small { font: 600 11.5pt/1.2 "Inter"; letter-spacing: 0; text-transform: none; color: var(--ink-2); margin-left: 6pt; }
+  .pt .xref { vertical-align: .05em; }
+  .rail.fu { grid-template-columns: 1.05in minmax(0, 1fr); font-size: var(--body); line-height: 1.22; }
+  .rail.fu > .do { font-weight: 400; }
+  .rail.fu > .when { color: var(--ink); }
+  .rail.fu + .rail.fu { margin-top: 3pt; padding-top: 3pt; }
+  /* H: pending results */
+  .pend { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.22in; align-items: center; }
+  .pend .box.local { margin-top: 9pt; }
+  .flow3 { display: flex; align-items: center; gap: 0; }
+  .flow3 .node { font-size: 11.5pt; padding: 4pt 8pt; white-space: nowrap; }
+  .flow3 .to { font: 800 11.5pt/1 "Inter"; color: var(--ink); padding: 0 5pt; }
+  .pend-side { display: flex; flex-direction: column; gap: 5pt; }
+  table.pending { table-layout: fixed; --cell-y: 2.5pt; --table-leading: 1.2; }
+  table.pending td { font-size: 11.5pt; }
+  table.pending thead th { font-size: 11.5pt; padding-bottom: 3pt; }
+  table.pending td:first-child { font-weight: 800; color: var(--ink); }
+  table.pending .pending-owner { background: #fff; }
+  /* I: warning signs */
+  .act { display: grid; grid-template-columns: 1.18in minmax(0, 1fr); gap: 3pt 8pt; align-items: baseline; }
+  .act + .act { border-top: 0.75pt solid var(--rule); padding-top: 3pt; }
+  .act > .to { font: 800 11.5pt/1.12 "Inter"; color: #fff; background: var(--stop); padding: 3pt 6pt 3pt; align-self: baseline; }
+  .paired > .nb-signs .act { grid-template-columns: 2.06in minmax(0, 1fr); }   /* newborn action labels on one line */
+  .act > .to.clin { background: var(--t-stop); color: var(--ink); border-left: calc(4pt / var(--k)) solid var(--stop); }
+  .signs { list-style: none; display: flex; flex-wrap: wrap; gap: 2pt 4pt; font: 400 11.5pt/1.18 "Inter"; }
+  .signs > li { padding: 1pt 0; }   /* neutral separators; red stays on the action labels (pv1 #6, ax6 #4, ax1 #12) */
+  .signs > li:not(:last-child)::after { content: "·"; color: var(--ink-3); font-weight: 800; margin-inline: .45em .1em; }
+  .signs > li b { font-weight: 800; }
+  .help .box.local { font-size: 11.5pt; font-weight: 600; margin-top: 7pt; }
+  .say { font: 600 11.5pt/1.25 "Inter"; color: var(--ink); }
+  .say b { font-weight: 800; }
+  /* J: teach-back + documentation */
+  .tbj { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 0.3in; align-items: start; }
+  .tbj > div { display: flex; flex-direction: column; gap: 4pt; min-width: 0; }
+  .tb { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 3pt 10pt; font: 600 11.5pt/1.24 "Inter"; }
+  .tb > li { border-left: 3pt solid var(--ink); padding-left: 7pt; }
+  .tb > li.wide { grid-column: 1 / -1; }
+  .lfx { white-space: nowrap; }
+</style><style>a.xlink{color:inherit;text-decoration:none}a.xlink:hover>*{outline:calc(2px / var(--f,1)) solid #1B5FA8;outline-offset:calc(1px / var(--f,1));cursor:pointer}
+  .offnav{position:sticky;top:0;z-index:99;display:flex;gap:6px;align-items:center;flex-wrap:wrap;padding:8px 12px;background:#12151C;color:#fff;font:600 14px/1 Inter,system-ui,sans-serif}
+  .offnav a,.offnav button,.offnav select{font:inherit;color:#fff;background:rgba(255,255,255,.1);border:0;border-radius:6px;padding:8px 10px;text-decoration:none;cursor:pointer}
+  .offnav select{max-width:320px}.offnav .sp{flex:1}.offnav a:hover,.offnav button:hover{background:rgba(255,255,255,.22)}
+  .offnav .me{display:none}html{scroll-padding-top:62px}
+  @media(max-width:760px){.offnav{flex-wrap:nowrap;height:48px;padding:0 6px;box-sizing:border-box;gap:4px}.offnav>*{display:none!important}.offnav>.all,.offnav>.me,.offnav>.rv{display:flex!important;align-items:center}
+    .offnav>.all,.offnav>.rv{flex:none;height:44px;padding:0 10px;box-sizing:border-box;background:none}.offnav>.all{font-size:0}.offnav>.all::before{content:"‹ All";font-size:15px}.offnav>.rv{font-size:15px;background:rgba(255,255,255,.16);height:36px}
+    .offnav>.me{flex:1;min-width:0;font-weight:600;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block!important;line-height:48px}}
+  html{-webkit-text-size-adjust:100%;text-size-adjust:100%}body{margin:0;background:#2A2E36}.fitw{margin:12px auto;box-shadow:0 2px 24px rgba(0,0,0,.45)}
+  .sheet{transform:scale(var(--f,1));transform-origin:0 0}:target{outline:calc(4px / var(--f,1)) solid #1B5FA8;outline-offset:calc(4px / var(--f,1))}
+  .rhit{outline:calc(4px / var(--f,1)) solid #1B5FA8;outline-offset:calc(4px / var(--f,1));background-color:#FFF1B8}
+  .lun{position:relative;cursor:help}.lun::after{content:"not set";position:absolute;left:0;bottom:.12em;font:600 .66em/1 Inter,system-ui,sans-serif;letter-spacing:0;color:#5B626B;white-space:nowrap}
+  @media print{.lun::after{content:none}.rhit{outline:0;background:none}.offnav{display:none}body{background:none}.fitw{display:contents}.sheet{transform:none}}</style></head>
+<body><nav class="offnav"><a href="../../index.html" title="All sheets" class="all">☰ All sheets</a><b class="me">25 Mother-baby discharge</b><a class="rv" href="../../read/25.html">Reading view</a><a href="24-substance-dyad.html" title="Opioid- or THC-exposed dyad">‹ 24</a>
+    <select aria-label="Go to sheet"><option value="00-start-here.html">00 · Start here</option><option value="01-triage.html">01 · OB triage</option><option value="02-emergencies.html">02 · OB emergencies</option><option value="03-labor-efm.html">03 · Labor &amp; fetal monitoring</option><option value="04-workflow.html">04 · Workflow</option><option value="05-newborn.html">05 · Newborn</option><option value="06-postpartum.html">06 · Postpartum</option><option value="07-prenatal.html">07 · Prenatal &amp; Timing</option><option value="08-infections.html">08 · Infections</option><option value="09-early-pregnancy.html">09 · Early pregnancy</option><option value="10-feeding.html">10 · Feeding</option><option value="11-bp-meds.html">11 · BP maintenance</option><option value="12-diabetes.html">12 · Diabetes</option><option value="13-sepsis.html">13 · Maternal sepsis</option><option value="14-pp-headache.html">14 · Postpartum headache</option><option value="15-sick-newborn.html">15 · The sick newborn</option><option value="16-pe-dvt.html">16 · Suspected PE / DVT</option><option value="17-syphilis-newborn.html">17 · Maternal syphilis → newborn</option><option value="17b-syphilis-back.html">17b · Syphilis serology patterns</option><option value="18-nursery.html">18 · Nursery card</option><option value="19-med-card.html">19 · Medication companion</option><option value="20-neuraxial.html">20 · Neuraxial &amp; anticoagulation</option><option value="21-before-discharge.html">21 · Before discharge</option><option value="22-hearing-cmv.html">22 · Failed hearing screen · cCMV</option><option value="23-nicu-transfer.html">23 · NICU transferstabilize until transport</option><option value="24-substance-dyad.html">24 · Opioid- or THC-exposed dyad</option><option value="25-dyad-discharge.html" selected="">25 · Mother-baby discharge</option><option value="26-induction-labor.html">26 · Induction &amp; stages of labor</option><option value="27-ob-consult.html">27 · When to call OB/GYN</option><option value="28-fm-signal.html">28 · Fetal monitoring: signal</option><option value="29-fm-response.html">29 · Fetal monitoring: response</option></select>
+    <a href="26-induction-labor.html" title="Induction &amp; stages of labor">26 ›</a><span class="sp"></span>
+    <button type="button" data-fit="width">Fit width</button><button type="button" data-fit="page">Fit page</button><button type="button" data-fit="1">Actual size</button>
+    <a href="../../pdf/25-dyad-discharge.pdf">PDF</a></nav>
+<div class="fitw" style=""><div class="sheet portrait-24x36 c-wf" style="--k: 1.35;">
+  <header class="masthead">
+    <div>
+      <div class="kicker"><i class="dot"></i>After delivery&nbsp;· mother + newborn → home</div>
+      <h1><span class="sid">25</span>Mother-baby discharge</h1>
+    </div>
+    <div class="sub">Mother B–C + newborn E–G → both D → appointments H → warning signs I → teach-back J.<br><span class="muted"><span class="lfx">Still pregnant, leaving triage <a href="21-before-discharge.html" class="xlink"><span class="xref c-wf">Sheet&nbsp;21</span></a></span></span></div>
+    <nav class="setnav rel"><em>See also</em><a href="06-postpartum.html" class="xlink"><span><b>6</b>Postpartum</span></a><a href="18-nursery.html" class="xlink"><span><b>18</b>Nursery card</span></a><a href="10-feeding.html" class="xlink"><span><b>10</b>Feeding</span></a><a href="22-hearing-cmv.html" class="xlink"><span><b>22</b>Hearing&nbsp;· cCMV</span></a></nav>
+  </header>
+
+  <!-- A: two patients, two decisions -->
+  <section class="panel c-wf" id="p-A">
+    <div class="ph inl src-right"><span class="num">A</span><h2>Two patients&nbsp;— two discharge decisions</h2><span class="src">WHO Positive Postnatal Experience (2022) Rec 46&nbsp;· ABM #2 (rev. 2022) Rec 8&nbsp;· management stays on <b>6&nbsp;· I</b> and <b>18&nbsp;· G</b></span></div>
+    <div class="gate">
+      <ul class="ls check">
+        <li><b class="k">Two patients:</b> each assessed separately, with own discharge clinician and order.</li>
+        <li><b class="k">Ready:</b> exam, course and required observation complete; unresolved findings addressed.</li>
+      </ul>
+      <div class="g3">
+        <ul class="ls check">
+          <li><b class="k">Plan agreed:</b> family agrees; home support and follow-up achievable.</li>
+        </ul>
+        <div class="box decision"><b>Both ready → coordinated discharge.</b> One still needs hospital care → <b>separate disposition plans</b>; preserve rooming-in / milk access where feasible.</div>
+      </div>
+      <div class="g3">
+        <div class="box local small"><span class="lfx">Maternal clinician <span class="lfv lun" data-local="maternal_disposition_clinician" title="Not set: ask attending">____</span></span>&nbsp;· <span class="lfx">newborn clinician <span class="lfv lun" data-local="newborn_disposition_clinician" title="Not set: ask attending">____</span></span>&nbsp;· <span class="lfx">required attending review <span class="lfv lun" data-local="required_attending_review" title="Not set: ask attending">____</span></span>&nbsp;· <span class="lfx">boarding / separation pathway <span class="lfv lun" data-local="boarding_separation_pathway" title="Not set: ask social work">____</span></span></div>
+        <div class="term c-nb"><b>Routine term-newborn criteria (E–G): 37w0d–41w6d.</b> Preterm / NICU course or active complications → condition-specific clearance.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- B–G: patient lanes (B–D mother / both · E–G newborn) -->
+  <div class="dyad-lanes">
+    <div class="dyad-lane">
+      <section class="panel c-wf" id="p-B">
+        <div class="ph"><span class="num">B</span><h2><span class="who">Mother</span>Recovery + blood pressure</h2><span class="src">WHO (2022)&nbsp;· CMQCC&nbsp;· ACC (2026)&nbsp;· SMFM HDP checklist (2020, reaff. 2025)&nbsp;· drugs / cuff on <b>6</b>, <b>11</b></span></div>
+        <ul class="ls check">
+          <li><span class="check-key">Vitals / symptoms reviewed;</span> bleeding and uterine findings appropriate. No evolving hemorrhage, infection or cardiopulmonary concern.</li>
+          <li><span class="check-key">Incision / perineum assessed;</span> pain manageable with an obtainable oral regimen.</li>
+          <li><span class="check-key">Eating / drinking, mobility and bladder function</span> support home care. Retention → explicit catheter / void-trial plan.</li>
+          <li><span class="check-key">Medicines reconciled;</span> VTE, anemia and diabetes plans completed <span class="ref-tail">when indicated <a href="06-postpartum.html#p-C" class="xlink"><span class="xref c-wf">6&nbsp;· C / D</span></a> <a href="12-diabetes.html#p-F" class="xlink"><span class="xref c-met">12&nbsp;· F</span></a></span></li>
+        </ul>
+        <h3 class="c-htn">Hypertensive disorder of pregnancy (HDP)</h3>
+        <ul class="ls check c-htn">
+          <li><span class="check-key">BP trend, symptoms and indicated laboratory results reviewed;</span> oral regimen and monitoring plan achievable.</li>
+          <li><b class="k">Start or titrate at ≥ 150/100 (ACOG)&nbsp;· ACC 2026: target &lt; 140/90 before discharge, consider meds at ≥ 130/80</b> &lt; 140/90: goal, not an admission rule&nbsp;· program <span class="lfv lun" data-local="pp_bp_start_threshold" title="Not set: ask attending">____</span>. <span class="tag local">Local</span> observation interval <span class="lfv lun" data-local="pp_bp_clearance_interval" title="Not set: ask attending">____</span></li>
+          <li><span class="check-key">Cuff fits;</span> patient demonstrates use; doses, monitoring and call instructions written <a href="11-bp-meds.html#p-E" class="xlink"><span class="xref c-htn">11&nbsp;· E</span></a></li>
+        </ul>
+        <div class="trigger"><b class="n">SBP&nbsp;≥&nbsp;160 or DBP&nbsp;≥&nbsp;110</b><span><b>Hold discharge.</b> Recheck ≤ 15&nbsp;min (sooner OK)&nbsp;· tell FM attending now&nbsp;· still severe → treat within <b class="clock">30–60&nbsp;min</b> <a href="02-emergencies.html#p-B" class="xlink"><span class="xref c-htn">2&nbsp;· B</span></a></span></div>
+        <p class="small"><b>Persistent headache, visual symptoms, upper abdominal pain or dyspnea</b> → urgent assessment regardless of BP.</p>
+      </section>
+
+      <section class="panel c-wf" id="p-C">
+        <div class="ph"><span class="num">C</span><h2><span class="who">Mother</span>Prevention + emotional health</h2><span class="src">ACOG PB 181 (2017)&nbsp;· CDC (2024)&nbsp;· ACOG schedule (2026)&nbsp;· CPG 4 (2023)&nbsp;· AIM (2021)&nbsp;· details on <b>6</b></span></div>
+        <ul class="ls check">
+          <li><b class="k">Rh:</b> maternal antibody / RhD and newborn RhD results reconciled. Unsensitized RhD− mother + newborn RhD+ or unknown → <b>RhIG within 72&nbsp;h of birth; missed → give now</b> (benefit up to 28&nbsp;d); dose / FMH testing <a href="06-postpartum.html#p-G" class="xlink"><span class="xref c-wf">6&nbsp;· G</span></a></li>
+          <li><b class="k">Rubella / varicella:</b> indicated postpartum vaccination completed; remaining doses arranged. <b>RhIG does not delay indicated MMR / varicella vaccination.</b> MMR given with RhIG / blood products → rubella immunity test <b>≥ 3 mo</b> later when possible.</li>
+          <li><b class="k">Tdap:</b> pregnancy dose missed <b>and never previously received Tdap</b> → postpartum dose; otherwise review routine catch-up indications. Other indicated vaccines <a href="06-postpartum.html#p-G" class="xlink"><span class="xref c-wf">6&nbsp;· G</span></a></li>
+          <li><b class="k">Contraception:</b> preference, chosen method / start date and access addressed <a href="06-postpartum.html#p-F" class="xlink"><span class="xref c-wf">6&nbsp;· F</span></a></li>
+          <li><b class="k">Validated depression / anxiety screen reviewed.</b> Positive → assessment, with treatment / referral and follow-up arranged. Self-harm response → <b>immediate risk assessment</b>; psychosis → <b>emergency assessment</b> <a href="06-postpartum.html#p-E" class="xlink"><span class="xref c-wf">6&nbsp;· E</span></a></li>
+        </ul>
+        <div class="box local small"><span class="lfx">Outstanding prevention ____</span>&nbsp;· <span class="lfx">responsible clinician <span class="lfv lun" data-local="prevention_responsible_clinician" title="Not set: ask attending">____</span></span>&nbsp;· <span class="lfx">completion date ____</span></div>
+      </section>
+
+      <section class="panel c-wf grow" id="p-D">
+        <div class="ph"><span class="num">D</span><h2><span class="who">Both</span>Home plan works for both</h2><span class="src">AAP safe sleep (2022)&nbsp;· car seats (2018 / 2009, reaff. 2025)&nbsp;· AHRQ RED Tool 3 (2013)</span></div>
+        <ul class="ls check">
+          <li>Feeding supplies, medicines, equipment, phone and transport available; barriers have a named solution.</li>
+          <li>Capable support identified; language / accessibility needs addressed.</li>
+        </ul>
+        <ul class="ls check c-nb">
+          <li><b class="k">Safe sleep:</b> supine for every sleep; separate firm, flat sleep surface; fitted sheet only. No loose bedding / soft objects or bed sharing. Room-share <b>at least 6 mo</b>.</li>
+          <li>Appropriate <b>rear-facing car seat</b> present; caregiver demonstrates positioning / use.</li>
+          <li><b class="k">Born &lt; 37&nbsp;wk:</b> car-seat observation <b>90–120&nbsp;min or expected travel duration, whichever is longer</b>.</li>
+        </ul>
+        <div class="box local small"><span class="lfx">Support <span class="lfv lun" data-local="discharge_home_support" title="Not set: ask social work">____</span></span>&nbsp;· <span class="lfx">interpreter / accessible instructions <span class="lfv lun" data-local="interpreter_access" title="Not set: ask charge RN">____</span></span>&nbsp;· <span class="lfx">car-seat test pass / fail criteria <span class="lfv lun" data-local="car_seat_criteria" title="Not set: ask nursery attending">____</span></span>&nbsp;· <span class="lfx">transport / retest plan <span class="lfv lun" data-local="car_seat_fail_plan" title="Not set: ask nursery attending">____</span></span></div>
+      </section>
+    </div>
+
+    <div class="dyad-lane">
+      <section class="panel c-nb" id="p-E">
+        <div class="ph"><span class="num">E</span><h2><span class="who">Newborn</span>Stability + feeding</h2><span class="src">AAP COFN (2015) Rec 1–8&nbsp;· ABM #1 (2021), #2 (2022), #10 (2016)&nbsp;· AAP NOWS (2020)&nbsp;· details on <b>18</b>, <b>10</b></span></div>
+        <ul class="ls check">
+          <li>Exam / course require no further hospital care; EOS assessment / observation complete <a href="04-workflow.html#p-E" class="xlink"><span class="xref c-inf">4&nbsp;· E</span></a></li>
+          <li>Indicated glucose screening complete; glucose stable on the planned home feeding regimen <a href="05-newborn.html#p-B" class="xlink"><span class="xref c-met">5&nbsp;· B</span></a> <a href="18-nursery.html#p-E" class="xlink"><span class="xref c-met">18&nbsp;· E</span></a> Required exposure-related observation complete <a href="24-substance-dyad.html" class="xlink"><span class="xref c-wf">Sheet&nbsp;24</span></a></li>
+          <li>Normal vitals stable <b>≥ 12&nbsp;h</b> <a href="18-nursery.html#p-C" class="xlink"><span class="xref c-nb">18&nbsp;· C</span></a>&nbsp;· voiding regularly; <b>≥ 1 spontaneous stool</b>.</li>
+          <li><b>≥ 2 successful feeds</b>; breastfeed observed / documented, or effective bottle-feeding coordination assessed.</li>
+          <li>If circumcised: no excessive bleeding for <b>≥ 2&nbsp;h</b> <a href="18-nursery.html#p-D" class="xlink"><span class="xref c-wf">18&nbsp;· D</span></a></li>
+        </ul>
+        <div class="wtrow">
+          <div class="rail dcr c-nb"><span class="when">Feeding assessment</span><span class="do"><b>&gt; 10% weight loss, &gt; 75th NEWT percentile, or fewer than 1 void OR fewer than 1 stool per day of life → careful feeding assessment.</b> These findings require assessment; supplementation depends on the findings.</span></div>
+          <div class="box local small"><span class="lfx">Weight ____ g</span><br><span class="lfx">change from birth ____%</span><br><span class="lfx">NEWT ____ percentile</span></div>
+        </div>
+        <ul class="ls check">
+          <li>Written feeding plan, supplies and support arranged <a href="10-feeding.html#p-A" class="xlink"><span class="xref c-nb">10&nbsp;· A–C</span></a> <b>Late preterm / early term → additional feeding safeguards</b> <a href="10-feeding.html#p-D" class="xlink"><span class="xref c-nb">10&nbsp;· D</span></a></li>
+        </ul>
+      </section>
+
+      <section class="panel c-nb" id="p-F">
+        <div class="ph"><span class="num">F</span><h2><span class="who">Newborn</span>Bilirubin sets the next deadline</h2><span class="src">AAP Hyperbilirubinemia CPG (2022) KAS 5, 6, 8, 16, 24–25&nbsp;· Figure 7&nbsp;· ABM #2&nbsp;· thresholds, BiliTool on <b>5&nbsp;· C</b></span></div>
+        <div class="elig"><span class="hero sm">≥ 35&nbsp;wk&nbsp;· ≥ 12&nbsp;h old&nbsp;· no prior phototherapy</span></div>
+        <div class="bili-exits">
+          <span><b>At / above threshold</b> → treat <a href="05-newborn.html#p-C" class="xlink"><span class="xref c-nb">5&nbsp;· C</span></a></span>
+          <span><b>Discharge &lt; 12&nbsp;h</b> → bilirubin at <b>24–48&nbsp;h</b></span>
+          <span><b>Prior phototherapy:</b> started &lt; 48&nbsp;h, DAT+ or hemolysis → <b>TSB 6–12&nbsp;h off + next day</b>; others → <b>next day</b>&nbsp;· record owner</span>
+        </div>
+        <div class="bili2">
+        <div class="bl">
+        <div class="note">TcB / TSB at <b>24–48&nbsp;h</b>, or before earlier discharge. Obtain <b>TSB</b> if TcB <b>≥ phototherapy threshold − 3&nbsp;mg/dL</b> OR TcB <b>≥ 15&nbsp;mg/dL</b>.</div>
+        <div class="delta note">Δ = phototherapy threshold − measured bilirubin. Use the bilirubin closest to discharge and the threshold at the sample’s age (correct GA / risk curve).</div>
+        <div class="box local small"><span class="lfx">Result ____ at ____ h</span>&nbsp;· <span class="lfx">threshold ____</span>&nbsp;· <span class="lfx">Δ ____</span>&nbsp;· <span class="lfx">next test / review ____</span>&nbsp;· <span class="lfx">owner <span class="lfv lun" data-local="pending_result_owner" title="Not set: ask attending">____</span></span></div>
+        </div>
+        <table class="t bili">
+          <colgroup><col style="width:35%"><col></colgroup>
+          <thead><tr><th>Δ, <span class="nc">mg/dL</span></th><th>Next action</th></tr></thead>
+          <tbody>
+            <tr><td><span class="bili-key"><span class="tn">0.1–1.9</span><small>age &lt; 24&nbsp;h</small></span></td><td>Delay discharge; consider phototherapy; <b>TSB 4–8&nbsp;h</b></td></tr>
+            <tr><td><span class="bili-key"><span class="tn">0.1–1.9</span><small>age ≥ 24&nbsp;h</small></span></td><td><b>TSB 4–24&nbsp;h</b>; explicit discharge / treatment decision</td></tr>
+            <tr><td><span class="bili-key"><span class="tn">2.0–3.4</span></span></td><td><b>TSB / TcB 4–24&nbsp;h</b></td></tr>
+            <tr><td><span class="bili-key"><span class="tn">3.5–5.4</span></span></td><td><b>TSB / TcB 1–2&nbsp;d</b></td></tr>
+          </tbody>
+          <tbody class="cj">
+            <tr class="cj-key"><th colspan="2">Bilirubin testing: clinical judgment</th></tr>
+            <tr><td><span class="bili-key"><span class="tn">5.5–6.9</span><small>discharge &lt; 72&nbsp;h</small></span></td><td>Follow-up <b>within 2&nbsp;d</b></td></tr>
+            <tr><td><span class="bili-key"><span class="tn">≥ 7.0</span><small>discharge &lt; 72&nbsp;h</small></span></td><td>Follow-up <b>within 3&nbsp;d</b></td></tr>
+            <tr><td><span class="bili-key"><span class="tn">≥ 5.5</span><small>discharge ≥ 72&nbsp;h</small></span></td><td>Clinical judgment</td></tr>
+          </tbody>
+        </table>
+        </div>
+        <div class="xs"><b>Required bilirubin testing / feeding follow-up unavailable → reassess disposition; delay discharge when needed.</b></div>
+      </section>
+
+      <section class="panel c-nb grow" id="p-G">
+        <div class="ph"><span class="num">G</span><h2><span class="who">Newborn</span>Screens + birth prevention</h2><span class="src">AAP CCHD (2025)&nbsp;· CDC (2026)&nbsp;· JCIH (2019)&nbsp;· HRSA&nbsp;· CDC STI (2021)&nbsp;· NIH HIV (2025)&nbsp;· CDC HepB&nbsp;· AAP RSV (2026)&nbsp;· CDC CMV</span></div>
+        <ul class="ls check">
+          <li><b class="k">Syphilis:</b> birth serology for every patient (ACOG); maternal status documented before either leaves; no prenatal care / increased risk → delivery result available + neonatal plan resolved <a href="17-syphilis-newborn.html" class="xlink"><span class="xref c-inf">Sheet&nbsp;17</span></a> <a href="17b-syphilis-back.html" class="xlink"><span class="xref c-inf">Sheet&nbsp;17b</span></a></li>
+          <li><b class="k">HIV:</b> undocumented, or early negative + increased risk without third-trimester retest → <b>expedited testing now</b>; new positive → <b>immediate infant NAT + ARVs; express and store milk, no breastfeeding&nbsp;— do not wait for discharge</b> <a href="18-nursery.html#p-F" class="xlink"><span class="xref c-nb">18&nbsp;· F</span></a></li>
+          <li><b class="k">CCHD:</b> screen at <b>≥ 24&nbsp;h</b>, or as late as possible before earlier discharge. Pass documented, or failed screen evaluated <a href="05-newborn.html#p-D" class="xlink"><span class="xref c-nb">5&nbsp;· D</span></a></li>
+          <li><b class="k">Hearing:</b> result explained. Not passed / incomplete → appointment booked; screening complete <b>by 1 mo</b>, diagnosis <b>by 3 mo</b>, intervention <b>by 6 mo</b>. Failed screen → cCMV indication <a href="22-hearing-cmv.html#p-C" class="xlink"><span class="xref c-nb">22&nbsp;· C</span></a>; specimen <b>within 3&nbsp;wk of birth</b>. <span class="tag local">Local</span> targeted cCMV rule / owner <span class="lfv lun" data-local="targeted_ccmv_rule_owner" title="Not set: ask attending">____</span></li>
+          <li><b class="k">Blood spot:</b> collected <b>24–48&nbsp;h</b>, or before earlier discharge; specimen / accession recorded. <span class="tag local">Local</span> repeat requirements: state rule <span class="lfv lun" data-local="nbs_repeat_screen_rule" title="Not set: ask attending">____</span>&nbsp;· date / site ____</li>
+          <li><b class="k">Vitamin K / eye prophylaxis:</b> administration verified. Missed → assess and offer indicated prophylaxis now. Refusal → counsel, document, hand off to receiving clinician <a href="18-nursery.html#p-A" class="xlink"><span class="xref c-nb">18&nbsp;· A</span></a></li>
+          <li><b class="k">Hep B:</b> maternal HBsAg + birthweight checked; vaccine ± HBIG administered by the applicable deadline <a href="18-nursery.html#p-B" class="xlink"><span class="xref c-inf">18&nbsp;· B</span></a></li>
+          <li><b class="k">RSV:</b> maternal vaccine date (≥ 14&nbsp;d before birth?) and infant eligibility checked. Indicated + RSV season → antibody during birth stay when feasible, else dated dose <b>within the first week</b>; outside season → document seasonal plan <a href="18-nursery.html#p-A" class="xlink"><span class="xref c-nb">18&nbsp;· A</span></a> <a href="05-newborn.html#p-E" class="xlink"><span class="xref c-nb">5&nbsp;· E</span></a></li>
+        </ul>
+      </section>
+    </div>
+  </div>
+
+  <!-- H: appointments + pending results -->
+  <section class="panel c-wf" id="p-H">
+    <div class="ph inl src-right"><span class="num">H</span><h2>Appointments + every pending result</h2><span class="src">ACOG CO 736 (2018)&nbsp;· AIM PP severe HTN guide (2026)&nbsp;· SMFM BP metric (2022, reaff. 2025)&nbsp;· AAP first visit (2026)&nbsp;· ABM #2, #10&nbsp;· AHRQ RED&nbsp;· owner fields LOCAL</span></div>
+    <div class="paired">
+      <div class="c-wf">
+        <div class="pt">Mother</div>
+        <div class="rail fu"><span class="when">All</span><span class="do">Maternity contact <b>within 3&nbsp;wk after birth</b>; comprehensive postpartum visit <b>by 12&nbsp;wk</b>. Earlier review for identified concerns.</span></div>
+        <div class="rail fu c-htn"><span class="when">HDP <a href="11-bp-meds.html#p-F" class="xlink"><span class="xref c-htn">11&nbsp;· F</span></a></span><span class="do">BP check <b>≤ 72&nbsp;h after discharge if severe HTN</b>; by <b>7–10&nbsp;d after birth for every HDP</b></span></div>
+      </div>
+      <div class="c-nb">
+        <div class="pt">Newborn</div>
+        <div class="rail fu"><span class="when">Routine</span><span class="do">First visit <b>age 3–5&nbsp;d</b>.</span></div>
+        <div class="rail fu"><span class="when">Discharge &lt; 48&nbsp;h old</span><span class="do">Examination <b>24–48&nbsp;h after discharge</b>. Late preterm / early term → <b>1–2&nbsp;d after discharge</b>.</span></div>
+        <div class="rail fu"><span class="when">Earliest wins</span><span class="do"><b>Use the earliest deadline from bilirubin (F), feeding / weight and clinical concerns</b> <a href="10-feeding.html#p-E" class="xlink"><span class="xref c-nb">10&nbsp;· E</span></a></span></div>
+      </div>
+    </div>
+    <div class="pend">
+      <div class="box local small">
+        <table class="t pending">
+          <colgroup><col style="width:10%"><col style="width:31%"><col style="width:18%"><col style="width:25%"><col></colgroup>
+          <thead><tr><th>Each patient</th><th>Next visit: clinician&nbsp;· date / time&nbsp;· location&nbsp;· telephone</th><th>Every pending result: test&nbsp;· expected date</th><th class="pending-owner">Accepting clinician / backup&nbsp;· review deadline</th><th>Callback route</th></tr></thead>
+          <tbody>
+            <tr><td>Mother</td><td>____&nbsp;· ____&nbsp;· ____&nbsp;· ____</td><td>____&nbsp;· ____</td><td class="pending-owner">____ / ____&nbsp;· ____</td><td>____</td></tr>
+            <tr class="c-nb"><td>Newborn</td><td>____&nbsp;· ____&nbsp;· ____&nbsp;· ____</td><td>____&nbsp;· ____</td><td class="pending-owner">____ / ____&nbsp;· ____</td><td>____</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="pend-side">
+        <div class="flow3" data-tile-keep="" role="group" aria-label="Pending-result workflow">
+          <div class="node tint"><b>Result available</b></div><span class="to">→</span>
+          <div class="node tint"><b>Review + act</b></div><span class="to">→</span>
+          <div class="node tint"><b>Contact + document</b></div>
+        </div>
+        <ul class="ls check" style="max-width:4.9in">
+          <li>Receiving clinicians have the discharge summaries, medication / feeding plans, bilirubin details, screens and outstanding-result responsibilities.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- I: warning signs -->
+  <section class="panel c-stop help" id="p-I">
+    <div class="ph inl src-right"><span class="num">I</span><h2>Warning signs&nbsp;— explain the action</h2><span class="src">AWHONN POST-BIRTH (2023)&nbsp;· CDC HEAR HER (2024)&nbsp;· AAP Fever and Your Baby (2025)&nbsp;· AAP Newborn Illness&nbsp;· full maternal display <b>6&nbsp;· I</b>&nbsp;· clinician escalation <b>15&nbsp;· A</b></span></div>
+    <div class="paired">
+      <div>
+        <div class="pt">Mother <small>POST-BIRTH handout reviewed</small> <a href="06-postpartum.html#p-I" class="xlink"><span class="xref c-wf">6&nbsp;· I</span></a></div>
+        <div class="act"><span class="to">Call 911</span><ul class="signs"><li><b>Chest discomfort</b></li><li><b>Difficult breathing</b></li><li><b>Seizure</b></li><li><b>Thoughts of harming</b> self / another</li></ul></div>
+        <div class="act"><span class="to clin">Clinician now</span><ul class="signs"><li><b>Pad soaked in ≤ 1&nbsp;h</b> or clot <b>egg-sized or larger</b></li><li><b>Wound</b> healing concern</li><li><b>Painful / warm / swollen leg</b></li><li><b>Temperature ≥ 38&nbsp;°C / 100.4 °F or ≤ 36&nbsp;°C / 96.8 °F</b></li><li><b>Persistent headache</b> or visual symptoms</li></ul></div>
+        <div class="say">No response → emergency care. <b>Also get care right away</b> (HEAR HER): dizziness / fainting, fast heartbeat, severe belly pain or vomiting, extreme face / hand swelling, unusual vaginal discharge, overwhelming tiredness&nbsp;— up to a year after birth. <b>Tell responders when the birth occurred.</b></div>
+        <div class="box local"><span class="lfx">Maternal 24-h number <span class="lfv lun" data-local="maternal_24h_number" title="Not set: ask charge RN">____</span></span>&nbsp;· <span class="lfx">return site <span class="lfv lun" data-local="maternal_return_site" title="Not set: ask charge RN">____</span></span></div>
+      </div>
+      <div class="nb-signs">
+        <div class="pt">Newborn</div>
+        <div class="act"><span class="to">Call 911</span><ul class="signs"><li><b>Blue / gray</b> lips, tongue or face</li><li><b>Severe breathing difficulty</b></li><li><b>Unresponsiveness</b></li></ul></div>
+        <div class="act"><span class="to">Emergency assessment</span><ul class="signs"><li><b>Green vomit</b></li><li><b>Rectal temperature ≥ 38&nbsp;°C / 100.4 °F</b></li><li><b>Floppy, hard to wake</b>, much less movement or <b>weak suck</b></li></ul></div>
+        <div class="act"><span class="to clin">Urgent assessment</span><ul class="signs"><li><b>Rectal temperature still &lt; 36&nbsp;°C / 96.8 °F</b> after warming</li></ul></div>
+        <div class="act"><span class="to clin">Baby’s clinician now</span><ul class="signs"><li><b>New poor feeding</b></li><li><b>Unusual sleepiness</b></li><li><b>Increasing jaundice</b></li><li><b>Output below</b> the feeding plan</li></ul></div>
+        <div class="box local"><span class="lfx">Newborn number <span class="lfv lun" data-local="newborn_24h_number" title="Not set: ask charge RN">____</span></span>&nbsp;· <span class="lfx">return site <span class="lfv lun" data-local="newborn_return_site" title="Not set: ask charge RN">____</span></span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- J: teach-back + document -->
+  <section class="panel c-wf" id="p-J">
+    <div class="ph inl src-right"><span class="num">J</span><h2>Teach-back + document departure</h2><span class="src">AHRQ RED Toolkit Tool 3 (2013)</span></div>
+    <div class="tbj">
+      <div>
+        <div class="small"><b>Ask patient / caregiver to explain or demonstrate.</b> Gaps → <b>explain again → repeat teach-back → resolve before departure.</b></div>
+        <ul class="tb">
+          <li>“Show how medicines, BP checks and feeding will work at home.”</li>
+          <li>“Which changes need 911? Which need immediate assessment?”</li>
+          <li>“When and where is each patient’s next visit or test?”</li>
+          <li>“Who will contact you about results that are still pending?”</li>
+          <li class="wide">“What would you do if something felt seriously wrong, even if it is not on this list?”</li>
+        </ul>
+      </div>
+      <div>
+        <ul class="ls check">
+          <li>Both charts document readiness, outstanding issues, discharge plans and receiving clinicians. Written instructions supplied in the preferred language / accessible format.</li>
+        </ul>
+        <div class="box local small"><span class="lfx">Maternal sign-off ____</span>&nbsp;· <span class="lfx">newborn sign-off ____</span>&nbsp;· <span class="lfx">interpreter ID ____</span>&nbsp;· <span class="lfx">handoff accepted ____</span></div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="foot has-qr">
+    <div><b>Sources:</b> WHO Positive Postnatal Experience (2022) Rec 46; ABM Protocols #1 Hypoglycemia (2021), #2 Discharge (rev. 2022), #10 Late Preterm (2016); CMQCC Postpartum Discharge: All Patients; ACC Postpartum ECDP Clinician Takeaways (2026); SMFM HDP discharge checklist (2020, reaff. 2025); ACOG PB 181 Rh D Alloimmunization (2017); CDC Timing and Spacing of Immunobiologics (2024); ACOG Maternal Immunization Schedule (2026); ACOG CPG 4 Perinatal Mental Health (2023); AIM Postpartum Discharge Transition (rev. 2021); AAP COFN Hospital Stay for Healthy Term Newborns, Pediatrics 2015;135:948; AAP Hyperbilirubinemia CPG, Pediatrics 2022;150:e2022058859, KAS 6, 8, 16, 24, Fig 7; AAP NOWS clinical report (2020); AAP CCHD clinical report (2025), CDC CCHD (2026); JCIH 2019 Position Statement; CDC CMV laboratory testing; HRSA Newborn Screening Process; CDC STI Guidelines (2021); NIH/DHHS Perinatal HIV Guidelines (2025); CDC perinatal hepatitis B (2026); AAP RSV prevention (2026), CDC RSV (2025); AAP vitamin K (2022); AAP Sleep-Related Infant Deaths (2022); AAP Child Passenger Safety (2018, reaff. 2025); AAP Preterm / LBW Transportation (2009, reaff. 2025); AHRQ RED Toolkit Tool 3 (2013); ACOG CO 736 Postpartum Care (2018); AIM PP Severe HTN Guide (2026); ACOG syphilis advisory (2024); SOGC No. 448 (2024); SMFM postpartum BP follow-up metric (2022, reaff. 2025); AAP First Office Visit, 3–5 Days (2026); AWHONN POST-BIRTH (2023); CDC HEAR HER (2024); AAP HealthyChildren Fever and Your Baby (2025), Newborn Illness. Criteria are a clinical synthesis, not a single national discharge checklist. Items tagged <b>LOCAL</b> are program policy or per-patient fields.<div class="legend"><span><span class="tag local">Local</span> program workflow / policy</span><span><span class="tag new">Updated</span> new or changed guidance</span><span><span class="tag stop">Stop</span> do not</span><span><a href="02-emergencies.html#p-B" class="xlink"><span class="xref">2&nbsp;· B</span></a> sheet&nbsp;· section</span></div></div>
+  <div class="sheet-qr"><img alt="QR: this sheet in the online kit" src="data:image/svg+xml;base64,PHN2ZyB2ZXJzaW9uPSIxLjEiIHZpZXdCb3g9IjAgMCAyOSAyOSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cGF0aCBkPSJNMCwwSDFWMUgwek0xLDBIMlYxSDF6TTIsMEgzVjFIMnpNMywwSDRWMUgzek00LDBINVYxSDR6TTUsMEg2VjFINXpNNiwwSDdWMUg2ek05LDBIMTBWMUg5ek0xMiwwSDEzVjFIMTJ6TTEzLDBIMTRWMUgxM3pNMTgsMEgxOVYxSDE4ek0yMCwwSDIxVjFIMjB6TTIyLDBIMjNWMUgyMnpNMjMsMEgyNFYxSDIzek0yNCwwSDI1VjFIMjR6TTI1LDBIMjZWMUgyNXpNMjYsMEgyN1YxSDI2ek0yNywwSDI4VjFIMjd6TTI4LDBIMjlWMUgyOHpNMCwxSDFWMkgwek02LDFIN1YySDZ6TTEwLDFIMTFWMkgxMHpNMTIsMUgxM1YySDEyek0xNCwxSDE1VjJIMTR6TTE3LDFIMThWMkgxN3pNMjIsMUgyM1YySDIyek0yOCwxSDI5VjJIMjh6TTAsMkgxVjNIMHpNMiwySDNWM0gyek0zLDJINFYzSDN6TTQsMkg1VjNINHpNNiwySDdWM0g2ek05LDJIMTBWM0g5ek0xMCwySDExVjNIMTB6TTExLDJIMTJWM0gxMXpNMTIsMkgxM1YzSDEyek0xNiwySDE3VjNIMTZ6TTE4LDJIMTlWM0gxOHpNMTksMkgyMFYzSDE5ek0yMiwySDIzVjNIMjJ6TTI0LDJIMjVWM0gyNHpNMjUsMkgyNlYzSDI1ek0yNiwySDI3VjNIMjZ6TTI4LDJIMjlWM0gyOHpNMCwzSDFWNEgwek0yLDNIM1Y0SDJ6TTMsM0g0VjRIM3pNNCwzSDVWNEg0ek02LDNIN1Y0SDZ6TTgsM0g5VjRIOHpNOSwzSDEwVjRIOXpNMTAsM0gxMVY0SDEwek0xMywzSDE0VjRIMTN6TTE0LDNIMTVWNEgxNHpNMTUsM0gxNlY0SDE1ek0xNiwzSDE3VjRIMTZ6TTE3LDNIMThWNEgxN3pNMjAsM0gyMVY0SDIwek0yMiwzSDIzVjRIMjJ6TTI0LDNIMjVWNEgyNHpNMjUsM0gyNlY0SDI1ek0yNiwzSDI3VjRIMjZ6TTI4LDNIMjlWNEgyOHpNMCw0SDFWNUgwek0yLDRIM1Y1SDJ6TTMsNEg0VjVIM3pNNCw0SDVWNUg0ek02LDRIN1Y1SDZ6TTgsNEg5VjVIOHpNMTEsNEgxMlY1SDExek0xMiw0SDEzVjVIMTJ6TTEzLDRIMTRWNUgxM3pNMTYsNEgxN1Y1SDE2ek0xNyw0SDE4VjVIMTd6TTE4LDRIMTlWNUgxOHpNMTksNEgyMFY1SDE5ek0yMCw0SDIxVjVIMjB6TTIyLDRIMjNWNUgyMnpNMjQsNEgyNVY1SDI0ek0yNSw0SDI2VjVIMjV6TTI2LDRIMjdWNUgyNnpNMjgsNEgyOVY1SDI4ek0wLDVIMVY2SDB6TTYsNUg3VjZINnpNOSw1SDEwVjZIOXpNMTAsNUgxMVY2SDEwek0xNCw1SDE1VjZIMTR6TTE2LDVIMTdWNkgxNnpNMTgsNUgxOVY2SDE4ek0yMCw1SDIxVjZIMjB6TTIyLDVIMjNWNkgyMnpNMjgsNUgyOVY2SDI4ek0wLDZIMVY3SDB6TTEsNkgyVjdIMXpNMiw2SDNWN0gyek0zLDZINFY3SDN6TTQsNkg1VjdINHpNNSw2SDZWN0g1ek02LDZIN1Y3SDZ6TTgsNkg5VjdIOHpNMTAsNkgxMVY3SDEwek0xMiw2SDEzVjdIMTJ6TTE0LDZIMTVWN0gxNHpNMTYsNkgxN1Y3SDE2ek0xOCw2SDE5VjdIMTh6TTIwLDZIMjFWN0gyMHpNMjIsNkgyM1Y3SDIyek0yMyw2SDI0VjdIMjN6TTI0LDZIMjVWN0gyNHpNMjUsNkgyNlY3SDI1ek0yNiw2SDI3VjdIMjZ6TTI3LDZIMjhWN0gyN3pNMjgsNkgyOVY3SDI4ek0xMCw3SDExVjhIMTB6TTExLDdIMTJWOEgxMXpNMTQsN0gxNVY4SDE0ek0xNiw3SDE3VjhIMTZ6TTIwLDdIMjFWOEgyMHpNMCw4SDFWOUgwek0xLDhIMlY5SDF6TTUsOEg2VjlINXpNNiw4SDdWOUg2ek03LDhIOFY5SDd6TTksOEgxMFY5SDl6TTExLDhIMTJWOUgxMXpNMTIsOEgxM1Y5SDEyek0xMyw4SDE0VjlIMTN6TTE0LDhIMTVWOUgxNHpNMTUsOEgxNlY5SDE1ek0xNyw4SDE4VjlIMTd6TTIwLDhIMjFWOUgyMHpNMjQsOEgyNVY5SDI0ek0yNSw4SDI2VjlIMjV6TTIsOUgzVjEwSDJ6TTMsOUg0VjEwSDN6TTUsOUg2VjEwSDV6TTcsOUg4VjEwSDd6TTksOUgxMFYxMEg5ek0xMCw5SDExVjEwSDEwek0xMSw5SDEyVjEwSDExek0xMiw5SDEzVjEwSDEyek0xNSw5SDE2VjEwSDE1ek0xNyw5SDE4VjEwSDE3ek0xOCw5SDE5VjEwSDE4ek0xOSw5SDIwVjEwSDE5ek0yMSw5SDIyVjEwSDIxek0yMyw5SDI0VjEwSDIzek0yNCw5SDI1VjEwSDI0ek0yNiw5SDI3VjEwSDI2ek0yNyw5SDI4VjEwSDI3ek0wLDEwSDFWMTFIMHpNMywxMEg0VjExSDN6TTQsMTBINVYxMUg0ek02LDEwSDdWMTFINnpNNywxMEg4VjExSDd6TTgsMTBIOVYxMUg4ek0xMCwxMEgxMVYxMUgxMHpNMTMsMTBIMTRWMTFIMTN6TTE1LDEwSDE2VjExSDE1ek0xNywxMEgxOFYxMUgxN3pNMjQsMTBIMjVWMTFIMjR6TTIsMTFIM1YxMkgyek0zLDExSDRWMTJIM3pNNSwxMUg2VjEySDV6TTksMTFIMTBWMTJIOXpNMTEsMTFIMTJWMTJIMTF6TTEyLDExSDEzVjEySDEyek0xNiwxMUgxN1YxMkgxNnpNMjMsMTFIMjRWMTJIMjN6TTI0LDExSDI1VjEySDI0ek0yNSwxMUgyNlYxMkgyNXpNMCwxMkgxVjEzSDB6TTIsMTJIM1YxM0gyek0zLDEySDRWMTNIM3pNNSwxMkg2VjEzSDV6TTYsMTJIN1YxM0g2ek05LDEySDEwVjEzSDl6TTExLDEySDEyVjEzSDExek0xNSwxMkgxNlYxM0gxNXpNMTYsMTJIMTdWMTNIMTZ6TTE4LDEySDE5VjEzSDE4ek0yMCwxMkgyMVYxM0gyMHpNMjIsMTJIMjNWMTNIMjJ6TTI4LDEySDI5VjEzSDI4ek0zLDEzSDRWMTRIM3pNOCwxM0g5VjE0SDh6TTExLDEzSDEyVjE0SDExek0xNSwxM0gxNlYxNEgxNXpNMTYsMTNIMTdWMTRIMTZ6TTE3LDEzSDE4VjE0SDE3ek0xOCwxM0gxOVYxNEgxOHpNMTksMTNIMjBWMTRIMTl6TTIwLDEzSDIxVjE0SDIwek0yMiwxM0gyM1YxNEgyMnpNMjMsMTNIMjRWMTRIMjN6TTI0LDEzSDI1VjE0SDI0ek0yNywxM0gyOFYxNEgyN3pNMjgsMTNIMjlWMTRIMjh6TTEsMTRIMlYxNUgxek01LDE0SDZWMTVINXpNNiwxNEg3VjE1SDZ6TTcsMTRIOFYxNUg3ek05LDE0SDEwVjE1SDl6TTEwLDE0SDExVjE1SDEwek0xNCwxNEgxNVYxNUgxNHpNMTUsMTRIMTZWMTVIMTV6TTE2LDE0SDE3VjE1SDE2ek0xNywxNEgxOFYxNUgxN3pNMjEsMTRIMjJWMTVIMjF6TTIyLDE0SDIzVjE1SDIyek0yMywxNEgyNFYxNUgyM3pNMjUsMTRIMjZWMTVIMjV6TTI2LDE0SDI3VjE1SDI2ek0wLDE1SDFWMTZIMHpNMSwxNUgyVjE2SDF6TTIsMTVIM1YxNkgyek03LDE1SDhWMTZIN3pNOSwxNUgxMFYxNkg5ek0xMCwxNUgxMVYxNkgxMHpNMTYsMTVIMTdWMTZIMTZ6TTIxLDE1SDIyVjE2SDIxek0yMywxNUgyNFYxNkgyM3pNMjYsMTVIMjdWMTZIMjZ6TTI4LDE1SDI5VjE2SDI4ek0wLDE2SDFWMTdIMHpNMiwxNkgzVjE3SDJ6TTUsMTZINlYxN0g1ek02LDE2SDdWMTdINnpNNywxNkg4VjE3SDd6TTEwLDE2SDExVjE3SDEwek0xMiwxNkgxM1YxN0gxMnpNMTMsMTZIMTRWMTdIMTN6TTE0LDE2SDE1VjE3SDE0ek0xNywxNkgxOFYxN0gxN3pNMjAsMTZIMjFWMTdIMjB6TTI1LDE2SDI2VjE3SDI1ek0yNiwxNkgyN1YxN0gyNnpNMCwxN0gxVjE4SDB6TTMsMTdINFYxOEgzek04LDE3SDlWMThIOHpNOSwxN0gxMFYxOEg5ek0xMSwxN0gxMlYxOEgxMXpNMTUsMTdIMTZWMThIMTV6TTE2LDE3SDE3VjE4SDE2ek0xNywxN0gxOFYxOEgxN3pNMTgsMTdIMTlWMThIMTh6TTE5LDE3SDIwVjE4SDE5ek0yMCwxN0gyMVYxOEgyMHpNMjIsMTdIMjNWMThIMjJ6TTIzLDE3SDI0VjE4SDIzek0yNCwxN0gyNVYxOEgyNHpNMjYsMTdIMjdWMThIMjZ6TTI3LDE3SDI4VjE4SDI3ek0yOCwxN0gyOVYxOEgyOHpNMCwxOEgxVjE5SDB6TTEsMThIMlYxOUgxek00LDE4SDVWMTlINHpNNiwxOEg3VjE5SDZ6TTgsMThIOVYxOUg4ek05LDE4SDEwVjE5SDl6TTExLDE4SDEyVjE5SDExek0xNSwxOEgxNlYxOUgxNXpNMTksMThIMjBWMTlIMTl6TTIyLDE4SDIzVjE5SDIyek0yMywxOEgyNFYxOUgyM3pNMjUsMThIMjZWMTlIMjV6TTI4LDE4SDI5VjE5SDI4ek0wLDE5SDFWMjBIMHpNMiwxOUgzVjIwSDJ6TTMsMTlINFYyMEgzek03LDE5SDhWMjBIN3pNOSwxOUgxMFYyMEg5ek0xMSwxOUgxMlYyMEgxMXpNMTIsMTlIMTNWMjBIMTJ6TTE1LDE5SDE2VjIwSDE1ek0yMSwxOUgyMlYyMEgyMXpNMjQsMTlIMjVWMjBIMjR6TTAsMjBIMVYyMUgwek00LDIwSDVWMjFINHpNNSwyMEg2VjIxSDV6TTYsMjBIN1YyMUg2ek03LDIwSDhWMjFIN3pNOCwyMEg5VjIxSDh6TTksMjBIMTBWMjFIOXpNMTAsMjBIMTFWMjFIMTB6TTEyLDIwSDEzVjIxSDEyek0xMywyMEgxNFYyMUgxM3pNMTQsMjBIMTVWMjFIMTR6TTE1LDIwSDE2VjIxSDE1ek0xNiwyMEgxN1YyMUgxNnpNMTcsMjBIMThWMjFIMTd6TTE5LDIwSDIwVjIxSDE5ek0yMCwyMEgyMVYyMUgyMHpNMjEsMjBIMjJWMjFIMjF6TTIyLDIwSDIzVjIxSDIyek0yMywyMEgyNFYyMUgyM3pNMjQsMjBIMjVWMjFIMjR6TTI2LDIwSDI3VjIxSDI2ek0yNywyMEgyOFYyMUgyN3pNMjgsMjBIMjlWMjFIMjh6TTgsMjFIOVYyMkg4ek0xMSwyMUgxMlYyMkgxMXpNMTQsMjFIMTVWMjJIMTR6TTE1LDIxSDE2VjIySDE1ek0xOCwyMUgxOVYyMkgxOHpNMjAsMjFIMjFWMjJIMjB6TTI0LDIxSDI1VjIySDI0ek0yNSwyMUgyNlYyMkgyNXpNMCwyMkgxVjIzSDB6TTEsMjJIMlYyM0gxek0yLDIySDNWMjNIMnpNMywyMkg0VjIzSDN6TTQsMjJINVYyM0g0ek01LDIySDZWMjNINXpNNiwyMkg3VjIzSDZ6TTgsMjJIOVYyM0g4ek0xMCwyMkgxMVYyM0gxMHpNMTIsMjJIMTNWMjNIMTJ6TTE0LDIySDE1VjIzSDE0ek0xNSwyMkgxNlYyM0gxNXpNMTYsMjJIMTdWMjNIMTZ6TTE3LDIySDE4VjIzSDE3ek0xOCwyMkgxOVYyM0gxOHpNMTksMjJIMjBWMjNIMTl6TTIwLDIySDIxVjIzSDIwek0yMiwyMkgyM1YyM0gyMnpNMjQsMjJIMjVWMjNIMjR6TTI1LDIySDI2VjIzSDI1ek0yNiwyMkgyN1YyM0gyNnpNMCwyM0gxVjI0SDB6TTYsMjNIN1YyNEg2ek04LDIzSDlWMjRIOHpNOSwyM0gxMFYyNEg5ek0xMCwyM0gxMVYyNEgxMHpNMTEsMjNIMTJWMjRIMTF6TTE0LDIzSDE1VjI0SDE0ek0xNiwyM0gxN1YyNEgxNnpNMTgsMjNIMTlWMjRIMTh6TTE5LDIzSDIwVjI0SDE5ek0yMCwyM0gyMVYyNEgyMHpNMjQsMjNIMjVWMjRIMjR6TTAsMjRIMVYyNUgwek0yLDI0SDNWMjVIMnpNMywyNEg0VjI1SDN6TTQsMjRINVYyNUg0ek02LDI0SDdWMjVINnpNOSwyNEgxMFYyNUg5ek0xMiwyNEgxM1YyNUgxMnpNMTUsMjRIMTZWMjVIMTV6TTE2LDI0SDE3VjI1SDE2ek0xOCwyNEgxOVYyNUgxOHpNMTksMjRIMjBWMjVIMTl6TTIwLDI0SDIxVjI1SDIwek0yMSwyNEgyMlYyNUgyMXpNMjIsMjRIMjNWMjVIMjJ6TTIzLDI0SDI0VjI1SDIzek0yNCwyNEgyNVYyNUgyNHpNMjUsMjRIMjZWMjVIMjV6TTI4LDI0SDI5VjI1SDI4ek0wLDI1SDFWMjZIMHpNMiwyNUgzVjI2SDJ6TTMsMjVINFYyNkgzek00LDI1SDVWMjZINHpNNiwyNUg3VjI2SDZ6TTksMjVIMTBWMjZIOXpNMTEsMjVIMTJWMjZIMTF6TTE0LDI1SDE1VjI2SDE0ek0xNSwyNUgxNlYyNkgxNXpNMTYsMjVIMTdWMjZIMTZ6TTE3LDI1SDE4VjI2SDE3ek0xOCwyNUgxOVYyNkgxOHpNMTksMjVIMjBWMjZIMTl6TTIwLDI1SDIxVjI2SDIwek0yNSwyNUgyNlYyNkgyNXpNMjYsMjVIMjdWMjZIMjZ6TTI3LDI1SDI4VjI2SDI3ek0yOCwyNUgyOVYyNkgyOHpNMCwyNkgxVjI3SDB6TTIsMjZIM1YyN0gyek0zLDI2SDRWMjdIM3pNNCwyNkg1VjI3SDR6TTYsMjZIN1YyN0g2ek0xMCwyNkgxMVYyN0gxMHpNMTMsMjZIMTRWMjdIMTN6TTE1LDI2SDE2VjI3SDE1ek0xOSwyNkgyMFYyN0gxOXpNMjEsMjZIMjJWMjdIMjF6TTIyLDI2SDIzVjI3SDIyek0yMywyNkgyNFYyN0gyM3pNMjQsMjZIMjVWMjdIMjR6TTI1LDI2SDI2VjI3SDI1ek0yNiwyNkgyN1YyN0gyNnpNMjcsMjZIMjhWMjdIMjd6TTAsMjdIMVYyOEgwek02LDI3SDdWMjhINnpNOCwyN0g5VjI4SDh6TTE0LDI3SDE1VjI4SDE0ek0xNSwyN0gxNlYyOEgxNXpNMTYsMjdIMTdWMjhIMTZ6TTIxLDI3SDIyVjI4SDIxek0yMywyN0gyNFYyOEgyM3pNMjQsMjdIMjVWMjhIMjR6TTI1LDI3SDI2VjI4SDI1ek0yNiwyN0gyN1YyOEgyNnpNMjgsMjdIMjlWMjhIMjh6TTAsMjhIMVYyOUgwek0xLDI4SDJWMjlIMXpNMiwyOEgzVjI5SDJ6TTMsMjhINFYyOUgzek00LDI4SDVWMjlINHpNNSwyOEg2VjI5SDV6TTYsMjhIN1YyOUg2ek04LDI4SDlWMjlIOHpNMTAsMjhIMTFWMjlIMTB6TTEyLDI4SDEzVjI5SDEyek0xMywyOEgxNFYyOUgxM3pNMTQsMjhIMTVWMjlIMTR6TTE1LDI4SDE2VjI5SDE1ek0xNiwyOEgxN1YyOUgxNnpNMTcsMjhIMThWMjlIMTd6TTE5LDI4SDIwVjI5SDE5ek0yMSwyOEgyMlYyOUgyMXpNMjIsMjhIMjNWMjlIMjJ6TTIzLDI4SDI0VjI5SDIzek0yNiwyOEgyN1YyOUgyNnoiIGZpbGw9IiMwMDAwMDAiIGZpbGwtb3BhY2l0eT0iMSIgZmlsbC1ydWxlPSJub256ZXJvIiBzdHJva2U9Im5vbmUiLz48L3N2Zz4="><span>Open on phone</span></div></footer>
+</div></div>
+
+<script>(function(){
+var qn=function(t){return (t||'').toLowerCase().replace(/[\u00a0\u202f\u2009]/g,' ').replace(/\u00ad/g,'').replace(/[\u2080-\u2089]/g,function(d){return String.fromCharCode(d.charCodeAt(0)-0x2050)}).replace(/\s+/g,' ').replace(/\b\d{1,2}b? · [a-z](?![a-z0-9])/g,'').trim()};
+function qHash(h){h=(h||'').replace(/^#/,'');var i=h.indexOf('~q='),q=[];if(i>=0){try{q=decodeURIComponent(h.slice(i+3)).split(';').filter(Boolean).map(function(w){return w.split('|')})}catch(e){}h=h.slice(0,i)}return{id:h,q:q}}
+function qLine(root,q){
+  if(!root||!q.length)return null;
+  var num=function(f){return /^\d+!?$|^\?/.test(f[0])},some=q.some(function(f){return !num(f)}),R=q.map(function(f){var N=some&&num(f);var L=f.map(function(w,i){w=w.replace(/^\?/,'');var x=/!$/.test(w);if(x)w=w.slice(0,-1);return{r:new RegExp('(^|[^a-z0-9])'+w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+(x?'(?![a-z0-9])':'')),k:N?0.5:i?0.9:1}});L.num=N;return L}),
+  hit=function(t){var n=0,k=0;R.forEach(function(F){var b=0;F.forEach(function(x){if(x.k>b&&x.r.test(t))b=x.k});if(b){if(!F.num)n++;k+=b}});return[n,k]},
+  shown=function(e){return e.getClientRects().length>0},E=[].slice.call(root.querySelectorAll('*')).filter(function(e){return !e.closest('.src,.ph>.num,.band>.lt,summary,script,style')&&(!e.closest('svg')||e.matches('svg'))}),
+  C=[],best=0;
+  E.forEach(function(e,i){var t=qn(e.dataset&&e.dataset.q||(e.querySelector('br,div,p,td,li,span')?e.innerText:0)||e.textContent);if(!t||t.length>420&&!e.matches('img,svg'))return;var h=hit(t);if(!h[0]||!shown(e))return;C.push({e:e,n:h[0],k:h[1],t:t,i:i});if(h[0]>best)best=h[0]});
+  C=C.filter(function(c){return c.n===best});C=C.filter(function(c){return !C.some(function(d){return d!==c&&c.e!==d.e&&c.e.contains(d.e)})});
+  if(!C.length)return null;
+  var row=function(e){var x=e.closest('tr,li,.st,.rv-row,.rv-card>*,dd,dt,p,.m,.fld,h3,h4');return x&&root.contains(x)&&qn(x.textContent).length<600?x:e};
+  // a drug's own line beats a passing mention: bold name, near the start, with a dose
+  C.forEach(function(c){var r=c.row=row(c.e),t=qn(r.innerText||r.textContent),head=+getComputedStyle(c.e).fontWeight>=650;
+    c.s=c.k+(head?1.2:0)+(hit(t.slice(0,16))[0]?1:hit(t.slice(0,40))[0]?0.4:0)+(/\d\s?(mg|mcg|g|units?|ml|mmol|meq|milliunits)\b/.test(t)?1.2:/\d\s?(h|wk|min|d)\b|[<>≥≤]\s?\d/.test(t)?0.4:0)-(c.e.matches('img,svg')?0.3:0)-c.i/1e4});
+  C.sort(function(a,b){return b.s-a.s});return C[0].row}
+function qMark(e){[].forEach.call(document.querySelectorAll('.rhit'),function(x){x.classList.remove('rhit')});if(e)e.classList.add('rhit')}
+var s=document.querySelector('.sheet'),b=s.parentNode,cs=getComputedStyle(s),W=parseFloat(cs.getPropertyValue('--w'))*96,H=parseFloat(cs.getPropertyValue('--h'))*96,
+  root=document.documentElement,mode=localStorage.getItem('obwall-fit')||'width',cur=0,moved=false;if(mode==='1')mode=1;
+  function fit(m){mode=m;try{localStorage.setItem('obwall-fit',m)}catch(e){}var vw=root.clientWidth-24,vh=root.clientHeight-70,
+  f=m==='width'?vw/W:m==='page'?Math.min(vw/W,vh/H):1;f=Math.max(.08,Math.min(f,4));if(f===cur)return;
+  var top=b.getBoundingClientRect().top+scrollY,at=cur&&scrollY>top?(scrollY-top)/cur:-1;cur=f;s.style.setProperty('--f',f);b.style.width=W*f+'px';b.style.height=H*f+'px';
+  if(at>=0)scrollTo(0,b.getBoundingClientRect().top+scrollY+at*f)}
+  fit(mode);['wheel','touchmove','keydown'].forEach(function(e){addEventListener(e,function(){moved=true},{once:true,passive:true})});
+  function land(){var x=qHash(location.hash),t=x.id&&document.getElementById(x.id);if(!t)return;var p=t.closest('.panel,section,.block,.stage,[data-panel]')||t,l=qLine(p,x.q);qMark(l);
+  if(l&&l.getBoundingClientRect().bottom-p.getBoundingClientRect().top>innerHeight-80)l.scrollIntoView({block:'center'});else(l?p:t).scrollIntoView({block:'start'})}
+  addEventListener('load',function(){if(!moved)land()});addEventListener('hashchange',land);
+  var rv=document.querySelector('.offnav .rv');rv.onclick=function(){if(/^#(?!poster)/.test(location.hash))rv.hash=location.hash};
+  document.querySelectorAll('[data-fit]').forEach(function(b){b.onclick=function(){fit(b.dataset.fit==='1'?1:b.dataset.fit)}});
+  document.querySelector('.offnav select').onchange=function(e){location.href=e.target.value};
+  addEventListener('resize',function(){if(mode!==1)fit(mode)});})();</script></body></html>

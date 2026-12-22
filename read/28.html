@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en"><head><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta charset="utf-8"><title>28 Fetal monitoring: signal</title>
+<link rel="stylesheet" href="../src/css/system.css">
+<style>
+  /* sheet 28 · 24x36 poster · clinical text >= 9.5 pt printed (CSS pt × --k) */
+  .sheet { --accent: var(--fet); --body: 10.7pt; --gap: 0.12in; }
+  .sheet > .foot { font-size: calc(7.4pt / var(--k)); }   /* citations stay tiny */
+    .masthead .urgent-head.mh { font-size: 13pt; line-height: 1.2; font-weight: 600; margin-bottom: 5pt; }
+  .masthead .urgent-head.mh b { font-weight: 800; }
+  .masthead .scope { font-size: 11.5pt; line-height: 1.28; }
+  .sheet .small { font-size: var(--body); line-height: 1.27; }
+  .sheet .xs { font-size: 11.5pt; line-height: 1.25; }
+  .sheet .panel { gap: 4.5pt; }
+  .ph.inl { grid-template-columns: auto auto minmax(0, 1fr); }
+  .ph.inl .num { grid-row: 1; }
+  .ph.inl .src { grid-column: 3; grid-row: 1; text-align: right; align-self: baseline; padding-left: 0.2in; }
+  .sheet > .row2 { flex: none; }
+  .sheet > .row2 + .row2 { margin-top: var(--gap); }
+  .row2 { display: grid; grid-template-columns: minmax(0, 905fr) minmax(0, 772fr); gap: 0.2in; align-items: stretch; }
+  .row2.ef { grid-template-columns: minmax(0, 985fr) minmax(0, 692fr); }
+  .panel > .box.local:last-child, .panel > .tail { margin-top: auto; }
+  .duo > .stack > .box.local:last-child { margin-top: auto; }
+  .duo.eq { align-items: stretch; }
+  .lfx { white-space: nowrap; }
+  .lc28 { color: var(--ink); font-weight: 600; }
+  .arr28 { margin-bottom: 5pt; }
+  .sheet .xref { margin-block: calc(-2pt / var(--k)); }   /* chips no longer set the line box (K5-16) */
+
+  /* strip figures: drawn at the box's CSS width (build/strips28.py WIDTHS) */
+  figure.s28 { margin: 0; break-inside: avoid; }
+  figure.s28 img { display: block; width: 100%; height: auto; }
+  figure.s28 figcaption { font-size: 11.5pt; line-height: 1.24; color: var(--ink-2); margin-top: 2pt; }
+  figure.s28 figcaption b { color: var(--ink); }
+  figure.s28 figcaption .syn { color: var(--ink-3); font-style: italic; }
+
+  .duo { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0.15in; align-items: start; }
+  .duo.wl { grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr); }
+  .stack { display: flex; flex-direction: column; gap: 5pt; min-width: 0; }
+  .sh { font: 800 11.5pt/1.15 "Inter"; font-feature-settings: "case" 1, "ss04" 1; color: var(--ink); border-top: 1.5pt solid var(--ink); padding-top: 3pt; }
+  .sh .nc { color: var(--ink-3); font-weight: 700; }
+  ul.ls.s28 { font-size: var(--body); line-height: 1.26; gap: 3pt; }
+  ul.ls.s28 > li::before { background: var(--ink-fill); }
+  ol.steps.s28 { font-size: var(--body); line-height: 1.26; gap: 3pt; }
+  ol.steps.s28 > li { padding-left: 22pt; }
+  ol.steps.s28 > li::before { width: 15pt; height: 15pt; font-size: calc(10pt / var(--k)); line-height: 15pt; }
+
+  /* look / why / do rails */
+  .rail.r28 { grid-template-columns: 0.62in minmax(0, 1fr); font-size: var(--body); line-height: 1.26; }
+  .rail.r28 > .when { color: var(--ink); font: 800 11.5pt/1.3 "Inter"; font-feature-settings: "case" 1, "ss04" 1; }
+  .rail.r28 > .do { font-weight: 400; }
+  .rail.r28 + .rail.r28 { margin-top: 3pt; padding-top: 3pt; }
+
+  .prohib { border-left: calc(4pt / var(--k)) solid var(--stop); background: var(--t-stop); padding: 4pt 8pt 5pt; font-size: var(--body); line-height: 1.26; }
+  .prohib .tag.stop { margin-right: 3pt; }
+  .prohib b.x { color: var(--stop); }
+  .panel .urgent-head { font-size: var(--body); line-height: 1.25; font-weight: 600; }
+  .panel .urgent-head b { font-weight: 800; }
+  .key { border-left: 4pt solid var(--ink); padding: 2pt 0 2pt 8pt; font-size: var(--body); line-height: 1.26; }
+
+  table.t.s28 { font-size: var(--body); --cell-y: 3pt; --table-leading: 1.24; table-layout: fixed; }
+  table.t.s28 th { font-size: 11.5pt; }
+  table.t.s28 td.k { white-space: normal; color: var(--ink); }
+  table.t.toco col.a { width: 21%; }
+  table.t.iupc col.a { width: 33%; }
+
+  /* F: arithmetic */
+  .calc { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 2pt 12pt; align-items: baseline; border-left: 4pt solid var(--ink); background: #fff; padding: 5pt 10pt 6pt; }
+  .calc .eq { font: 800 calc(17pt / var(--k))/1.15 "Inter"; white-space: nowrap; font-variant-numeric: lining-nums tabular-nums; }
+  .calc .eq.r { color: var(--ink); }
+  .calc .lb { font: 800 11.5pt/1.2 "Inter"; font-feature-settings: "case" 1, "ss04" 1; color: var(--ink-3); }
+  .hero.mvu { font-size: calc(22pt / var(--k)); color: var(--ink); }
+  .adq { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 2pt 10pt; align-items: center; }
+  .x-no { color: var(--stop); font-weight: 800; }
+</style><link rel="stylesheet" href="../src/css/reading.css"><script>document.documentElement.className='js'</script></head>
+<body class="reading" style="--rc: #1B5FA8;"><nav class="rbar"><a href="../index.html" id="rback" aria-label="All sheets"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5l-7 7 7 7"></path></svg><span>All</span></a><a class="here" href="#list"><b>28</b><span>Fetal monitoring: signal</span></a><a href="../index.html#find" aria-label="Search all sheets"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"></circle><path d="M15 15l5 5"></path></svg></a><a href="../call.html" aria-label="Who to call"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h3.2l1.6 4.2-2 1.6a12 12 0 0 0 5.9 5.9l1.6-2 4.2 1.6V18a2.5 2.5 0 0 1-2.7 2.5A15.8 15.8 0 0 1 3.5 6.2 2.5 2.5 0 0 1 6 3.5z"></path></svg></a><a id="rposter" href="../src/posters/28-fm-signal.html#poster">Poster</a></nav><main class="sheet  c-fet" style="--rc: #1B5FA8;"><header class="rhead"><p class="rk">L&amp;D · intrapartum · EFM equipment</p><h1><b>28</b>Fetal monitoring: signal</h1><div class="rsub"><div class="urgent-head mh"><span><b>Lost signal, uncertain source or apparent bradycardia = fetal status unknown → assess the patient, call FM attending, confirm by ultrasound. Equipment checks never delay indicated delivery</b> <a href="03.html#p-A" class="xlink"><span class="xref c-fet">3&nbsp;· A</span></a> <a href="29.html#p-A" class="xlink"><span class="xref c-fet">29&nbsp;· A</span></a></span></div><div class="scope"><span class="muted">Confirm fetal rate&nbsp;· troubleshoot sensors&nbsp;· measure contractions. Definitions, Categories, resuscitation</span> <a href="03.html#p-A" class="xlink"><span class="xref c-fet">3&nbsp;· A</span></a> <span class="muted">· oxytocin</span> <a href="26.html#p-D" class="xlink"><span class="xref c-lab">26&nbsp;· D</span></a> <span class="muted">· tachysystole</span> <a href="26.html#p-E" class="xlink"><span class="xref c-lab">26&nbsp;· E</span></a></div></div><p class="rsee">See also<a href="03.html">3 Labor &amp; EFM</a><a href="29.html">29 FHR&nbsp;· response</a><a href="26.html">26 Induction&nbsp;· labor</a><a href="20.html">20 Neuraxial</a></p></header><p class="rall" id="list"><button class="" type="button" id="rall">Open all</button></p><div class="rp c-fet" data-t="Confirm the fetal signal" data-id="A"><button class="rsum" type="button" aria-controls="s-A" aria-expanded="false"><b>A</b><span><strong>Confirm the fetal signal</strong><em>“Accelerations” with each push → suspect maternal pulse; compare rates; still uncertain → bedside ultrasound</em></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 10l6 6 6-6"></path></svg></button><button class="rshut" type="button" aria-controls="s-A" aria-label="Close A, Confirm the fetal signal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 14l6-6 6 6"></path></svg></button><div class="rbody" id="s-A"><section class="panel c-fet" id="p-A">
+      <div class="ph"><span class="num">A</span><h2>Confirm the fetal signal</h2><span class="src">ACOG CPG 10 (2025) pp.591–592&nbsp;· NICE NG229 §§1.4.5–9&nbsp;· AWHONN (2024)&nbsp;· HRS (2023)&nbsp;· NICE NG137 §1.11</span></div>
+      <figure class="s28"><div class="rv-x" tabindex="0"><img src="../assets/svg/s28-maternal-capture.svg" alt="Maternal capture strip: during pushing the displayed FHR switches to the maternal pulse, so pushes look like accelerations; after repositioning, ultrasound confirms the fetal rate of 145 bpm" style="max-width: none; width: 664px; height: auto;" data-q="90 120 150 bpm External toco · relative units 0 1 2 3 4 5 6 min Repositioned · US confirms fetal rate Displayed rate = maternal pulse: source wrong Displayed ‘FHR’ (source unverified) Maternal pulse (SpO₂ HR) ‘Accelerations’ with pushes push push US check"></div>
+        <figcaption><b>Maternal capture.</b> Pushes look like accelerations because the trace is the mother’s pulse; no fetal information while captured. <span class="syn">Synthetic; values illustrative.</span></figcaption></figure>
+      <div class="duo wl rv-stack">
+        <div class="stack">
+          <div class="sh">Is that really the fetus?</div>
+          <ol class="steps s28">
+            <li><b>Patient + channel:</b> right patient, monitor, transducer, channel.</li>
+            <li><b>Mother:</b> palpate pulse; display maternal SpO₂ HR beside the tracing.</li>
+            <li><b>Fetus:</b> listen; compare audible, displayed and maternal rates at the same time.</li>
+            <li><b>Signal:</b> contact, position, connections. Good signal quality ≠ fetal origin.</li>
+            <li><b>Still uncertain → bedside ultrasound</b> for fetal cardiac activity + rate; FM attending / OB/GYN now; consider FSE <a href="#p-C" class="xlink"><span class="xref here">C</span></a></li>
+          </ol>
+        </div>
+        <div class="stack">
+          <div class="sh">Capture clues <span class="nc">· suggest, do not prove</span></div>
+          <ul class="ls s28">
+            <li>Displayed rate = maternal pulse; <b>“accelerations” with each push</b> (key sign); abrupt baseline shift; unexpected “recovery” after poor signal. Can occur without a visible break.</li>
+            <li><b>Second stage:</b> maternal HR rises into the fetal range as the fetus descends: keep it visible. Push-timed accels on <b>12%</b> of external vs <b>4%</b> of FSE tracings&nbsp;— ≈ 8% may be maternal.</li>
+            <li><b>Fast / irregular maternal pulse:</b> BP, symptoms, 12-lead ECG; confirm fetal rate independently.</li>
+          </ul>
+          <div class="small"><b>Source confirmed → classify and act</b> <a href="03.html#p-A" class="xlink"><span class="xref c-fet">3&nbsp;· A</span></a></div>
+        </div>
+      </div>
+      <div class="key"><b>Twins: confirm two hearts.</b> Ultrasound-map each heart; label channel ↔ twin; maternal pulse too. Matching detail on both channels → one fetus recorded twice: ultrasound, reposition. A display offset does not prove two sources. Keep monitoring twin B after the first birth.</div>
+      <div class="box local small"><span class="lfx rv-soft">Twin channel labels <span class="lfv lun" data-local="twin_channel_convention" title="Not set: ask charge RN">Not set: ask charge RN</span></span>&nbsp;· <span class="lfx">FM attending <span class="lfv lun" data-local="fm_attending_contact" title="Not set: ask charge RN">not set</span></span>&nbsp;· <span class="lfx">OB/GYN <span class="lfv lun" data-local="obgyn_first_call" title="Not set: ask charge RN">not set</span></span></div>
+    </section><p class="rerr"><a class="" href="../report.html#28/A">Report an error in 28 · A</a></p></div></div><div class="rp c-fet" data-t="Sudden half or double rate?" data-id="B"><button class="rsum" type="button" aria-controls="s-B" aria-expanded="false"><b>B</b><span><strong>Sudden half or double rate?</strong><em>Abrupt ½ or 2× rate → suspect counting artefact, verify now; never multiply or divide; uncertain → ultrasound</em></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 10l6 6 6-6"></path></svg></button><button class="rshut" type="button" aria-controls="s-B" aria-label="Close B, Sudden half or double rate?"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 14l6-6 6 6"></path></svg></button><div class="rbody" id="s-B"><section class="panel c-fet" id="p-B">
+      <div class="ph"><span class="num">B</span><h2>Sudden half or double rate?</h2><span class="src">Philips Avalon IFU ch.12&nbsp;· FIGO CTG (2015) §§3.2–3.3&nbsp;· GE 250cx manual</span></div>
+      <figure class="s28"><div class="rv-x" tabindex="0"><img src="../assets/svg/s28-doubling-halving.svg" alt="Counting artefact strips: displayed rate doubles from 100 to 200 bpm and back, and halves from 190 to 95 bpm and back, while independent ultrasound checks stay at 100 and 190 bpm" style="max-width: none; width: 566px; height: auto;" data-q="90 120 150 180 210 bpm External toco · relative units 0 1 2 3 min Doubling displayed 100 → 200 → 100 ×2 ÷2 US check 0 1 2 3 min Halving displayed 190 → 95 → 190 ÷2 ×2"></div>
+        <figcaption><b>Exact ×2 / ÷2 jumps</b> while independent checks (◇) stay put: suspect counting artefact. <span class="syn">Synthetic.</span></figcaption></figure>
+      <div class="rail r28"><span class="when">Look</span><span class="do">Abrupt switch to ≈ ½ or 2× the prior rate, often with gaps.</span></div>
+      <div class="rail r28"><span class="when">Why</span><span class="do">Autocorrelation locks onto the wrong interval: missed cycles (halving) or extra counted signals (doubling).</span></div>
+      <div class="rail r28"><span class="when">Do</span><span class="do"><b>Verify immediately:</b> assess apparent brady- / tachycardia now; compare maternal pulse; listen; reposition. Uncertain → ultrasound. Ongoing difficulty → FSE when eligible <a href="#p-C" class="xlink"><span class="xref here">C</span></a></span></div>
+      <div class="prohib"><span class="tag stop">Stop</span><b class="x">Never multiply or divide the displayed rate and call it fetal.</b> Assess the true rate + prior record <a href="03.html#p-A" class="xlink"><span class="xref c-fet">3&nbsp;· A</span></a></div>
+      <div class="small"><b>Gap = missing data:</b> never read depth, recovery or variability across it. <b>Irregular beats?</b> External Doppler may misrepresent an arrhythmia → FSE when eligible <a href="#p-C" class="xlink"><span class="xref here">C</span></a> rhythm <a href="29.html#p-D" class="xlink"><span class="xref c-fet">29&nbsp;· D</span></a> </div>
+      <div class="sh">Read the scale</div>
+      <ul class="ls s28">
+        <li><b>US paper, 3&nbsp;cm/min:</b> 1 small division = <b>10&nbsp;s</b>; 6 = <b>1&nbsp;min</b>. FHR <b>30&nbsp;bpm/cm</b>; minor line = 10&nbsp;bpm (as in these strips).</li>
+        <li>Check speed + scale on paper and screen: zoom or <b>1&nbsp;cm/min</b> (UK) changes shape, not duration.</li>
+      </ul>
+      <div class="box local small"><span class="lfx rv-soft">Monitor model / IFU <span class="lfv lun" data-local="efm_monitor_ifu" title="Not set: ask charge RN">Not set: ask charge RN</span></span>&nbsp;· <span class="lfx">recorder speed / scale <span class="lfv lun" data-local="efm_recorder_speed" title="Not set: ask charge RN">not set</span></span></div>
+    </section><p class="rerr"><a class="" href="../report.html#28/B">Report an error in 28 · B</a></p></div></div><div class="rp c-fet" data-t="FSE: better acquisition, verify the source" data-id="C"><button class="rsum" type="button" aria-controls="s-C" aria-expanded="false"><b>C</b><span><strong>FSE: better acquisition, verify the source</strong><em>No FSE: malpresentation / unknown part, previa, vasa previa, active HSV, fetal blood disorder, HIV RNA ≥ 50 or unknown</em></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 10l6 6 6-6"></path></svg></button><button class="rshut" type="button" aria-controls="s-C" aria-label="Close C, FSE: better acquisition, verify the source"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 14l6-6 6 6"></path></svg></button><div class="rbody" id="s-C"><section class="panel c-fet" id="p-C">
+      <div class="ph"><span class="num">C</span><h2>FSE: better acquisition, verify the source</h2><span class="src">ACOG CPG 10 (2025) Box 2&nbsp;· NIH Perinatal HIV (2025)&nbsp;· Philips Avalon IFU ch.16&nbsp;· FSE IFUs</span></div>
+      <figure class="s28"><div class="rv-x" tabindex="0"><img src="../assets/svg/s28-fse-maternal-ecg.svg" alt="FSE strip: rate recorded through the scalp electrode, about 105 bpm, matches the dashed maternal heart rate; source unresolved until ultrasound confirms fetal cardiac activity" style="max-width: none; width: 722px; height: auto;" data-q="90 120 bpm External toco · relative units 0 1 2 3 4 min Rates coincide: confirm signal source Recorded ‘FHR’ via FSE Maternal HR (ECG / SpO₂), dashed Independent fetal-rate / fetal-life confirmation required"></div>
+        <figcaption><b>FSE rate = maternal HR:</b> unresolved until ultrasound shows fetal cardiac activity. After fetal death an FSE can record maternal ECG. <span class="syn">Synthetic.</span></figcaption></figure>
+      <div class="duo rv-stack">
+        <div class="stack">
+          <div class="sh">Consider&nbsp;· before placing</div>
+          <ul class="ls s28">
+            <li><b>Use when</b> external FHR stays inadequate despite adjustment, or maternal vs fetal rate remains unclear. Not routine: small ↑ scalp injury + cephalohematoma.</li>
+            <li><b>Check:</b> consent&nbsp;· ROM&nbsp;· cervical access&nbsp;· identified vertex scalp&nbsp;· infection + bleeding risk&nbsp;· IFU + minimum GA.</li>
+          </ul>
+          <div class="prohib"><span class="tag stop">Stop</span><b class="x">ACOG absolute:</b> malpresentation / unknown presenting part&nbsp;· HIV viral load <b>&gt; 1,000 copies/mL</b>&nbsp;· active genital HSV lesions&nbsp;· placenta or vasa previa&nbsp;· suspected fetal hematologic disorder (fetal hemophilia, NAIT, maternal ITP).<br><b>HIV (NIH):</b> RNA <b>≥ 50 copies/mL</b> or unknown → do not use FSE; suppressed → avoid; expert review. <b>Hepatitis B / C:</b> relative; individualize.</div>
+        </div>
+        <div class="stack">
+          <div class="sh">Verify&nbsp;· troubleshoot</div>
+          <ul class="ls s28">
+            <li><b>A readable FSE trace does not prove a fetal heartbeat.</b> Keep maternal HR displayed; compare after application, any abrupt change or unexplained “recovery”.</li>
+            <li><b>Rates coincide / origin uncertain → urgent bedside ultrasound + FM attending;</b> keep treating apparent compromise meanwhile. Matching rates alone neither prove capture nor diagnose death.</li>
+            <li><b>Apply / remove per the stocked IFU:</b> avoid fontanelles, sutures, face, genitalia; never over-rotate; unscrew counterclockwise, never pull; check the spiral is intact; tell the newborn team the site.</li>
+            <li><b>Leads off / erratic:</b> compatible cable, dry connector, reference-electrode contact, lead tension&nbsp;— before any re-application. No blind extra turns or traction.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="tail small arr28"><b>Suspected arrhythmia on FSE:</b> artifact suppression also hides it&nbsp;— switch suppression off per IFU (Avalon: ArtifactSuppress Off); rhythm <a href="29.html#p-D" class="xlink"><span class="xref c-fet">29&nbsp;· D</span></a></div>
+      <div class="box local small"><span class="lfx">Electrode / IFU revision <span class="lfv lun" data-local="fse_device_ifu" title="Not set: ask charge RN">Not set: ask charge RN</span></span>&nbsp;· <span class="lfx">minimum GA <span class="lfv lun" data-local="fse_min_ga" title="Not set: ask charge RN">not set</span></span>&nbsp;· <span class="lfx rv-soft">authorized operator <span class="lfv lun" data-local="fse_authorized_operator" title="Not set: ask attending">Not set: ask attending</span></span></div>
+    </section><p class="rerr"><a class="" href="../report.html#28/C">Report an error in 28 · C</a></p></div></div><div class="rp c-lab" data-t="External toco: time it, palpate it" data-id="D"><button class="rsum" type="button" aria-controls="s-D" aria-expanded="false"><b>D</b><span><strong>External toco: time it, palpate it</strong><em>Toco height is not strength or mmHg: palpate intensity + resting tone; no oxytocin titration on an unreliable trace</em></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 10l6 6 6-6"></path></svg></button><button class="rshut" type="button" aria-controls="s-D" aria-label="Close D, External toco: time it, palpate it"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 14l6-6 6 6"></path></svg></button><div class="rbody" id="s-D"><section class="panel c-lab" id="p-D">
+      <div class="ph"><span class="num">D</span><h2>External toco: time it, palpate it</h2><span class="src">AWHONN (2020, 2024)&nbsp;· FIGO CTG (2015) §3.4&nbsp;· ACOG CPG 10 Table 1</span></div>
+      <figure class="s28"><div class="rv-x" tabindex="0"><img src="../assets/svg/s28-toco-placement.svg" alt="External toco strip: nearly flat for 4 minutes while contractions are felt by palpation at 1 and 3 minutes; after the toco is moved over the fundus and secured, clear waves appear at 5 and 7 minutes" style="max-width: none; width: 507px; height: auto;" data-q="120 150 bpm External toco · relative units 0 1 2 3 4 5 6 7 8 min palpated palpated Toco moved over fundus · secured Flat toco: palpate recorded"></div>
+        <figcaption><b>Flat toco while contractions are felt:</b> move it over the fundus, secure it. <span class="syn">Synthetic.</span></figcaption></figure>
+      <table class="t s28 toco stripe rv-cards">
+        <colgroup><col class="a"><col><col></colgroup>
+        <thead><tr><th>Assess</th><th>External toco</th><th>Palpation</th></tr></thead>
+        <tbody>
+          <tr><td class="k" data-x="0">Frequency</td><td data-x="1" data-l="External toco"><div class="rv-cell">Detects when acquisition is adequate</div></td><td data-x="2" data-l="Palpation"><div class="rv-cell">Palpate if missed / ambiguous</div></td></tr>
+          <tr><td class="k" data-x="0">Duration</td><td data-x="1" data-l="External toco"><div class="rv-cell">Approximate onset → end</div></td><td data-x="2" data-l="Palpation"><div class="rv-cell">Time onset → end</div></td></tr>
+          <tr><td class="k" data-x="0">Intensity</td><td data-x="1" data-l="External toco"><div class="rv-cell"><b>Height is relative:</b> not strength, not mmHg</div></td><td data-x="2" data-l="Palpation"><div class="rv-cell">Mild / moderate / strong</div></td></tr>
+          <tr><td class="k" data-x="0">Resting tone</td><td data-x="1" data-l="External toco"><div class="rv-cell"><b>Baseline is relative:</b> not resting pressure</div></td><td data-x="2" data-l="Palpation"><div class="rv-cell">Soft / firm <b>between</b> contractions</div></td></tr>
+        </tbody>
+      </table>
+      <ul class="ls s28">
+        <li><b>Flat / small trace:</b> palpate the fundus while watching; reposition over palpable activity; restore contact; secure belt. Reset the external reference <b>between</b> contractions per IFU.</li>
+        <li><b>Spikes</b> with breathing, cough, turning or pushing → compare with what you see; count only confirmed contractions.</li>
+        <li>Obesity can reduce detection: <b>a quiet trace does not exclude contractions.</b> Do not titrate oxytocin from an unreliable trace; MVU only from a valid IUPC <a href="#p-F" class="xlink"><span class="xref here">F</span></a></li>
+      </ul>
+      <div class="tail key"><b>Tachysystole &gt; 5 / 10&nbsp;min</b>, averaged over 30&nbsp;min <a href="26.html#p-E" class="xlink"><span class="xref c-lab">26&nbsp;· E</span></a> Contraction <b>≥ 2&nbsp;min</b> → assess promptly. Timing still unclear → IUPC when indicated <a href="#p-E" class="xlink"><span class="xref here">E</span></a></div>
+    </section><p class="rerr"><a class="" href="../report.html#28/D">Report an error in 28 · D</a></p></div></div><div class="rp c-lab" data-t="IUPC: validate the pressure trace" data-id="E"><button class="rsum" type="button" aria-controls="s-E" aria-expanded="false"><b>E</b><span><strong>IUPC: validate the pressure trace</strong><em>Flat IUPC, palpable contractions = invalid until checked: do not augment on it; a normal trace does not exclude rupture</em></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 10l6 6 6-6"></path></svg></button><button class="rshut" type="button" aria-controls="s-E" aria-label="Close E, IUPC: validate the pressure trace"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 14l6-6 6 6"></path></svg></button><div class="rbody" id="s-E"><section class="panel c-lab" id="p-E">
+      <div class="ph"><span class="num">E</span><h2>IUPC: validate the pressure trace</h2><span class="src">ACOG CPG 8 (2024) p.156&nbsp;· INTRAN Plus IFU (2020)&nbsp;· Koala QRG (2024)&nbsp;· Rinehart 2000</span></div>
+      <figure class="s28"><div class="rv-x" tabindex="0"><img src="../assets/svg/s28-iupc-validity.svg" alt="IUPC strip: pressure trace flat at 15 mmHg despite contractions felt at 1 and 2.5 minutes; after system and catheter position are checked, resting pressure 15 mmHg and contractions peaking at 65 and 70 mmHg" style="max-width: none; width: 722px; height: auto;" data-q="120 150 bpm 0 50 100 IUPC · mmHg 0 1 2 3 4 5 6 min palpated palpated System + position assessed · signal verified Flat at 15 mmHg: palpation and trace disagree 65 70 rest 15"></div>
+        <figcaption><b>Flat IUPC despite palpable contractions = invalid until checked.</b> Do not base augmentation on an invalid pressure. <span class="syn">Synthetic.</span></figcaption></figure>
+      <div class="duo rv-stack">
+        <div class="stack">
+          <div class="sh">Use when the number changes care</div>
+          <ul class="ls s28">
+            <li><b>ROM +</b> protracted active labor needing quantified adequacy, contractions not assessable externally, or amnioinfusion <a href="29.html#p-C" class="xlink"><span class="xref c-fet">29&nbsp;· C</span></a> Not routine: no outcome benefit over external. <b>Check</b> cervical access, presenting part, placental location, consent.</li>
+          </ul>
+          <div class="prohib"><span class="tag stop">Stop</span><b class="x">No insertion:</b> known / suspected placenta previa or unexplained uterine bleeding&nbsp;· vasa previa&nbsp;· intact membranes or inadequate access. Guard the introducer with fingers at the cervix, never beyond fingertips; <b>never force resistance.</b></div>
+          <div class="urgent-head"><span><b>Resistance, frank blood, new pain / bleeding or FHR change → stop; assess now: FM attending + OB/GYN.</b> A normal pressure trace does not exclude rupture.</span></div>
+          <div class="small amn"><b>Amnioinfusion via the IUPC port</b> only after intra-amniotic placement is confirmed: fluid flashback, crisp waveforms, good baseline; a reading alone is not proof. NS or LR; label tubing. <b>Pause</b> for sustained pressure rise / firmness, no fluid return, new pain / bleeding, worsening FHR. Study regimen (Rinehart 2000): <span class="dose">500&nbsp;mL NS over 30&nbsp;min</span>, repeat if variables recur; or bolus then <span class="dose">3&nbsp;mL/min</span>. Indication + unit order <a href="29.html#p-C" class="xlink"><span class="xref c-fet">29&nbsp;· C</span></a></div>
+        </div>
+        <div class="stack">
+          <div class="sh">Trace wrong? <span class="nc">patient → placement → system</span></div>
+          <table class="t s28 iupc">
+            <colgroup><col class="a"><col></colgroup>
+            <tbody>
+              <tr><td class="k">Flat, contractions felt</td><td>UA input / mode, cable, zero control back to monitor, displacement, failure</td></tr>
+              <tr><td class="k">Damped / small</td><td>Placement; fluid-filled: kinks, air, level. Unreliable → replace</td></tr>
+              <tr><td class="k">High / negative, no fluid return</td><td>Possible <b>extra-ovular</b> catheter&nbsp;— still gives readings. Do not advance or infuse to “prove” it</td></tr>
+              <tr><td class="k">Resting pressure rising</td><td>Palpate + check FHR first; position, migration, retained fluid. <b>Never zero away sustained tone</b></td></tr>
+              <tr><td class="k">Spikes: cough / push</td><td>Annotate; not extra contractions, not amplitude</td></tr>
+            </tbody>
+          </table>
+          <div class="small"><b>Zero per the stocked system</b> (tip-sensor, air-coupled, fluid-filled differ). Atmospheric zero ≠ resting pressure.</div>
+          <div class="box local small"><span class="lfx">IUPC model / IFU <span class="lfv lun" data-local="iupc_device_ifu" title="Not set: ask charge RN">Not set: ask charge RN</span></span>&nbsp;· <span class="lfx rv-soft">authorized operator / supervision <span class="lfv lun" data-local="iupc_authorized_operator" title="Not set: ask attending">Not set: ask attending</span></span></div>
+        </div>
+      </div>
+    </section><p class="rerr"><a class="" href="../report.html#28/E">Report an error in 28 · E</a></p></div></div><div class="rp c-lab" data-t="Calculate MVU over 10 minutes" data-id="F"><button class="rsum" type="button" aria-controls="s-F" aria-expanded="false"><b>F</b><span><strong>Calculate MVU over 10 minutes</strong><em>MVU = Σ (peak − resting) in 10 min, valid IUPC only; &gt; 200 = adequacy convention, not a validated boundary</em></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 10l6 6 6-6"></path></svg></button><button class="rshut" type="button" aria-controls="s-F" aria-label="Close F, Calculate MVU over 10 minutes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 14l6-6 6 6"></path></svg></button><div class="rbody" id="s-F"><section class="panel c-lab" id="p-F">
+      <div class="ph"><span class="num">F</span><h2>Calculate MVU over 10 minutes</h2><span class="src">ACOG CPG 8 (2024) pp.149, 156&nbsp;· Rosen &amp; Yogev 2023&nbsp;· INTRAN Plus (2021)&nbsp;· AWHONN (2020)</span></div>
+      <figure class="s28"><div class="rv-x" tabindex="0"><img src="../assets/svg/s28-mvu-worked.svg" alt="Montevideo units worked example: 10-minute IUPC strip, resting pressure 15 mmHg, four contractions peaking at 65, 70, 60 and 75 mmHg, measured above rest as 50, 55, 45 and 60 mmHg, total 210 MVU" style="max-width: none; width: 507px; height: auto;" data-q="120 150 bpm 0 50 100 IUPC · mmHg 0 1 2 3 4 5 6 7 8 9 10 min resting 15 50 peak 65 55 peak 70 45 peak 60 60 peak 75 10-min window"></div>
+        <figcaption><b>Measure each peak from the resting line</b>, not from zero. <span class="syn">Synthetic.</span></figcaption></figure>
+      <div class="calc rv-lv">
+        <span class="lb">Formula</span><span class="eq">MVU = Σ (peak − resting) in 10&nbsp;min</span>
+        <span class="lb">Example</span><span class="eq r">50 + 55 + 45 + 60 = 210&nbsp;MVU</span>
+        <span class="lb">Not</span><span class="small"><span class="x-no">✗</span> raw peaks 65 + 70 + 60 + 75 = 270</span>
+      </div>
+      <div class="adq rv-lv"><span class="hero mvu">&gt; 200 / 10&nbsp;min</span><span class="small"><b>Adequacy convention</b> for arrest assessment; interpret clinically&nbsp;— 200 is not a validated boundary <a href="26.html#p-G" class="xlink"><span class="xref c-lab">26&nbsp;· G</span></a></span></div>
+      <ul class="ls s28">
+        <li><b>Valid IUPC only</b> <a href="#p-E" class="xlink"><span class="xref here">E</span></a> never external toco. Also assess duration, relaxation, FHR; MVU alone does not diagnose arrest.</li>
+        <li><b>Resting pressure:</b> INTRAN Plus describes a typical <b>5–25&nbsp;mmHg</b>; <b>&gt; 25&nbsp;mmHg</b> → assess patient + setup with palpation and FHR.</li>
+        <li>Do not raise oxytocin solely to reach a number when relaxation or FHR is concerning <a href="26.html#p-D" class="xlink"><span class="xref c-lab">26&nbsp;· D</span></a> Excess activity <a href="26.html#p-E" class="xlink"><span class="xref c-lab">26&nbsp;· E</span></a></li>
+      </ul>
+    </section><p class="rerr"><a class="" href="../report.html#28/F">Report an error in 28 · F</a></p></div></div><details class="rsrc"><summary>Sources</summary><div><b>Sources:</b> ACOG CPG 10 Intrapartum FHR Monitoring (2025), Table 1, Box 2, pp.589–592; ACOG CPG 8 First and Second Stage Labor Management (2024), pp.149, 156; NICHD/ACOG/SMFM EFM Workshop (Macones 2008); NICE NG229 Fetal Monitoring in Labour (2022, updated 2026); NICE NG137 Twin and Triplet Pregnancy (2019); FIGO Consensus Guidelines: Cardiotocography (2015); AWHONN Back to Basics: EFM (2020); AWHONN Fetal Heart Rate Auscultation, 4th ed. (2024); AWHONN / Simpson, Cervical Ripening and Labor Induction and Augmentation (2020); HRS Expert Consensus, Arrhythmias During Pregnancy (2023); NIH Perinatal HIV Clinical Guidelines, Intrapartum Care (2025); Philips Avalon FM20–FM50 Instructions for Use (rel. L.3); GE Corometrics 250cx Operator’s Manual (2007); Rocket Medical Copeland FSE IFU (2025); Vital Signs Fetal Spiral Electrode IFU (2019); Utah Medical INTRAN Plus IFU (2020) and User Guidelines (2021); Laborie Koala IUPC Quick Reference Guide (2024); Kawakita et al., 2016; Rodriguez et al., 1989; Rinehart et al., Obstet Gynecol 2000; Rosen &amp; Yogev, AJOG 2023. Strip vignettes are synthetic teaching examples. Device steps follow the stocked product’s IFU. Items tagged <b>LOCAL</b> are program policy.</div></details></main><nav class="rfoot"><a id="rprev" aria-label="Previous section"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 14l6-6 6 6"></path></svg></a><a class="now" id="rnow" href="#list"><b></b><span>Sections</span></a><a id="rnext" aria-label="Next section"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 10l6 6 6-6"></path></svg></a></nav><script>(function(){
+var qn=function(t){return (t||'').toLowerCase().replace(/[\u00a0\u202f\u2009]/g,' ').replace(/\u00ad/g,'').replace(/[\u2080-\u2089]/g,function(d){return String.fromCharCode(d.charCodeAt(0)-0x2050)}).replace(/\s+/g,' ').replace(/\b\d{1,2}b? · [a-z](?![a-z0-9])/g,'').trim()};
+function qHash(h){h=(h||'').replace(/^#/,'');var i=h.indexOf('~q='),q=[];if(i>=0){try{q=decodeURIComponent(h.slice(i+3)).split(';').filter(Boolean).map(function(w){return w.split('|')})}catch(e){}h=h.slice(0,i)}return{id:h,q:q}}
+function qLine(root,q){
+  if(!root||!q.length)return null;
+  var num=function(f){return /^\d+!?$|^\?/.test(f[0])},some=q.some(function(f){return !num(f)}),R=q.map(function(f){var N=some&&num(f);var L=f.map(function(w,i){w=w.replace(/^\?/,'');var x=/!$/.test(w);if(x)w=w.slice(0,-1);return{r:new RegExp('(^|[^a-z0-9])'+w.replace(/[.*+?^${}()|[\]\\]/g,'\\</body>')+(x?'(?![a-z0-9])':'')),k:N?0.5:i?0.9:1}});L.num=N;return L}),
+  hit=function(t){var n=0,k=0;R.forEach(function(F){var b=0;F.forEach(function(x){if(x.k>b&&x.r.test(t))b=x.k});if(b){if(!F.num)n++;k+=b}});return[n,k]},
+  shown=function(e){return e.getClientRects().length>0},E=[].slice.call(root.querySelectorAll('*')).filter(function(e){return !e.closest('.src,.ph>.num,.band>.lt,summary,script,style')&&(!e.closest('svg')||e.matches('svg'))}),
+  C=[],best=0;
+  E.forEach(function(e,i){var t=qn(e.dataset&&e.dataset.q||(e.querySelector('br,div,p,td,li,span')?e.innerText:0)||e.textContent);if(!t||t.length>420&&!e.matches('img,svg'))return;var h=hit(t);if(!h[0]||!shown(e))return;C.push({e:e,n:h[0],k:h[1],t:t,i:i});if(h[0]>best)best=h[0]});
+  C=C.filter(function(c){return c.n===best});C=C.filter(function(c){return !C.some(function(d){return d!==c&&c.e!==d.e&&c.e.contains(d.e)})});
+  if(!C.length)return null;
+  var row=function(e){var x=e.closest('tr,li,.st,.rv-row,.rv-card>*,dd,dt,p,.m,.fld,h3,h4');return x&&root.contains(x)&&qn(x.textContent).length<600?x:e};
+  // a drug's own line beats a passing mention: bold name, near the start, with a dose
+  C.forEach(function(c){var r=c.row=row(c.e),t=qn(r.innerText||r.textContent),head=+getComputedStyle(c.e).fontWeight>=650;
+    c.s=c.k+(head?1.2:0)+(hit(t.slice(0,16))[0]?1:hit(t.slice(0,40))[0]?0.4:0)+(/\d\s?(mg|mcg|g|units?|ml|mmol|meq|milliunits)\b/.test(t)?1.2:/\d\s?(h|wk|min|d)\b|[<>≥≤]\s?\d/.test(t)?0.4:0)-(c.e.matches('img,svg')?0.3:0)-c.i/1e4});
+  C.sort(function(a,b){return b.s-a.s});return C[0].row}
+function qMark(e){[].forEach.call(document.querySelectorAll('.rhit'),function(x){x.classList.remove('rhit')});if(e)e.classList.add('rhit')}
+
+var P=[].slice.call(document.querySelectorAll('.rp[data-id]')),now=document.getElementById('rnow'),po=document.getElementById('rposter'),pv=document.getElementById('rprev'),nx=document.getElementById('rnext'),b=now.querySelector('b'),s=now.querySelector('span'),all=document.getElementById('rall'),cur=-2,D=document,root=D.documentElement;
+var body=function(p){return p.querySelector('.rbody')},isOpen=function(p){return p.classList.contains('open')};
+function show(p,on){p.classList.toggle('open',on);p.querySelector('.rsum').setAttribute('aria-expanded',on);if(on)body(p).removeAttribute('hidden');else body(p).setAttribute('hidden','until-found');all.textContent=P.every(isOpen)?'Close all':'Open all'}
+var start=!!D.querySelector('main').dataset.open;P.forEach(function(p){show(p,start);
+  p.querySelector('.rsum').addEventListener('click',function(){show(p,true);history.replaceState(null,'','#p-'+p.dataset.id);var t=p.getBoundingClientRect().top;if(t<60)top_(p);p.querySelector('.rshut').focus({preventScroll:true});at()});
+  p.querySelector('.rshut').addEventListener('click',function(){show(p,false);if(location.hash)history.replaceState(null,'',location.pathname);if(p.getBoundingClientRect().top<60)top_(p);p.querySelector('.rsum').focus({preventScroll:true});at()});
+  body(p).addEventListener('beforematch',function(){show(p,true)})});
+root.classList.add('jr');
+all.addEventListener('click',function(){var on=!P.every(isOpen);P.forEach(function(p){show(p,on)});at()});
+addEventListener('beforeprint',function(){P.forEach(function(p){p._o=isOpen(p);show(p,true)})});addEventListener('afterprint',function(){P.forEach(function(p){show(p,p._o)})});
+function pad(){return parseFloat(getComputedStyle(root).scrollPaddingTop)||60}
+function top_(e){scrollBy(0,e.getBoundingClientRect().top-pad())}
+// #p-B opens section B; #p-B~q=words also goes to the line that has them
+function go(h){var x=qHash(h);if(!x.id||x.id==='list'){return false}var e=D.getElementById(x.id);if(!e)return false;var p=e.closest('.rp[data-id]');if(p)show(p,true);var l=p&&qLine(body(p),x.q);qMark(l||(p&&e.closest('.rp')===p&&/^p-/.test(x.id)?p.querySelector('.band,.ph')||null:e));
+  if(l){var r=l.getBoundingClientRect(),a=p.getBoundingClientRect().top;if(r.bottom-a<innerHeight-pad()-70)top_(p);else scrollBy(0,r.top-Math.max(pad()+16,innerHeight*.22))}else top_(p&&/^p-/.test(x.id)&&e.getBoundingClientRect().top-p.getBoundingClientRect().top<90?p:e);at();return true}
+function set(i){if(i===cur)return;cur=i;var p=P[i];po.hash=p?'p-'+p.dataset.id:'poster';b.textContent=p&&/^[A-Z]$/.test(p.dataset.id)?p.dataset.id:'';s.textContent=p?p.dataset.t:'Sections';[[pv,i-1],[nx,i+1]].forEach(function(x){var q=P[x[1]];if(x[1]===-1&&i===0){x[0].href='#list';x[0].removeAttribute('aria-disabled')}else if(q){x[0].href='#p-'+q.dataset.id;x[0].removeAttribute('aria-disabled')}else{x[0].removeAttribute('href');x[0].setAttribute('aria-disabled','true')}})}
+function at(){var i=-1;for(var k=0;k<P.length;k++)if(isOpen(P[k])&&P[k].getBoundingClientRect().top<=140)i=k;if(i>=0&&P[i].getBoundingClientRect().bottom<60)i=-1;set(i)}
+var q=0;addEventListener('scroll',function(){if(!q)q=requestAnimationFrame(function(){q=0;at()})},{passive:true});at();
+[pv,nx].forEach(function(a){a.addEventListener('click',function(e){var h=a.getAttribute('href');if(!h||h==='#list')return;e.preventDefault();if(P[cur])show(P[cur],false);history.replaceState(null,'',h);go(h)})});
+addEventListener('hashchange',function(){go(location.hash)});
+D.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a||a===pv||a===nx)return;var h=a.getAttribute('href');if(h==='#list'){e.preventDefault();history.replaceState(null,'',location.pathname);scrollTo(0,0);return}if(h===location.hash){e.preventDefault();go(h)}});
+// links to another sheet remember the tapped link and its height on screen (pixels alone drift when the font loads); the back control there returns to it.
+// The gestational-age pick on 01 survives that round trip only: opened afresh, 01 starts at All (next patient).
+var S=sessionStorage,here=location.pathname,get=function(k){try{return JSON.parse(S.getItem(k))}catch(e){return null}},put=function(k,v){try{S.setItem(k,JSON.stringify(v))}catch(e){}},st=get('rv-stack')||[],y=get('rv-y'),bk=D.getElementById('rback'),opened=function(){return P.filter(isOpen).map(function(p){return p.dataset.id})},reopen=function(o){P.forEach(function(p){if(o&&o.indexOf(p.dataset.id)>=0)show(p,true)})};
+if(st.length&&st[st.length-1].p===here){st.pop();put('rv-stack',st)}
+var pk=D.querySelectorAll('.gapick input'),g=get('rv-ga');if(pk.length&&!(y&&y.p===here))put('rv-ga',null);
+// a new pick hides rows: the row being read stays where it is on the screen (focusing the hidden radio would scroll away from it)
+var B=[].slice.call(D.querySelectorAll('.rp,.gr,.gl')),T=[],snap=function(){T=B.map(function(e){return e.getClientRects().length?e.getBoundingClientRect().top:null})},hold=function(){var k=-1,d=1e9;B.forEach(function(e,i){if(T[i]!=null&&e.getClientRects().length&&Math.abs(T[i]-130)<d){d=Math.abs(T[i]-130);k=i}});if(k>=0&&scrollY>200)scrollBy(0,B[k].getBoundingClientRect().top-T[k])};
+pk.forEach(function(r){if(g===r.id&&y&&y.p===here)r.checked=true;var l=D.querySelector('label[for='+r.id+']');l.addEventListener('click',function(e){e.preventDefault();if(r.checked)return;snap();r.checked=true;r.focus({preventScroll:true});hold();put('rv-ga',r.id)});r.addEventListener('keydown',snap);r.addEventListener('change',function(){hold();put('rv-ga',r.id)})});
+var moved=0;['touchstart','wheel','keydown'].forEach(function(n){addEventListener(n,function(){moved=1},{once:true,passive:true})});
+var settle=function(f){f();if(D.fonts)D.fonts.ready.then(function(){requestAnimationFrame(function(){if(!moved)f()})})},nav=(performance.getEntriesByType('navigation')[0]||{}).type,was=get('rv-was:'+here);
+if(y&&y.p===here&&!location.hash){reopen(y.o);var L=D.querySelectorAll('main a[href]')[y.i];scrollTo(0,y.y);settle(function(){if(L)scrollBy(0,L.getBoundingClientRect().top-y.t);else scrollTo(0,y.y);at()})}
+else if(nav==='back_forward'&&was){reopen(was.o);settle(function(){scrollTo(0,was.y);at()})}
+else if(location.hash)settle(function(){go(location.hash)});
+put('rv-y',null);addEventListener('pagehide',function(){put('rv-was:'+here,{o:opened(),y:scrollY})});
+var top=st[st.length-1];var hq=null;try{hq=S.getItem('rv-q')}catch(e){}if(hq)bk.href='../index.html'+hq;
+if(top&&top.to===here){bk.querySelector('span').textContent=top.n;bk.setAttribute('aria-label','Back to '+(/^\d/.test(top.n)?'sheet ':'')+top.n);bk.onclick=function(e){e.preventDefault();put('rv-y',{p:top.p,y:top.y,i:top.i,t:top.t,o:top.o});location.href=top.p}}
+D.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('main a[href]');if(!a||a.origin!==location.origin||a.pathname===here||!/\/read\//.test(a.pathname))return;st.push({p:here,to:a.pathname,y:scrollY,o:opened(),i:[].indexOf.call(D.querySelectorAll('main a[href]'),a),t:a.getBoundingClientRect().top,n:D.querySelector('.rbar .here b').textContent});put('rv-stack',st.slice(-20))});
+if('serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('../sw.js').catch(function(){});})();</script></body></html>

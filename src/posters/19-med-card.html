@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="en"><head><meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=10"><meta charset="utf-8"><title>Medication companion card</title>
+<link rel="stylesheet" href="../css/system.css">
+<style>
+  /* desk card 17×11: clinical text >= 10 pt printed (--fb) */
+  .sheet { --accent: var(--wf); --fb: calc(10pt / var(--k)); --gap: 0.12in; padding: calc(0.32in / var(--k)) calc(0.55in / var(--k)) calc(0.28in / var(--k)); }
+  .panel { gap: 0.06in; padding-top: 0.08in; }
+  .panel > *, .col > * { flex-shrink: 0; }
+  table.t, .small, .xs, .box { font-size: var(--fb); line-height: 1.21; }
+  table.t td { padding: 2pt 5pt; }
+  .xref.sm { font-size: calc(10pt / var(--k)); }
+  table.t th { padding-bottom: 3pt; }
+  /* column headings quieter than the prescribing information (still at the 10 pt card floor) */
+  .sheet table.t thead th { font-size: calc(10pt / var(--k)); font-weight: 600; letter-spacing: calc(.45pt / var(--k)); padding-bottom: calc(4pt / var(--k)); }
+  table.t .dose { font-size: 1.04em; }
+  table.t td.k { white-space: normal; }
+  .box { padding: 0.05in 0.09in 0.06in; }
+  .foot { padding-top: 0.06in; }
+  .lasa { text-transform: none; }
+  table.ren td.k { width: 0.95in; }
+  table.ren td.th { white-space: nowrap; font-weight: 700; width: 0.8in; padding-left: 5pt; }   /* same gutter on rowspan continuation rows */
+  table.lac td.k { width: 1.02in; }
+  /* antimicrobial index: Indication | Drug | Dose | Interval | Go to; one regimen line per row */
+  table.abx td { border-bottom: none; padding-top: 0.8pt; padding-bottom: 0.8pt; }
+  table.abx tbody + tbody tr:first-child > td { border-top: 0.75pt solid var(--rule); }
+  table.abx tbody tr:first-child > td { padding-top: 1.4pt; }
+  table.abx tbody tr:last-child > td { padding-bottom: 1.3pt; }
+  table.abx tbody:nth-of-type(even) > tr > td.ind { background: var(--t-ink); }
+  table.abx td:first-child, table.abx th:first-child { padding-left: 4pt; }
+  table.abx td.dg { padding-left: 5pt; }   /* continuation rows (DOM first cell after a rowspan) keep the drug gutter */
+  table.abx { table-layout: fixed; line-height: 1.17; }
+  table.abx td.ind { font-weight: 800; }
+  table.abx td.ind small { display: block; font-weight: 400; color: var(--ink-2); font-size: var(--fb); line-height: 1.12; margin-top: 1pt; }
+  table.abx td.ind small b { font-weight: 800; color: var(--stop); }
+  table.abx td.dg.gbs { font-weight: 400; color: var(--ink-2); }
+  table.abx td.dg.gbs b { color: var(--ink); font-weight: 800; }
+  table.abx td.dg { font-weight: 400; }
+  table.abx td.dg.alt { padding-left: 14pt; }
+  /* IAI allergy options: a short fence groups the alternatives to ampicillin */
+  table.abx tr.allergy-option > td.dg { background: linear-gradient(var(--ink-3), var(--ink-3)) left top / calc(2pt / var(--k)) 100% no-repeat; }
+  table.abx tr.allergy-option > td.dg:not(.alt) { padding-left: 8pt; }
+
+  table.abx .q { font-weight: 800; }
+  table.abx .or { font-weight: 400; font-style: italic; color: var(--ink-2); }
+  table.abx .qual { font-weight: 400; }
+  table.abx .dose { white-space: nowrap; font-weight: 700; }
+  table.abx td.iv { font-weight: 700; font-variant-numeric: tabular-nums; }
+  table.abx th .iv-note { text-transform: none; letter-spacing: 0; font-weight: 600; }
+  table.abx td.x { text-align: right; padding-left: 0; padding-right: 2pt; vertical-align: top; }
+  table.abx td.x.here { font-weight: 800; color: var(--ink-2); }
+  /* additive drug inside a regimen: divider + label, then its schedules */
+  table.abx tr.plus-start > td.dg { border-top: 0.75pt dashed var(--ink-3); padding-top: 2.5pt; font-weight: 400; }
+  table.abx tr.plus-start .add { font-weight: 800; }
+  .abx-note { margin: 0; padding: 1pt 5pt; border-left: 2pt solid var(--ink); background: #fff; }
+  .ren-scope { margin: 0; }
+  table.ren tbody + tbody tr:first-child > td { border-top: 0.75pt solid var(--rule); }
+  table.ren td { border-bottom: none; }
+  table.ren tr + tr > td { border-top: 0.5pt dotted var(--rule); }
+  table.ren td.th.wrap { white-space: normal; }
+  table.ren .rx-purpose { display: block; }
+  table.ren .rx-purpose + .rx-purpose { margin-top: 1.5pt; }
+  table.ren .purpose { font-weight: 600; color: var(--ink-2); }
+  table.ren .pre { display: block; margin-bottom: 1.5pt; }
+  table.lac .restriction { color: var(--stop); font-weight: 800; }
+  /* analgesics: maximum always in the same column */
+  table.anl td.k { width: 1.02in; }
+  table.anl .limit { display: block; font-weight: 800; }
+  table.anl .limit .lw { font-weight: 600; color: var(--ink-2); }
+  table.anl .exc { display: block; margin-top: 1pt; }
+  table.anl .exc b { font-weight: 800; }
+  table.iron td.el { font-weight: 800; background: color-mix(in srgb, var(--ink) 6%, white); padding-right: 5pt; }
+  .iron-rule { margin: 0; }
+  .foot { font-size: calc(7.4pt / var(--k)); }   /* room for the footer QR; citations stay tiny */
+</style><style>a.xlink{color:inherit;text-decoration:none}a.xlink:hover>*{outline:calc(2px / var(--f,1)) solid #1B5FA8;outline-offset:calc(1px / var(--f,1));cursor:pointer}
+  .offnav{position:sticky;top:0;z-index:99;display:flex;gap:6px;align-items:center;flex-wrap:wrap;padding:8px 12px;background:#12151C;color:#fff;font:600 14px/1 Inter,system-ui,sans-serif}
+  .offnav a,.offnav button,.offnav select{font:inherit;color:#fff;background:rgba(255,255,255,.1);border:0;border-radius:6px;padding:8px 10px;text-decoration:none;cursor:pointer}
+  .offnav select{max-width:320px}.offnav .sp{flex:1}.offnav a:hover,.offnav button:hover{background:rgba(255,255,255,.22)}
+  .offnav .me{display:none}html{scroll-padding-top:62px}
+  @media(max-width:760px){.offnav{flex-wrap:nowrap;height:48px;padding:0 6px;box-sizing:border-box;gap:4px}.offnav>*{display:none!important}.offnav>.all,.offnav>.me,.offnav>.rv{display:flex!important;align-items:center}
+    .offnav>.all,.offnav>.rv{flex:none;height:44px;padding:0 10px;box-sizing:border-box;background:none}.offnav>.all{font-size:0}.offnav>.all::before{content:"‹ All";font-size:15px}.offnav>.rv{font-size:15px;background:rgba(255,255,255,.16);height:36px}
+    .offnav>.me{flex:1;min-width:0;font-weight:600;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block!important;line-height:48px}}
+  html{-webkit-text-size-adjust:100%;text-size-adjust:100%}body{margin:0;background:#2A2E36}.fitw{margin:12px auto;box-shadow:0 2px 24px rgba(0,0,0,.45)}
+  .sheet{transform:scale(var(--f,1));transform-origin:0 0}:target{outline:calc(4px / var(--f,1)) solid #1B5FA8;outline-offset:calc(4px / var(--f,1))}
+  .rhit{outline:calc(4px / var(--f,1)) solid #1B5FA8;outline-offset:calc(4px / var(--f,1));background-color:#FFF1B8}
+  .lun{position:relative;cursor:help}.lun::after{content:"not set";position:absolute;left:0;bottom:.12em;font:600 .66em/1 Inter,system-ui,sans-serif;letter-spacing:0;color:#5B626B;white-space:nowrap}
+  @media print{.lun::after{content:none}.rhit{outline:0;background:none}.offnav{display:none}body{background:none}.fitw{display:contents}.sheet{transform:none}}</style></head>
+<body><nav class="offnav"><a href="../../index.html" title="All sheets" class="all">☰ All sheets</a><b class="me">19 Medication companion</b><a class="rv" href="../../read/19.html">Reading view</a><a href="18-nursery.html" title="Nursery card">‹ 18</a>
+    <select aria-label="Go to sheet"><option value="00-start-here.html">00 · Start here</option><option value="01-triage.html">01 · OB triage</option><option value="02-emergencies.html">02 · OB emergencies</option><option value="03-labor-efm.html">03 · Labor &amp; fetal monitoring</option><option value="04-workflow.html">04 · Workflow</option><option value="05-newborn.html">05 · Newborn</option><option value="06-postpartum.html">06 · Postpartum</option><option value="07-prenatal.html">07 · Prenatal &amp; Timing</option><option value="08-infections.html">08 · Infections</option><option value="09-early-pregnancy.html">09 · Early pregnancy</option><option value="10-feeding.html">10 · Feeding</option><option value="11-bp-meds.html">11 · BP maintenance</option><option value="12-diabetes.html">12 · Diabetes</option><option value="13-sepsis.html">13 · Maternal sepsis</option><option value="14-pp-headache.html">14 · Postpartum headache</option><option value="15-sick-newborn.html">15 · The sick newborn</option><option value="16-pe-dvt.html">16 · Suspected PE / DVT</option><option value="17-syphilis-newborn.html">17 · Maternal syphilis → newborn</option><option value="17b-syphilis-back.html">17b · Syphilis serology patterns</option><option value="18-nursery.html">18 · Nursery card</option><option value="19-med-card.html" selected="">19 · Medication companion</option><option value="20-neuraxial.html">20 · Neuraxial &amp; anticoagulation</option><option value="21-before-discharge.html">21 · Before discharge</option><option value="22-hearing-cmv.html">22 · Failed hearing screen · cCMV</option><option value="23-nicu-transfer.html">23 · NICU transferstabilize until transport</option><option value="24-substance-dyad.html">24 · Opioid- or THC-exposed dyad</option><option value="25-dyad-discharge.html">25 · Mother-baby discharge</option><option value="26-induction-labor.html">26 · Induction &amp; stages of labor</option><option value="27-ob-consult.html">27 · When to call OB/GYN</option><option value="28-fm-signal.html">28 · Fetal monitoring: signal</option><option value="29-fm-response.html">29 · Fetal monitoring: response</option></select>
+    <a href="20-neuraxial.html" title="Neuraxial &amp; anticoagulation">20 ›</a><span class="sp"></span>
+    <button type="button" data-fit="width">Fit width</button><button type="button" data-fit="page">Fit page</button><button type="button" data-fit="1">Actual size</button>
+    <a href="../../pdf/19-med-card.pdf">PDF</a></nav>
+<div class="fitw" style=""><div class="sheet landscape-17x11 c-wf" style="--k: 0.765;">
+  <header class="masthead">
+    <div>
+      <div class="kicker"><i class="dot"></i>By the computers&nbsp;· adult doses</div>
+      <h1><span class="sid">19</span>Medication companion</h1>
+    </div>
+    <div class="sub">Where each L&amp;D antibiotic dose lives, and its interval&nbsp;· renal adjustments&nbsp;· lactation exceptions&nbsp;· analgesic maximums&nbsp;· oral iron.</div>
+    <nav class="setnav rel"><em>See also</em><a href="08-infections.html" class="xlink"><span><b>8</b>Infections</span></a><a href="13-sepsis.html" class="xlink"><span><b>13</b>Sepsis</span></a><a href="06-postpartum.html" class="xlink"><span><b>6</b>Postpartum</span></a><a href="12-diabetes.html" class="xlink"><span><b>12</b>Diabetes</span></a></nav>
+  </header>
+
+  <div class="cols" style="grid-template-columns: 1.6fr 0.86fr 1.06fr;">
+    <!-- COL 1 -->
+    <div class="col">
+      <section class="panel c-inf grow" id="p-A">
+        <div class="ph inl"><span class="num">A</span><h2>L&amp;D antimicrobial index</h2><span class="src">As on the sheet named&nbsp;· CO 712&nbsp;· PB 199&nbsp;· ASHP</span></div>
+        <div class="xs abx-note"><p><b>Dose by the indication row:</b> ampicillin, cefazolin and gentamicin have different intervals.</p><p>Gentamicin: <b>one schedule (q24h or q8h), never both;</b> dose as on its row. Levels, renal dosing: pharmacy.</p></div>
+        <table data-read="lines" class="t abx">
+          <colgroup><col style="width:15.5%"><col style="width:31%"><col style="width:27.5%"><col style="width:15%"><col style="width:11%"></colgroup>
+          <thead><tr><th>Indication</th><th>Drug <span class="iv-note">(IV unless noted)</span></th><th>Dose</th><th>Interval</th><th class="right">Go to</th></tr></thead>
+          <tbody>
+            <tr><td class="ind" rowspan="3">Sepsis<small><b>give ≤ 1&nbsp;h</b></small></td><td class="dg">Piperacillin-tazobactam</td><td><span class="dose">4.5&nbsp;g</span></td><td class="iv">q6h</td><td class="x" rowspan="3"><a href="13-sepsis.html#p-B" class="xlink"><span class="xref c-inf">13&nbsp;· B</span></a></td></tr>
+            <tr><td class="dg"><span class="or">or</span> meropenem</td><td><span class="dose">1&nbsp;g</span></td><td class="iv">q8h</td></tr>
+            <tr><td class="dg">+ vancomycin load</td><td><span class="dose">25–30&nbsp;mg/kg</span> <span class="qual">(actual weight; max 3&nbsp;g)</span></td><td class="iv">→ pharmacy</td></tr>
+          </tbody>
+          <tbody>
+            <tr><td class="ind" rowspan="2">GBS IAP</td><td class="dg">Penicillin G</td><td><span class="dose">5 million units</span>, then <span class="dose">2.5–3 million units</span></td><td class="iv">q4h</td><td class="x" rowspan="2"><a href="01-triage.html#p-G" class="xlink"><span class="xref c-inf">1&nbsp;· G</span></a></td></tr>
+            <tr><td class="dg"><span class="or">or</span> ampicillin</td><td><span class="dose">2&nbsp;g</span>, then <span class="dose">1&nbsp;g</span></td><td class="iv">q4h</td></tr>
+          </tbody>
+          <tbody>
+            <tr><td class="ind" rowspan="3">GBS, PCN allergy</td><td class="dg"><span class="q">Low risk:</span> cefazolin</td><td><span class="dose">2&nbsp;g</span>, then <span class="dose">1&nbsp;g</span></td><td class="iv">q8h</td><td class="x" rowspan="3"><a href="01-triage.html#p-G" class="xlink"><span class="xref c-inf">1&nbsp;· G</span></a></td></tr>
+            <tr><td class="dg"><span class="q">High risk:</span> clindamycin</td><td><span class="dose">900&nbsp;mg</span> <span class="qual">(if susceptible)</span></td><td class="iv">q8h</td></tr>
+            <tr><td class="dg"><span class="or">or</span> vancomycin</td><td><span class="dose">20&nbsp;mg/kg</span> <span class="qual">(max 2&nbsp;g)</span></td><td class="iv">q8h</td></tr>
+          </tbody>
+          <tbody>
+            <tr><td class="ind" rowspan="8">Intraamniotic infection<small>Diagnosed on IAP → switch to this regimen; don’t run both</small></td><td class="dg">Ampicillin</td><td><span class="dose">2&nbsp;g</span></td><td class="iv">q6h</td><td class="x" rowspan="8"><a href="03-labor-efm.html#p-B" class="xlink"><span class="xref c-lab">3&nbsp;· B</span></a></td></tr>
+            <tr class="allergy-option"><td class="dg"><span class="q">Mild allergy:</span> cefazolin</td><td><span class="dose">2&nbsp;g</span></td><td class="iv">q8h</td></tr>
+            <tr class="allergy-option"><td class="dg"><span class="q">Severe allergy:</span> clindamycin</td><td><span class="dose">900&nbsp;mg</span></td><td class="iv">q8h</td></tr>
+            <tr class="allergy-option"><td class="dg alt"><span class="or">or</span> vancomycin</td><td><span class="dose">1&nbsp;g</span></td><td class="iv">q12h</td></tr>
+            <tr><td class="dg alt gbs" colspan="3"><b>GBS+</b> with clindamycin resistance or unknown susceptibility → vancomycin</td></tr>
+            <tr class="plus-start"><td class="dg"><span class="add">+ Gentamicin</span>, every option</td><td><span class="dose">5&nbsp;mg/kg</span></td><td class="iv">q24h</td></tr>
+            <tr><td class="dg alt"><span class="or">or</span> gentamicin</td><td><span class="dose">2&nbsp;mg/kg</span>, then <span class="dose">1.5&nbsp;mg/kg</span></td><td class="iv">q8h</td></tr>
+            <tr><td class="dg" colspan="3"><span class="q">After cesarean:</span> +1 regimen dose, and add clindamycin <span class="dose">900&nbsp;mg</span> <span class="or">or</span> metroNIDAZOLE <span class="dose">500&nbsp;mg</span> for <b>≥ 1&nbsp;dose</b></td></tr>
+          </tbody>
+          <tbody>
+            <tr><td class="ind" rowspan="3">Cesarean prophylaxis<small>Redose timed from the first dose</small></td><td class="dg">Cefazolin</td><td><span class="dose">2&nbsp;g</span> ≤ 60&nbsp;min before incision</td><td class="iv">Redose 4&nbsp;h or QBL &gt; 1.5&nbsp;L</td><td class="x here" rowspan="3">Here</td></tr>
+            <tr><td class="dg"><span class="q">Labor or ROM:</span> + azithromycin</td><td><span class="dose">500&nbsp;mg</span> over 1&nbsp;h</td><td class="iv">Once</td></tr>
+            <tr><td class="dg"><span class="q">Severe PCN allergy:</span> clindamycin + gentamicin</td><td><span class="dose">900&nbsp;mg</span> + <span class="dose">5&nbsp;mg/kg</span><span class="qual" style="display:block">gentamicin: once only</span></td><td class="iv">Clinda 6&nbsp;h or QBL &gt; 1.5&nbsp;L</td></tr>
+          </tbody>
+          <tbody>
+            <tr><td class="ind" rowspan="4">Endometritis</td><td class="dg">Clindamycin</td><td><span class="dose">900&nbsp;mg</span></td><td class="iv">q8h</td><td class="x" rowspan="4"><a href="08-infections.html#p-E" class="xlink"><span class="xref c-inf">8&nbsp;· E</span></a></td></tr>
+            <tr><td class="dg">+ gentamicin</td><td><span class="dose">5&nbsp;mg/kg</span></td><td class="iv">q24h</td></tr>
+            <tr><td class="dg alt"><span class="or">or</span> gentamicin</td><td><span class="dose">1.5&nbsp;mg/kg</span></td><td class="iv">q8h</td></tr>
+            <tr><td class="dg" colspan="3">+ ampicillin if no response 48–72&nbsp;h</td></tr>
+          </tbody>
+          <tbody>
+            <tr><td class="ind" rowspan="4">Pyelonephritis<small>14&nbsp;d total</small></td><td class="dg">Ceftriaxone</td><td><span class="dose">1&nbsp;g</span></td><td class="iv">q24h</td><td class="x" rowspan="4"><a href="08-infections.html#p-A" class="xlink"><span class="xref c-inf">8&nbsp;· A</span></a></td></tr>
+            <tr><td class="dg"><span class="or">or</span> cefepime</td><td><span class="dose">1&nbsp;g</span></td><td class="iv">q12h</td></tr>
+            <tr><td class="dg"><span class="or">or</span> ampicillin + gentamicin</td><td><span class="dose">2&nbsp;g</span> + <span class="dose">5&nbsp;mg/kg</span></td><td class="iv">q6h + q24h</td></tr>
+            <tr><td class="dg"><span class="or">or</span> aztreonam; consult ID</td><td><span class="dose">1&nbsp;g</span></td><td class="iv">q8–12h</td></tr>
+          </tbody>
+          <tbody>
+            <tr><td class="ind" rowspan="2">Syphilis</td><td class="dg">Benzathine penicillin G</td><td><span class="dose">2.4 million units IM</span></td><td class="iv">Early: once</td><td class="x"><a href="08-infections.html#p-B" class="xlink"><span class="xref c-inf">8&nbsp;· B</span></a></td></tr>
+            <tr><td class="dg alt" colspan="4"><span class="q">Late or unknown duration:</span> <b>weekly × 3</b>, 7&nbsp;d apart; <b>&gt; 9&nbsp;d between doses → restart</b></td></tr>
+          </tbody>
+          <tbody>
+            <tr><td class="ind">Influenza</td><td class="dg">Oseltamivir <span class="qual">· pregnant or ≤ 2&nbsp;wk postpartum</span></td><td><span class="dose">75&nbsp;mg PO</span></td><td class="iv">BID × 5&nbsp;d</td><td class="x"><a href="08-infections.html#p-F" class="xlink"><span class="xref c-inf">8&nbsp;· F</span></a></td></tr>
+          </tbody>
+          <tbody>
+            <tr><td class="ind">Mastitis, bacterial</td><td class="dg">Dicloxacillin or cephalexin</td><td><span class="dose">500&nbsp;mg PO</span></td><td class="iv">QID × 10–14&nbsp;d</td><td class="x"><a href="06-postpartum.html#p-H" class="xlink"><span class="xref c-wf">6&nbsp;· H</span></a></td></tr>
+          </tbody>
+        </table>
+        <div class="box local small">Cesarean cefazolin for ≥ 120&nbsp;kg (2&nbsp;g vs 3&nbsp;g): <span class="lfv lun" data-local="cefazolin_120kg" title="Not set: ask pharmacy">____</span>&nbsp;· gentamicin dosing weight: <span class="lfv lun" data-local="gentamicin_dosing_weight" title="Not set: ask pharmacy">____</span>&nbsp;· pharmacy: <span class="lfv lun" data-local="pharmacy_contact" title="Not set: ask charge RN">____</span></div>
+      </section>
+    </div>
+
+    <!-- COL 2 -->
+    <div class="col">
+      <section class="panel c-wf grow" id="p-B">
+        <div class="ph"><span class="num">B</span><h2>Renal dose adjustments</h2><span class="src">FDA labels&nbsp;· FDA metformin DSC 2016&nbsp;· CDC 2026</span></div>
+        <div class="xs ren-scope"><b>CrCl</b> (Cockcroft-Gault, female) = (140 − age) × kg ÷ (72 × Cr) × 0.85. Labels use CrCl, metFORMIN eGFR; both unreliable in pregnancy, AKI, preeclampsia.</div>
+        <table class="t ren">
+          <thead><tr><th>Drug</th><th>Threshold</th><th>Adjust</th></tr></thead>
+          <tbody>
+            <tr><td class="k" rowspan="2">Enalapril<span class="purpose" style="display:block">postpartum only</span></td><td class="th">CrCl ≤ 30</td><td>Start <span class="dose">2.5&nbsp;mg daily</span> <a href="11-bp-meds.html#p-C" class="xlink"><span class="xref c-htn">11&nbsp;· C</span></a></td></tr>
+            <tr><td class="th">Dialysis</td><td><span class="dose">2.5&nbsp;mg</span> on dialysis days; other days by BP</td></tr>
+          </tbody>
+          <tbody>
+            <tr><td class="k">Enoxaparin</td><td class="th">CrCl &lt; 30</td><td><span class="pre"><b>Neuraxial:</b> double the hold interval <a href="20-neuraxial.html#p-C" class="xlink"><span class="xref sm c-wf">20&nbsp;· C</span></a></span><span class="rx-purpose"><span class="purpose">Treatment</span> <span class="dose">1&nbsp;mg/kg SUBQ q24h</span></span><span class="rx-purpose"><span class="purpose">Prophylaxis</span> <span class="dose">30&nbsp;mg SUBQ daily</span></span></td></tr>
+          </tbody>
+          <tbody>
+            <tr><td class="k">Gentamicin&nbsp;· vancomycin</td><td class="th">Any</td><td><b>Pharmacy dosing</b> (also cefepime, acyclovir)</td></tr>
+          </tbody>
+          <tbody>
+            <tr><td class="k">Ketorolac</td><td class="th">Renal impair.</td><td><span class="dose">15&nbsp;mg IV q6h</span>, max <span class="dose">60&nbsp;mg/day</span>; advanced disease or hypovolemia → <b>avoid</b></td></tr>
+          </tbody>
+          <tbody>
+            <tr><td class="k">Magnesium</td><td class="th">Cr&nbsp;· UOP</td><td>Renal rules <a href="02-emergencies.html#p-B" class="xlink"><span class="xref c-htn">2&nbsp;· B</span></a></td></tr>
+          </tbody>
+          <tbody>
+            <tr><td class="k" rowspan="3"><span class="lasa">metFORMIN</span> <span class="muted">(eGFR)</span></td><td class="th">eGFR &lt; 30</td><td><b>Contraindicated</b>&nbsp;— stop</td></tr>
+            <tr><td class="th">eGFR 30–45</td><td>Don’t start; on it → reassess.</td></tr>
+            <tr><td class="th wrap">Iodinated contrast</td><td><b>Hold</b> if eGFR 30–60, liver disease, alcoholism, heart failure, or intra-arterial contrast. eGFR at 48&nbsp;h → restart if stable <a href="12-diabetes.html#p-D" class="xlink"><span class="xref c-met">12&nbsp;· D</span></a></td></tr>
+          </tbody>
+          <tbody>
+            <tr><td class="k">Nitrofurantoin</td><td class="th">CrCl &lt; 60</td><td>Contraindicated (label)</td></tr>
+          </tbody>
+          <tbody>
+            <tr><td class="k" rowspan="4">Oseltamivir</td><td class="th">CrCl 31–60</td><td><span class="rx-purpose"><span class="purpose">Treatment</span> <span class="dose">30&nbsp;mg BID × 5&nbsp;d</span></span><span class="rx-purpose"><span class="purpose">Prophylaxis</span> <span class="dose">30&nbsp;mg daily</span></span></td></tr>
+            <tr><td class="th">CrCl 11–30</td><td><span class="rx-purpose"><span class="purpose">Treatment</span> <span class="dose">30&nbsp;mg daily × 5&nbsp;d</span></span><span class="rx-purpose"><span class="purpose">Prophylaxis</span> <span class="dose">30&nbsp;mg every other day</span></span></td></tr>
+            <tr><td class="th wrap">HD treatment</td><td><span class="dose">30&nbsp;mg</span> now, then after each session (≤ 5&nbsp;d)</td></tr>
+            <tr><td class="th wrap">HD prophylaxis</td><td><span class="dose">30&nbsp;mg</span> now, then after every 2nd session</td></tr>
+          </tbody>
+        </table>
+      </section>
+    </div>
+
+    <!-- COL 3 -->
+    <div class="col">
+      <section class="panel c-nb" id="p-C">
+        <div class="ph"><span class="num">C</span><h2>Lactation exceptions</h2><span class="src">NLM LactMed&nbsp;· FDA DSC 2017&nbsp;· ACR 2024</span></div>
+        <table class="t lac">
+          <tbody>
+            <tr><td class="k">Codeine&nbsp;· <span class="lasa">traMADol</span></td><td><b class="restriction">Avoid</b>&nbsp;— FDA recommends against use while breastfeeding</td></tr>
+            <tr><td class="k">Nitrofurantoin</td><td><b class="restriction">Another drug if</b> infant &lt; 8&nbsp;d (label: &lt; 1 mo) or G6PD-deficient</td></tr>
+            <tr><td class="k">TMP-SMX</td><td><b class="restriction">Avoid if</b> infant jaundiced, ill, stressed, preterm or G6PD-deficient; healthy term infant &gt; 1 mo: OK</td></tr>
+            <tr><td class="k">Doxycycline</td><td>Short courses OK; <b class="restriction">avoid</b> &gt; 21&nbsp;d or repeat courses</td></tr>
+            <tr><td class="k"><span class="lasa">metroNIDAZOLE</span></td><td>Usual doses OK. Single 2&nbsp;g dose: some advise a <span class="nowrap">12–24&nbsp;h</span> pause&nbsp;— ask lactation / pharmacy</td></tr>
+            <tr><td class="k">Sertraline</td><td>First‑line SSRI, as is escitalopram <a href="06-postpartum.html#p-E" class="xlink"><span class="xref c-wf">6&nbsp;· E</span></a></td></tr>
+            <tr><td class="k">MOUD&nbsp;· THC</td><td>Feeding decision by substance <a href="24-substance-dyad.html#p-E" class="xlink"><span class="xref sm c-wf">24&nbsp;· E</span></a></td></tr>
+            <tr><td class="k">Contrast</td><td>Iodinated, gadolinium: <b>no interruption needed</b></td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="panel c-wf" id="p-D">
+        <div class="ph"><span class="num">D</span><h2>Postpartum analgesic maximums</h2><span class="src">FDA labels&nbsp;· ACOG CC 1 (2021)&nbsp;· LactMed</span></div>
+        <table class="t anl">
+          <tbody>
+            <tr><td class="k">Acetaminophen</td><td><span class="limit">Max 4&nbsp;g/day <span class="lw">from all products</span></span><span class="dose">1&nbsp;g PO/IV q6h</span>. IV, &lt; 50&nbsp;kg: <span class="dose">15&nbsp;mg/kg</span>, max <b>75&nbsp;mg/kg/day</b></td></tr>
+            <tr><td class="k">Ibuprofen</td><td><span class="limit">Max 3,200&nbsp;mg/day</span><span class="dose">600&nbsp;mg q6h</span> or <span class="dose">800&nbsp;mg q8h</span>. Preferred in lactation.</td></tr>
+            <tr><td class="k">Ketorolac</td><td><span class="limit">Max 120&nbsp;mg/day IV, 40&nbsp;mg/day PO <span class="lw">· ≤ 5&nbsp;d total</span></span><span class="dose">30&nbsp;mg IV q6h</span> after hemostasis; no other NSAID<span class="exc">≥ 65 y, &lt; 50&nbsp;kg or renal impairment: <span class="dose">15&nbsp;mg IV q6h</span>, <b>max 60&nbsp;mg/day</b></span><span class="exc"><b>Breastfeeding:</b> another NSAID after 24–72&nbsp;h</span></td></tr>
+            <tr><td class="k"><span class="lasa">oxyCODONE</span> or <span class="lasa">HYDROcodone</span></td><td><span class="limit">Max 30&nbsp;mg/day IR <span class="lw">× 2–3&nbsp;d in lactation</span></span>Infant sleepy or limp → assess now&nbsp;· MOUD: individualize <a href="24-substance-dyad.html#p-D" class="xlink"><span class="xref sm c-wf">24&nbsp;· D</span></a></td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="panel c-wf grow" id="p-E">
+        <div class="ph"><span class="num">E</span><h2>Oral iron</h2><span class="src">Product labels (DailyMed)&nbsp;· NATA 2018&nbsp;· Stoffel 2017</span></div>
+        <p class="small iron-rule">Order by <b>elemental</b> mg; “325&nbsp;mg” is the salt.</p>
+        <table class="t iron">
+          <thead><tr><th>Salt</th><th class="right">Tablet (mg)</th><th class="right">Elemental iron (mg)</th><th class="right">%</th></tr></thead>
+          <tbody>
+            <tr><td class="k">Ferrous sulfate</td><td class="num">325</td><td class="num el">65</td><td class="right">20%</td></tr>
+            <tr><td class="k">Ferrous gluconate</td><td class="num">324</td><td class="num el">≈ 38</td><td class="right">12%</td></tr>
+            <tr><td class="k">Ferrous fumarate</td><td class="num">325</td><td class="num el">106</td><td class="right">33%</td></tr>
+          </tbody>
+        </table>
+        <ul class="ls small tight">
+          <li><b>Postpartum Hb 9–11&nbsp;g/dL:</b> oral iron 80–100&nbsp;mg elemental daily (alternate-day is better absorbed) × 3 mo. Recheck Hb 2–4&nbsp;wk; rise &lt; 1&nbsp;g/dL at 2&nbsp;wk or &lt; 2 at 4&nbsp;wk, or intolerant → <b>IV iron</b>. <a href="06-postpartum.html#p-D" class="xlink"><span class="xref c-wf">6&nbsp;· D</span></a></li>
+          <li>≥ 2&nbsp;h apart from calcium and antacids; ≥ 4&nbsp;h from levothyroxine.</li>
+        </ul>
+      </section>
+    </div>
+  </div>
+
+  <footer class="foot has-qr">
+    <div><b>Sources:</b> Panel A&nbsp;doses as on the sheet named (ACOG CO 797, CO 712 + CPU 2024, CC 4; SMFM #67; CDC STI 2021; ABM #36); ACOG PB 199 Prophylactic Antibiotics in Labor and Delivery (2018); ASHP/IDSA/SIS/SHEA surgical prophylaxis (2013) Table 1. FDA labels: Lovenox (05/2025) §2.3, §5.1; Tamiflu (08/2019) Table 2; Vasotec; Macrobid; ketorolac injection; Motrin; acetaminophen injection. FDA DSC: metformin and kidney function (2016); codeine, tramadol and breastfeeding (2017). CDC Influenza Antivirals: Summary for Clinicians (2026). NLM LactMed 2024–2026 (nitrofurantoin, sulfamethoxazole-trimethoprim, doxycycline, metronidazole, sertraline, escitalopram, oxycodone, hydrocodone, ibuprofen, acetaminophen, ketorolac, iohexol, gadobutrol). ACR Manual on Contrast Media (2024). Muñoz M et al., NATA, Transfus Med 2018; Stoffel NU et al., Lancet Haematol 2017;4:e524–33. ACOG CC 1 (2021). <div class="legend"><span><span class="tag local">Local</span> program workflow / policy</span><span><span class="tag stop">Stop</span> do not</span><span><a href="02-emergencies.html#p-B" class="xlink"><span class="xref">2&nbsp;· B</span></a> sheet&nbsp;· section</span></div></div>
+  <div class="sheet-qr"><img alt="QR: this sheet in the online kit" src="data:image/svg+xml;base64,PHN2ZyB2ZXJzaW9uPSIxLjEiIHZpZXdCb3g9IjAgMCAyOSAyOSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cGF0aCBkPSJNMCwwSDFWMUgwek0xLDBIMlYxSDF6TTIsMEgzVjFIMnpNMywwSDRWMUgzek00LDBINVYxSDR6TTUsMEg2VjFINXpNNiwwSDdWMUg2ek0xMCwwSDExVjFIMTB6TTExLDBIMTJWMUgxMXpNMTIsMEgxM1YxSDEyek0xNCwwSDE1VjFIMTR6TTE2LDBIMTdWMUgxNnpNMTcsMEgxOFYxSDE3ek0xOCwwSDE5VjFIMTh6TTE5LDBIMjBWMUgxOXpNMjIsMEgyM1YxSDIyek0yMywwSDI0VjFIMjN6TTI0LDBIMjVWMUgyNHpNMjUsMEgyNlYxSDI1ek0yNiwwSDI3VjFIMjZ6TTI3LDBIMjhWMUgyN3pNMjgsMEgyOVYxSDI4ek0wLDFIMVYySDB6TTYsMUg3VjJINnpNOCwxSDlWMkg4ek05LDFIMTBWMkg5ek0xNCwxSDE1VjJIMTR6TTE1LDFIMTZWMkgxNXpNMTcsMUgxOFYySDE3ek0yMiwxSDIzVjJIMjJ6TTI4LDFIMjlWMkgyOHpNMCwySDFWM0gwek0yLDJIM1YzSDJ6TTMsMkg0VjNIM3pNNCwySDVWM0g0ek02LDJIN1YzSDZ6TTksMkgxMFYzSDl6TTEwLDJIMTFWM0gxMHpNMTIsMkgxM1YzSDEyek0xNiwySDE3VjNIMTZ6TTE4LDJIMTlWM0gxOHpNMTksMkgyMFYzSDE5ek0yMiwySDIzVjNIMjJ6TTI0LDJIMjVWM0gyNHpNMjUsMkgyNlYzSDI1ek0yNiwySDI3VjNIMjZ6TTI4LDJIMjlWM0gyOHpNMCwzSDFWNEgwek0yLDNIM1Y0SDJ6TTMsM0g0VjRIM3pNNCwzSDVWNEg0ek02LDNIN1Y0SDZ6TTgsM0g5VjRIOHpNMTMsM0gxNFY0SDEzek0xNywzSDE4VjRIMTd6TTIyLDNIMjNWNEgyMnpNMjQsM0gyNVY0SDI0ek0yNSwzSDI2VjRIMjV6TTI2LDNIMjdWNEgyNnpNMjgsM0gyOVY0SDI4ek0wLDRIMVY1SDB6TTIsNEgzVjVIMnpNMyw0SDRWNUgzek00LDRINVY1SDR6TTYsNEg3VjVINnpNMTEsNEgxMlY1SDExek0xMiw0SDEzVjVIMTJ6TTEzLDRIMTRWNUgxM3pNMTYsNEgxN1Y1SDE2ek0xNyw0SDE4VjVIMTd6TTE4LDRIMTlWNUgxOHpNMTksNEgyMFY1SDE5ek0yMCw0SDIxVjVIMjB6TTIyLDRIMjNWNUgyMnpNMjQsNEgyNVY1SDI0ek0yNSw0SDI2VjVIMjV6TTI2LDRIMjdWNUgyNnpNMjgsNEgyOVY1SDI4ek0wLDVIMVY2SDB6TTYsNUg3VjZINnpNOCw1SDlWNkg4ek0xMCw1SDExVjZIMTB6TTE0LDVIMTVWNkgxNHpNMTUsNUgxNlY2SDE1ek0xNiw1SDE3VjZIMTZ6TTE4LDVIMTlWNkgxOHpNMjAsNUgyMVY2SDIwek0yMiw1SDIzVjZIMjJ6TTI4LDVIMjlWNkgyOHpNMCw2SDFWN0gwek0xLDZIMlY3SDF6TTIsNkgzVjdIMnpNMyw2SDRWN0gzek00LDZINVY3SDR6TTUsNkg2VjdINXpNNiw2SDdWN0g2ek04LDZIOVY3SDh6TTEwLDZIMTFWN0gxMHpNMTIsNkgxM1Y3SDEyek0xNCw2SDE1VjdIMTR6TTE2LDZIMTdWN0gxNnpNMTgsNkgxOVY3SDE4ek0yMCw2SDIxVjdIMjB6TTIyLDZIMjNWN0gyMnpNMjMsNkgyNFY3SDIzek0yNCw2SDI1VjdIMjR6TTI1LDZIMjZWN0gyNXpNMjYsNkgyN1Y3SDI2ek0yNyw2SDI4VjdIMjd6TTI4LDZIMjlWN0gyOHpNOSw3SDEwVjhIOXpNMTAsN0gxMVY4SDEwek0xMSw3SDEyVjhIMTF6TTE0LDdIMTVWOEgxNHpNMTUsN0gxNlY4SDE1ek0xNiw3SDE3VjhIMTZ6TTIwLDdIMjFWOEgyMHpNMCw4SDFWOUgwek0xLDhIMlY5SDF6TTIsOEgzVjlIMnpNMyw4SDRWOUgzek00LDhINVY5SDR6TTYsOEg3VjlINnpNNyw4SDhWOUg3ek04LDhIOVY5SDh6TTksOEgxMFY5SDl6TTExLDhIMTJWOUgxMXpNMTIsOEgxM1Y5SDEyek0xMyw4SDE0VjlIMTN6TTE0LDhIMTVWOUgxNHpNMTUsOEgxNlY5SDE1ek0xNyw4SDE4VjlIMTd6TTIwLDhIMjFWOUgyMHpNMjEsOEgyMlY5SDIxek0yMyw4SDI0VjlIMjN6TTI1LDhIMjZWOUgyNXpNMjcsOEgyOFY5SDI3ek0wLDlIMVYxMEgwek00LDlINVYxMEg0ek03LDlIOFYxMEg3ek0xMSw5SDEyVjEwSDExek0xMiw5SDEzVjEwSDEyek0xNCw5SDE1VjEwSDE0ek0xNiw5SDE3VjEwSDE2ek0xNyw5SDE4VjEwSDE3ek0xOCw5SDE5VjEwSDE4ek0xOSw5SDIwVjEwSDE5ek0yMCw5SDIxVjEwSDIwek0yMiw5SDIzVjEwSDIyek0yMyw5SDI0VjEwSDIzek0yNCw5SDI1VjEwSDI0ek0yOCw5SDI5VjEwSDI4ek0wLDEwSDFWMTFIMHpNMSwxMEgyVjExSDF6TTIsMTBIM1YxMUgyek02LDEwSDdWMTFINnpNNywxMEg4VjExSDd6TTgsMTBIOVYxMUg4ek0xMCwxMEgxMVYxMUgxMHpNMTMsMTBIMTRWMTFIMTN6TTE1LDEwSDE2VjExSDE1ek0xNywxMEgxOFYxMUgxN3pNMjQsMTBIMjVWMTFIMjR6TTAsMTFIMVYxMkgwek0zLDExSDRWMTJIM3pNNSwxMUg2VjEySDV6TTgsMTFIOVYxMkg4ek0xMSwxMUgxMlYxMkgxMXpNMTIsMTFIMTNWMTJIMTJ6TTE1LDExSDE2VjEySDE1ek0xNiwxMUgxN1YxMkgxNnpNMjEsMTFIMjJWMTJIMjF6TTIzLDExSDI0VjEySDIzek0yNCwxMUgyNVYxMkgyNHpNMjUsMTFIMjZWMTJIMjV6TTI3LDExSDI4VjEySDI3ek01LDEySDZWMTNINXpNNiwxMkg3VjEzSDZ6TTksMTJIMTBWMTNIOXpNMTAsMTJIMTFWMTNIMTB6TTEzLDEySDE0VjEzSDEzek0xNCwxMkgxNVYxM0gxNHpNMTUsMTJIMTZWMTNIMTV6TTE3LDEySDE4VjEzSDE3ek0xOCwxMkgxOVYxM0gxOHpNMTksMTJIMjBWMTNIMTl6TTIzLDEySDI0VjEzSDIzek0yNSwxMkgyNlYxM0gyNXpNMjYsMTJIMjdWMTNIMjZ6TTAsMTNIMVYxNEgwek00LDEzSDVWMTRINHpNNSwxM0g2VjE0SDV6TTcsMTNIOFYxNEg3ek05LDEzSDEwVjE0SDl6TTExLDEzSDEyVjE0SDExek0xNiwxM0gxN1YxNEgxNnpNMTcsMTNIMThWMTRIMTd6TTE4LDEzSDE5VjE0SDE4ek0xOSwxM0gyMFYxNEgxOXpNMjAsMTNIMjFWMTRIMjB6TTIxLDEzSDIyVjE0SDIxek0yMiwxM0gyM1YxNEgyMnpNMjMsMTNIMjRWMTRIMjN6TTI0LDEzSDI1VjE0SDI0ek0yOCwxM0gyOVYxNEgyOHpNNCwxNEg1VjE1SDR6TTUsMTRINlYxNUg1ek02LDE0SDdWMTVINnpNNywxNEg4VjE1SDd6TTksMTRIMTBWMTVIOXpNMTAsMTRIMTFWMTVIMTB6TTE0LDE0SDE1VjE1SDE0ek0xNSwxNEgxNlYxNUgxNXpNMTYsMTRIMTdWMTVIMTZ6TTE3LDE0SDE4VjE1SDE3ek0yMSwxNEgyMlYxNUgyMXpNMjIsMTRIMjNWMTVIMjJ6TTIzLDE0SDI0VjE1SDIzek0yNSwxNEgyNlYxNUgyNXpNMjYsMTRIMjdWMTVIMjZ6TTAsMTVIMVYxNkgwek0xLDE1SDJWMTZIMXpNMiwxNUgzVjE2SDJ6TTcsMTVIOFYxNkg3ek0xMCwxNUgxMVYxNkgxMHpNMTQsMTVIMTVWMTZIMTR6TTE1LDE1SDE2VjE2SDE1ek0yMCwxNUgyMVYxNkgyMHpNMjIsMTVIMjNWMTZIMjJ6TTIzLDE1SDI0VjE2SDIzek0yNywxNUgyOFYxNkgyN3pNMCwxNkgxVjE3SDB6TTEsMTZIMlYxN0gxek0zLDE2SDRWMTdIM3pNNCwxNkg1VjE3SDR6TTYsMTZIN1YxN0g2ek04LDE2SDlWMTdIOHpNOSwxNkgxMFYxN0g5ek0xMiwxNkgxM1YxN0gxMnpNMTMsMTZIMTRWMTdIMTN6TTE0LDE2SDE1VjE3SDE0ek0xNywxNkgxOFYxN0gxN3pNMjAsMTZIMjFWMTdIMjB6TTI1LDE2SDI2VjE3SDI1ek0yNiwxNkgyN1YxN0gyNnpNMCwxN0gxVjE4SDB6TTEsMTdIMlYxOEgxek0yLDE3SDNWMThIMnpNNSwxN0g2VjE4SDV6TTksMTdIMTBWMThIOXpNMTEsMTdIMTJWMThIMTF6TTE2LDE3SDE3VjE4SDE2ek0xNywxN0gxOFYxOEgxN3pNMTgsMTdIMTlWMThIMTh6TTE5LDE3SDIwVjE4SDE5ek0yMCwxN0gyMVYxOEgyMHpNMjEsMTdIMjJWMThIMjF6TTIyLDE3SDIzVjE4SDIyek0yMywxN0gyNFYxOEgyM3pNMjQsMTdIMjVWMThIMjR6TTI2LDE3SDI3VjE4SDI2ek0yOCwxN0gyOVYxOEgyOHpNMCwxOEgxVjE5SDB6TTIsMThIM1YxOUgyek00LDE4SDVWMTlINHpNNSwxOEg2VjE5SDV6TTYsMThIN1YxOUg2ek03LDE4SDhWMTlIN3pNMTAsMThIMTFWMTlIMTB6TTEzLDE4SDE0VjE5SDEzek0xNCwxOEgxNVYxOUgxNHpNMTUsMThIMTZWMTlIMTV6TTE2LDE4SDE3VjE5SDE2ek0xNywxOEgxOFYxOUgxN3pNMjAsMThIMjFWMTlIMjB6TTI2LDE4SDI3VjE5SDI2ek0wLDE5SDFWMjBIMHpNMiwxOUgzVjIwSDJ6TTMsMTlINFYyMEgzek00LDE5SDVWMjBINHpNNSwxOUg2VjIwSDV6TTcsMTlIOFYyMEg3ek05LDE5SDEwVjIwSDl6TTExLDE5SDEyVjIwSDExek0xMiwxOUgxM1YyMEgxMnpNMjQsMTlIMjVWMjBIMjR6TTI3LDE5SDI4VjIwSDI3ek0wLDIwSDFWMjFIMHpNMiwyMEgzVjIxSDJ6TTMsMjBINFYyMUgzek02LDIwSDdWMjFINnpNNywyMEg4VjIxSDd6TTgsMjBIOVYyMUg4ek05LDIwSDEwVjIxSDl6TTEyLDIwSDEzVjIxSDEyek0xMywyMEgxNFYyMUgxM3pNMTQsMjBIMTVWMjFIMTR6TTE1LDIwSDE2VjIxSDE1ek0xNiwyMEgxN1YyMUgxNnpNMTcsMjBIMThWMjFIMTd6TTE5LDIwSDIwVjIxSDE5ek0yMCwyMEgyMVYyMUgyMHpNMjEsMjBIMjJWMjFIMjF6TTIyLDIwSDIzVjIxSDIyek0yMywyMEgyNFYyMUgyM3pNMjQsMjBIMjVWMjFIMjR6TTI2LDIwSDI3VjIxSDI2ek0yNywyMEgyOFYyMUgyN3pNMjgsMjBIMjlWMjFIMjh6TTgsMjFIOVYyMkg4ek05LDIxSDEwVjIySDl6TTEwLDIxSDExVjIySDEwek0xMSwyMUgxMlYyMkgxMXpNMTYsMjFIMTdWMjJIMTZ6TTE4LDIxSDE5VjIySDE4ek0yMCwyMUgyMVYyMkgyMHpNMjQsMjFIMjVWMjJIMjR6TTI1LDIxSDI2VjIySDI1ek0yNiwyMUgyN1YyMkgyNnpNMjcsMjFIMjhWMjJIMjd6TTI4LDIxSDI5VjIySDI4ek0wLDIySDFWMjNIMHpNMSwyMkgyVjIzSDF6TTIsMjJIM1YyM0gyek0zLDIySDRWMjNIM3pNNCwyMkg1VjIzSDR6TTUsMjJINlYyM0g1ek02LDIySDdWMjNINnpNOCwyMkg5VjIzSDh6TTEyLDIySDEzVjIzSDEyek0xNCwyMkgxNVYyM0gxNHpNMTUsMjJIMTZWMjNIMTV6TTE2LDIySDE3VjIzSDE2ek0xNywyMkgxOFYyM0gxN3pNMTgsMjJIMTlWMjNIMTh6TTE5LDIySDIwVjIzSDE5ek0yMCwyMkgyMVYyM0gyMHpNMjIsMjJIMjNWMjNIMjJ6TTI0LDIySDI1VjIzSDI0ek0yNSwyMkgyNlYyM0gyNXpNMjYsMjJIMjdWMjNIMjZ6TTAsMjNIMVYyNEgwek02LDIzSDdWMjRINnpNMTEsMjNIMTJWMjRIMTF6TTE0LDIzSDE1VjI0SDE0ek0xNSwyM0gxNlYyNEgxNXpNMTYsMjNIMTdWMjRIMTZ6TTE4LDIzSDE5VjI0SDE4ek0xOSwyM0gyMFYyNEgxOXpNMjAsMjNIMjFWMjRIMjB6TTI0LDIzSDI1VjI0SDI0ek0yNywyM0gyOFYyNEgyN3pNMCwyNEgxVjI1SDB6TTIsMjRIM1YyNUgyek0zLDI0SDRWMjVIM3pNNCwyNEg1VjI1SDR6TTYsMjRIN1YyNUg2ek04LDI0SDlWMjVIOHpNMTAsMjRIMTFWMjVIMTB6TTExLDI0SDEyVjI1SDExek0xMiwyNEgxM1YyNUgxMnpNMTMsMjRIMTRWMjVIMTN6TTE0LDI0SDE1VjI1SDE0ek0xNSwyNEgxNlYyNUgxNXpNMTcsMjRIMThWMjVIMTd6TTE4LDI0SDE5VjI1SDE4ek0yMCwyNEgyMVYyNUgyMHpNMjEsMjRIMjJWMjVIMjF6TTIyLDI0SDIzVjI1SDIyek0yMywyNEgyNFYyNUgyM3pNMjQsMjRIMjVWMjVIMjR6TTI2LDI0SDI3VjI1SDI2ek0wLDI1SDFWMjZIMHpNMiwyNUgzVjI2SDJ6TTMsMjVINFYyNkgzek00LDI1SDVWMjZINHpNNiwyNUg3VjI2SDZ6TTgsMjVIOVYyNkg4ek05LDI1SDEwVjI2SDl6TTEwLDI1SDExVjI2SDEwek0xMSwyNUgxMlYyNkgxMXpNMTQsMjVIMTVWMjZIMTR6TTE2LDI1SDE3VjI2SDE2ek0xNywyNUgxOFYyNkgxN3pNMTgsMjVIMTlWMjZIMTh6TTE5LDI1SDIwVjI2SDE5ek0yMCwyNUgyMVYyNkgyMHpNMjEsMjVIMjJWMjZIMjF6TTI1LDI1SDI2VjI2SDI1ek0yNiwyNUgyN1YyNkgyNnpNMjgsMjVIMjlWMjZIMjh6TTAsMjZIMVYyN0gwek0yLDI2SDNWMjdIMnpNMywyNkg0VjI3SDN6TTQsMjZINVYyN0g0ek02LDI2SDdWMjdINnpNOCwyNkg5VjI3SDh6TTksMjZIMTBWMjdIOXpNMTMsMjZIMTRWMjdIMTN6TTE1LDI2SDE2VjI3SDE1ek0xOSwyNkgyMFYyN0gxOXpNMjEsMjZIMjJWMjdIMjF6TTIyLDI2SDIzVjI3SDIyek0yMywyNkgyNFYyN0gyM3pNMjQsMjZIMjVWMjdIMjR6TTI1LDI2SDI2VjI3SDI1ek0yNiwyNkgyN1YyN0gyNnpNMjcsMjZIMjhWMjdIMjd6TTAsMjdIMVYyOEgwek02LDI3SDdWMjhINnpNOCwyN0g5VjI4SDh6TTIwLDI3SDIxVjI4SDIwek0yMiwyN0gyM1YyOEgyMnpNMjMsMjdIMjRWMjhIMjN6TTI0LDI3SDI1VjI4SDI0ek0yNSwyN0gyNlYyOEgyNXpNMjcsMjdIMjhWMjhIMjd6TTAsMjhIMVYyOUgwek0xLDI4SDJWMjlIMXpNMiwyOEgzVjI5SDJ6TTMsMjhINFYyOUgzek00LDI4SDVWMjlINHpNNSwyOEg2VjI5SDV6TTYsMjhIN1YyOUg2ek04LDI4SDlWMjlIOHpNMTAsMjhIMTFWMjlIMTB6TTEyLDI4SDEzVjI5SDEyek0xMywyOEgxNFYyOUgxM3pNMTQsMjhIMTVWMjlIMTR6TTE1LDI4SDE2VjI5SDE1ek0xNiwyOEgxN1YyOUgxNnpNMTcsMjhIMThWMjlIMTd6TTE5LDI4SDIwVjI5SDE5ek0yMSwyOEgyMlYyOUgyMXpNMjIsMjhIMjNWMjlIMjJ6TTIzLDI4SDI0VjI5SDIzek0yNiwyOEgyN1YyOUgyNnoiIGZpbGw9IiMwMDAwMDAiIGZpbGwtb3BhY2l0eT0iMSIgZmlsbC1ydWxlPSJub256ZXJvIiBzdHJva2U9Im5vbmUiLz48L3N2Zz4="><span>Open on phone</span></div></footer>
+</div></div>
+
+<script>(function(){
+var qn=function(t){return (t||'').toLowerCase().replace(/[\u00a0\u202f\u2009]/g,' ').replace(/\u00ad/g,'').replace(/[\u2080-\u2089]/g,function(d){return String.fromCharCode(d.charCodeAt(0)-0x2050)}).replace(/\s+/g,' ').replace(/\b\d{1,2}b? · [a-z](?![a-z0-9])/g,'').trim()};
+function qHash(h){h=(h||'').replace(/^#/,'');var i=h.indexOf('~q='),q=[];if(i>=0){try{q=decodeURIComponent(h.slice(i+3)).split(';').filter(Boolean).map(function(w){return w.split('|')})}catch(e){}h=h.slice(0,i)}return{id:h,q:q}}
+function qLine(root,q){
+  if(!root||!q.length)return null;
+  var num=function(f){return /^\d+!?$|^\?/.test(f[0])},some=q.some(function(f){return !num(f)}),R=q.map(function(f){var N=some&&num(f);var L=f.map(function(w,i){w=w.replace(/^\?/,'');var x=/!$/.test(w);if(x)w=w.slice(0,-1);return{r:new RegExp('(^|[^a-z0-9])'+w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+(x?'(?![a-z0-9])':'')),k:N?0.5:i?0.9:1}});L.num=N;return L}),
+  hit=function(t){var n=0,k=0;R.forEach(function(F){var b=0;F.forEach(function(x){if(x.k>b&&x.r.test(t))b=x.k});if(b){if(!F.num)n++;k+=b}});return[n,k]},
+  shown=function(e){return e.getClientRects().length>0},E=[].slice.call(root.querySelectorAll('*')).filter(function(e){return !e.closest('.src,.ph>.num,.band>.lt,summary,script,style')&&(!e.closest('svg')||e.matches('svg'))}),
+  C=[],best=0;
+  E.forEach(function(e,i){var t=qn(e.dataset&&e.dataset.q||(e.querySelector('br,div,p,td,li,span')?e.innerText:0)||e.textContent);if(!t||t.length>420&&!e.matches('img,svg'))return;var h=hit(t);if(!h[0]||!shown(e))return;C.push({e:e,n:h[0],k:h[1],t:t,i:i});if(h[0]>best)best=h[0]});
+  C=C.filter(function(c){return c.n===best});C=C.filter(function(c){return !C.some(function(d){return d!==c&&c.e!==d.e&&c.e.contains(d.e)})});
+  if(!C.length)return null;
+  var row=function(e){var x=e.closest('tr,li,.st,.rv-row,.rv-card>*,dd,dt,p,.m,.fld,h3,h4');return x&&root.contains(x)&&qn(x.textContent).length<600?x:e};
+  // a drug's own line beats a passing mention: bold name, near the start, with a dose
+  C.forEach(function(c){var r=c.row=row(c.e),t=qn(r.innerText||r.textContent),head=+getComputedStyle(c.e).fontWeight>=650;
+    c.s=c.k+(head?1.2:0)+(hit(t.slice(0,16))[0]?1:hit(t.slice(0,40))[0]?0.4:0)+(/\d\s?(mg|mcg|g|units?|ml|mmol|meq|milliunits)\b/.test(t)?1.2:/\d\s?(h|wk|min|d)\b|[<>≥≤]\s?\d/.test(t)?0.4:0)-(c.e.matches('img,svg')?0.3:0)-c.i/1e4});
+  C.sort(function(a,b){return b.s-a.s});return C[0].row}
+function qMark(e){[].forEach.call(document.querySelectorAll('.rhit'),function(x){x.classList.remove('rhit')});if(e)e.classList.add('rhit')}
+var s=document.querySelector('.sheet'),b=s.parentNode,cs=getComputedStyle(s),W=parseFloat(cs.getPropertyValue('--w'))*96,H=parseFloat(cs.getPropertyValue('--h'))*96,
+  root=document.documentElement,mode=localStorage.getItem('obwall-fit')||'width',cur=0,moved=false;if(mode==='1')mode=1;
+  function fit(m){mode=m;try{localStorage.setItem('obwall-fit',m)}catch(e){}var vw=root.clientWidth-24,vh=root.clientHeight-70,
+  f=m==='width'?vw/W:m==='page'?Math.min(vw/W,vh/H):1;f=Math.max(.08,Math.min(f,4));if(f===cur)return;
+  var top=b.getBoundingClientRect().top+scrollY,at=cur&&scrollY>top?(scrollY-top)/cur:-1;cur=f;s.style.setProperty('--f',f);b.style.width=W*f+'px';b.style.height=H*f+'px';
+  if(at>=0)scrollTo(0,b.getBoundingClientRect().top+scrollY+at*f)}
+  fit(mode);['wheel','touchmove','keydown'].forEach(function(e){addEventListener(e,function(){moved=true},{once:true,passive:true})});
+  function land(){var x=qHash(location.hash),t=x.id&&document.getElementById(x.id);if(!t)return;var p=t.closest('.panel,section,.block,.stage,[data-panel]')||t,l=qLine(p,x.q);qMark(l);
+  if(l&&l.getBoundingClientRect().bottom-p.getBoundingClientRect().top>innerHeight-80)l.scrollIntoView({block:'center'});else(l?p:t).scrollIntoView({block:'start'})}
+  addEventListener('load',function(){if(!moved)land()});addEventListener('hashchange',land);
+  var rv=document.querySelector('.offnav .rv');rv.onclick=function(){if(/^#(?!poster)/.test(location.hash))rv.hash=location.hash};
+  document.querySelectorAll('[data-fit]').forEach(function(b){b.onclick=function(){fit(b.dataset.fit==='1'?1:b.dataset.fit)}});
+  document.querySelector('.offnav select').onchange=function(e){location.href=e.target.value};
+  addEventListener('resize',function(){if(mode!==1)fit(mode)});})();</script></body></html>

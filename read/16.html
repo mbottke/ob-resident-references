@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en"><head><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta charset="utf-8"><title>16 Suspected PE / DVT</title>
+<link rel="stylesheet" href="../src/css/system.css">
+<style>
+  .sheet { --accent: var(--wf); }
+  /* masthead: navigator in its own first row, compact title, locator strip */
+  .pe16 .loc { display: grid; grid-template-columns: repeat(4, max-content); gap: 4pt 9pt; margin-bottom: 4pt; font: 600 11.5pt/1.2 "Inter"; color: var(--ink); }
+  .pe16 .loc > span { display: inline-grid; grid-template-columns: 1fr auto; align-items: baseline; gap: 4pt; white-space: nowrap; }
+  .pe16 .loc b { display: inline-block; font: 800 11.5pt/1 "Inter"; padding: 2pt 3pt; border: 1pt solid var(--ink); font-variant-numeric: tabular-nums; }
+  .pe16 .pnl { font-weight: 800; white-space: nowrap; }
+  /* panel A: condition → action rail */
+  .pe16 .act01 { display: grid; grid-template-columns: 1.27in minmax(0, 1fr); gap: 0 10pt; font-size: 11.5pt; line-height: 1.28; }
+  .pe16 .act01 > dt { font-weight: 800; color: var(--stop); padding: 3pt 0; border-top: 0.75pt solid var(--rule); }
+  .pe16 .act01 > dd { margin: 0; padding: 3pt 0; border-top: 0.75pt solid var(--rule); }
+  .pe16 .act01 > dt:first-of-type, .pe16 .act01 > dt:first-of-type + dd { border-top: none; padding-top: 0; }
+  .pe16 .act01 dd p { margin-top: 2pt; }
+  .pe16 .act01.cus > dt { color: var(--ink); }
+  .pe16 .acute-dose { display: block; margin: 2pt 0 1pt; font-weight: 700; }
+  .pe16 .acute-dose .dose { font-size: 15.5pt; }
+  .pe16 .acute-dose .tag.med-alert { vertical-align: .25em; margin-left: .4em; }
+  /* panel B: eligibility, then YEARS as an explicit stepwise flow */
+  .pe16 .elig { font-size: 11.5pt; line-height: 1.28; font-weight: 600; }
+  .pe16 .elig b { color: var(--stop); }
+  .pe16 .yflow .node { background: #fff; border-width: 4pt 0 0; border-radius: 0; font-size: 11.5pt; line-height: 1.26; padding: 5pt 9pt 7pt; }
+  .pe16 .yflow .node .lbl { font-size: 10pt; }
+  .pe16 .s1 { display: grid; grid-template-columns: 1fr; gap: 4pt; }
+  .pe16 .cus-results { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 2pt 8pt; margin-left: 8pt; border-left: 1.6pt solid var(--ink); padding-left: 10pt; align-items: baseline; }
+  .pe16 .cus-results > div { grid-column: 2; }
+  .pe16 .cus-results .after { grid-column: 1; grid-row: 1 / span 2; align-self: start; padding-top: 2pt; font: 800 10pt/1.1 "Inter"; font-feature-settings: "case" 1, "ss04" 1; color: var(--ink-3); }
+  .pe16 .items { display: grid; grid-template-columns: repeat(3, auto); justify-content: start; gap: 2pt 14pt; font-weight: 700; margin-top: 1pt; }
+  .pe16 .arrow.lab { height: 18pt; }
+  .pe16 .arrow.lab > span { position: absolute; left: calc(50% + 8pt); top: 2pt; font: 700 10pt/1.1 "Inter"; color: var(--ink-2); white-space: nowrap; }
+  .pe16 :is(.yflow, .img2) .split { padding-top: 22pt; }
+  .pe16 :is(.yflow, .img2) .split > .arm::before { top: -22pt; height: 16pt; }
+  .pe16 :is(.yflow, .img2) .split > .arm > .yn { top: -18pt; }
+  .pe16 .yflow .split > .arm > .yn { font-size: 11.5pt; color: var(--ink); }
+  .pe16 .thr .cond { display: block; font: 800 11.5pt/1.15 "Inter"; color: var(--ink); }
+  /* large non-medication values take the Display cut (ax1 #15) */
+  .pe16 .thr .val { display: block; font: 800 calc(26pt / var(--k))/1.05 "Inter Display"; font-variant-numeric: tabular-nums; letter-spacing: -0.01em; white-space: nowrap; margin: 1pt 0; }
+  .pe16 .thr .val small { font: 700 11.5pt/1 "Inter"; letter-spacing: 0; margin-left: 2pt; }
+  /* YEARS threshold questions: each ends in its own Yes / No exit (no shared connector into imaging) */
+  .pe16 .yflow .node.thr { background: #fff; border: 1.4pt solid var(--ink); border-left-width: 5pt; }
+  .pe16 .thr .exits { display: grid; gap: 2pt; margin-top: 4pt; font: 800 11.5pt/1.2 "Inter"; }
+  .pe16 .thr .exits > span { display: block; padding: 3pt 6pt; border-left: 3pt solid; }
+  .pe16 .thr .exits .y { border-color: var(--go); background: var(--t-go); color: var(--go); }
+  .pe16 .thr .exits .n { border-color: var(--ink); background: var(--t-ink); color: var(--ink); }
+  .pe16 .thr .exits b { font-weight: 800; }
+  /* companion note: alternative algorithm + evidence, outside the main path */
+  .pe16 .alternative { border-top: 1pt solid var(--rule); padding-top: 5pt; display: flex; flex-direction: column; gap: 3pt; }
+  .pe16 .alternative .alt-h { font: 800 10pt/1.1 "Inter"; font-feature-settings: "case" 1, "ss04" 1; color: var(--ink-3); }
+  .pe16 .alternative p { font-size: 11.5pt; line-height: 1.28; }
+  table.gen td { font-size: 11.5pt; }
+  table.gen td.num { width: 0.4in; }
+  .pe16 table.gen .pairline { display: block; }
+  /* panel D: CXR split */
+  .pe16 .img2 .node { background: #fff; border-width: 4pt 0 0; border-radius: 0; font-size: 11.5pt; line-height: 1.26; padding: 5pt 9pt 7pt; }
+  .pe16 .img2 .node.q { background: #fff; border: 1.4pt solid var(--ink); border-left-width: 5pt; font-size: 11.5pt; }
+  .pe16 .img2 .method { display: block; font: 800 15.5pt/1.15 "Inter"; margin-bottom: 0; }
+  .pe16 .img2 .split { grid-template-columns: repeat(2, minmax(0, 1fr)); --bus-l: 25%; --bus-r: 25%; }
+  .pe16 .img2 .split .node { text-align: center; padding: 6pt 9pt 6pt; }
+  .pe16 .imaging-evidence { font-size: 11.5pt; line-height: 1.27; }
+  .pe16 .img2 .split > .arm > .yn { font-size: 10pt; }
+  .pe16 .nondx { border-left: 4pt solid var(--ink); padding: 3pt 0 3pt 8pt; font-size: 11.5pt; line-height: 1.26; font-weight: 600; }
+  table.rx { --cell-y: 4pt; }
+  table.rx td { font-size: 11.5pt; line-height: 1.26; }
+  table.rx td.k { width: 1.25in; white-space: normal; }
+  .pe16 .rx .primary { display: block; margin-bottom: 3pt; background: #fff; border-left: 3pt solid var(--ink); padding: 3pt 6pt; }
+  .pe16 .rx .primary .dose { font-size: 13pt; }
+  .pe16 .pre-rx { font-size: 11.5pt; line-height: 1.27; border-left: 4pt solid var(--ink); padding: 2pt 0 2pt 8pt; }
+  /* prescribing prohibition: red rail + STOP badge, not a solid emergency field */
+  .pe16 .box.prohibition { font-weight: 700; }
+  .pe16 .box.prohibition .tag.stop { margin-right: 5pt; }
+  /* panel F: timing table */
+  .pe16 table.timing td { font-size: 11.5pt; line-height: 1.26; vertical-align: top; }
+  .pe16 table.timing { table-layout: fixed; --cell-y: 4pt; }
+  .pe16 table.timing td.k { white-space: normal; }
+  .pe16 table.timing col.c1 { width: 1.15in; } .pe16 table.timing col.c2 { width: 2.25in; }
+  .pe16 table.timing th { white-space: normal; }
+  .pe16 .timing .restart-condition { display: block; }
+  .pe16 .timing .restart-caveat { display: block; border-top: .75pt solid var(--rule); margin-top: 4pt; padding-top: 3pt; }
+  .pe16 .timing .interval { font-size: 13pt; font-weight: 800; white-space: nowrap; }
+  /* stop vs restart: two time directions, visibly separated */
+  .pe16 table.t.timing :is(th, td):nth-child(2) { background: #fff; }
+  .pe16 table.t.timing :is(th, td):nth-child(3) { border-left: 1pt solid var(--rule); padding-left: 8pt; }
+  .reas { gap: 3pt 10pt; font-size: 11.5pt; line-height: 1.26; }
+  .reas dt { font-weight: 800; color: var(--ink); }
+  /* use spare height for rhythm */
+  .sheet .col { gap: .1in; }
+  .sheet .panel { gap: .07in; }
+  .sheet table.gen { --cell-y: 2pt; --table-leading: 1.26; }
+</style><link rel="stylesheet" href="../src/css/reading.css"><script>document.documentElement.className='js'</script></head>
+<body class="reading" style="--rc: #3B4C61;"><nav class="rbar"><a href="../index.html" id="rback" aria-label="All sheets"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5l-7 7 7 7"></path></svg><span>All</span></a><a class="here" href="#list"><b>16</b><span>Suspected PE / DVT</span></a><a href="../index.html#find" aria-label="Search all sheets"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"></circle><path d="M15 15l5 5"></path></svg></a><a href="../call.html" aria-label="Who to call"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h3.2l1.6 4.2-2 1.6a12 12 0 0 0 5.9 5.9l1.6-2 4.2 1.6V18a2.5 2.5 0 0 1-2.7 2.5A15.8 15.8 0 0 1 3.5 6.2 2.5 2.5 0 0 1 6 3.5z"></path></svg></a><a id="rposter" href="../src/posters/16-pe-dvt.html#poster">Poster</a></nav><main class="sheet  c-wf pe16" style="--rc: #3B4C61;"><header class="rhead"><p class="rk">Antepartum · postpartum · triage</p><h1><b>16</b>Suspected PE / DVT</h1><div class="rsub"><span class="muted">Adult doses, normal renal function.</span></div><p class="rsee">See also<a href="20.html">20 Neuraxial</a><a href="06.html">6 Postpartum</a><a href="02.html">2 Emergencies</a><a href="27.html">27 OB/GYN consult</a></p></header><p class="rall" id="list"><button class="" type="button" id="rall">Open all</button></p><div class="rp c-stop" data-t="Unstable? No D-dimer/scores" data-id="A"><button class="rsum" type="button" aria-controls="s-A" aria-expanded="false"><b>A</b><span><strong>Unstable? No D-dimer/scores</strong><em>Unstable: no D-dimer or scores, IV UFH now; life-threatening instability: alteplase 100 mg IV over 2 h (stop UFH)</em></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 10l6 6 6-6"></path></svg></button><button class="rshut" type="button" aria-controls="s-A" aria-label="Close A, Unstable? No D-dimer/scores"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 14l6-6 6 6"></path></svg></button><div class="rbody" id="s-A"><section class="panel c-stop" id="p-A">
+        <div class="ph"><span class="num">A</span><h2>Unstable? No D-dimer/scores</h2><span class="src">2026 AHA/ACC multisociety PE guideline&nbsp;· ASH 2018 recs 7–8&nbsp;· Activase label</span></div>
+        <div class="callout-stop small"><div class="ico">!</div><div>Arrest → CPR, left uterine displacement. Fundus ≥ umbilicus: prepare resuscitative delivery now; no ROSC → aim birth by 5&nbsp;min <a href="02.html#p-D" class="xlink"><span class="xref inverse c-stop">2&nbsp;· D</span></a>. Suspected PE: lysis may be considered during CPR.</div></div>
+        <dl class="act01">
+          <dt>Unstable</dt><dd><b>Shock, persistent hypotension, severe hypoxemia, syncope</b> → no D-dimer or scores; bedside echo for RV dilation; CT pulmonary angiography (CTPA) once safe.</dd>
+          <dt>Call now</dt><dd><b>FM attending + OB/GYN</b>, <b>PE response team</b> or critical care, OB anesthesia, MFM; manual left uterine displacement if fundus ≥ umbilicus. Higher-level care / handoff <a href="27.html#p-E" class="xlink"><span class="xref c-wf">27&nbsp;· E</span></a> <a href="27.html#p-F" class="xlink"><span class="xref c-wf">27&nbsp;· F</span></a></dd>
+          <dt>Anticoagulate now</dt><dd>IV UFH by weight-based nomogram (reversible; keeps lysis and procedures open).</dd>
+          <dt><span class="nowrap">Life-threatening</span><br>instability</dt><dd>Systemic thrombolysis is suggested in pregnancy (ASH rec 8):<span class="acute-dose">alteplase <span class="dose">100&nbsp;mg IV over 2&nbsp;h</span><span class="tag med-alert">High alert</span></span>
+            <p><b>Stop IV UFH during alteplase</b>; restart when aPTT ≤ 2 × normal. PE dose&nbsp;— not stroke 0.9&nbsp;mg/kg, not tenecteplase.</p>
+            <p>Bleeding risk peaks at and just after birth → catheter-directed therapy, embolectomy or VA-ECMO where available.</p>
+            <p>RV strain alone, stable: no routine lysis (ASH rec 7); normotensive shock or deterioration → urgent PERT/MFM.</p></dd>
+        </dl>
+      </section><p class="rerr"><a class="" href="../report.html#16/A">Report an error in 16 · A</a></p></div></div><div class="rp c-wf" data-t="Stable, pregnant: YEARS" data-id="B"><button class="rsum" type="button" aria-controls="s-B" aria-expanded="false"><b>B</b><span><strong>Stable, pregnant: YEARS</strong><em>Pregnant, stable: DVT signs → CUS first; PE excluded if 0 YEARS + D-dimer &lt; 1,000 or ≥ 1 + &lt; 500 ng/mL FEU</em></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 10l6 6 6-6"></path></svg></button><button class="rshut" type="button" aria-controls="s-B" aria-label="Close B, Stable, pregnant: YEARS"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 14l6-6 6 6"></path></svg></button><div class="rbody" id="s-B"><section class="panel c-wf" id="p-B">
+        <div class="ph"><span class="num">B</span><h2>Stable, pregnant: YEARS</h2><span class="src">Artemis&nbsp;— van der Pol, NEJM 2019&nbsp;· 2026 AHA/ACC (2b)&nbsp;· Righini 2018</span></div>
+        <div class="box ink elig"><b>Validated only in pregnancy</b>, not after ≥ 24&nbsp;h of therapeutic anticoagulation. Postpartum or anticoagulated → image: <a href="#p-D" class="xlink"><span class="xref here">D</span></a>.</div>
+        <div class="flow yflow">
+          <div class="node" data-kind="decision"><span class="lbl">Step 1&nbsp;· Signs of DVT?</span>
+            <div class="s1">
+              <div>Yes → <b>compression ultrasound (CUS) first</b> → <a href="#p-C" class="xlink"><span class="xref here">C</span></a></div>
+              <div class="cus-results"><span class="after">After CUS</span><div><b>Clot → treat, no CTPA</b> → <a href="#p-E" class="xlink"><span class="xref here">E</span></a></div><div>No clot → step 2; DVT signs still count.</div></div>
+            </div>
+          </div>
+          <div class="arrow lab"><span class="rv-soft">No DVT signs, or no clot</span></div>
+          <div class="node"><span class="lbl">Step 2&nbsp;· Count YEARS items + D-dimer</span>
+            <div class="items"><span>① Clinical signs of DVT</span><span>② Hemoptysis</span><span>③ PE the most likely diagnosis</span></div>
+          </div>
+          <div class="stem"></div>
+          <div class="split two rv-stack">
+            <div class="arm"><span class="yn rv-soft">0 items</span><div class="node thr" data-kind="decision"><span class="cond">D-dimer</span><span class="val rv-soft">&lt; 1,000<small>ng/mL FEU?</small></span><div class="exits"><span class="y"><b>Yes</b> → PE excluded</span><span class="n"><b>No</b> → chest imaging → <a href="#p-D" class="xlink"><span class="xref here">D</span></a></span></div></div></div>
+            <div class="arm"><span class="yn rv-soft">≥ 1 item</span><div class="node thr" data-kind="decision"><span class="cond">D-dimer</span><span class="val rv-soft">&lt; 500<small>ng/mL FEU?</small></span><div class="exits"><span class="y"><b>Yes</b> → PE excluded</span><span class="n"><b>No</b> → chest imaging → <a href="#p-D" class="xlink"><span class="xref here">D</span></a></span></div></div></div>
+          </div>
+        </div>
+        <div class="box local small">D-dimer assay <span class="lfv lun" data-local="ddimer_assay" title="Not set: ask lab">Not set: ask lab</span>, FEU or DDU (cutoffs are FEU; DDU ≈ half)&nbsp;· PERT: <span class="lfv lun" data-local="pe_response_team" title="Not set: ask charge RN">Not set: ask charge RN</span></div>
+      </section><p class="rerr"><a class="" href="../report.html#16/B">Report an error in 16 · B</a></p></div></div><div class="rp c-wf" data-t="Leg: compression ultrasound" data-id="C"><button class="rsum" type="button" aria-controls="s-C" aria-expanded="false"><b>C</b><span><strong>Leg: compression ultrasound</strong><em>CUS with iliac imaging first; negative but still suspected: repeat days 3 and 7, or MRV without gadolinium</em></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 10l6 6 6-6"></path></svg></button><button class="rshut" type="button" aria-controls="s-C" aria-label="Close C, Leg: compression ultrasound"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 14l6-6 6 6"></path></svg></button><div class="rbody" id="s-C"><section class="panel c-wf grow" id="p-C">
+        <div class="ph"><span class="num">C</span><h2>Leg: compression ultrasound</h2><span class="src">ASH 2018 rec 31&nbsp;· ACOG PB 196&nbsp;· Chan, CMAJ 2013&nbsp;· Le Gal (EDVIGE), BMJ 2012</span></div>
+        <dl class="act01 cus">
+          <dt>First test</dt><dd><b>Proximal or whole-leg CUS, both with iliac imaging.</b> Pregnancy DVT is mostly left-sided, proximal.</dd>
+          <dt>Iliac clue</dt><dd>Whole-leg swelling, buttock, flank or back pain → <b>iliac Doppler or MRV</b> even with clear femoral veins.</dd>
+          <dt>Positive</dt><dd><b>Treat</b> → <a href="#p-E" class="xlink"><span class="xref here">E</span></a>.</dd>
+          <dt>Negative, still suspected</dt><dd>Serial CUS (days 3 and 7) or MRV, no gadolinium.</dd>
+          <dt>Negative, low suspicion</dt><dd><b>Stop DVT testing only.</b> If evaluating PE, continue its workup.</dd>
+        </dl>
+      </section><p class="rerr"><a class="" href="../report.html#16/C">Report an error in 16 · C</a></p></div></div><div class="rp c-wf" data-t="Chest imaging" data-id="D"><button class="rsum" type="button" aria-controls="s-D" aria-expanded="false"><b>D</b><span><strong>Chest imaging</strong><em>Pregnant: leg symptoms → CUS, else CXR; normal → V/Q or low-dose CTPA, abnormal → CTPA; postpartum: CTPA</em></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 10l6 6 6-6"></path></svg></button><button class="rshut" type="button" aria-controls="s-D" aria-label="Close D, Chest imaging"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 14l6-6 6 6"></path></svg></button><div class="rbody" id="s-D"><aside class="alternative">
+        <div class="alt-h">Companion note&nbsp;· evidence and alternative (not a step in YEARS)</div>
+        <p><b>Artemis:</b> 3-mo VTE after rule-out 0.21%; CTPA avoided in 39% (65% 1st trimester, 32% 3rd).</p>
+        <p><b>Alternative pathway&nbsp;— use instead of YEARS (CT-PE-Pregnancy):</b> revised Geneva low (0–3) or intermediate (4–10) + D-dimer &lt; 500 → excluded; otherwise bilateral CUS: proximal DVT → treat; negative → CTPA. 0% 3-mo VTE (95% CI 0–1.0%).</p>
+        <table class="t gen">
+          <thead><tr><th>History</th><th class="right">Pts</th><th>Current findings</th><th class="right">Pts</th></tr></thead>
+          <tbody>
+            <tr><td>Age &gt; 65</td><td class="num">1</td><td>Hemoptysis</td><td class="num">2</td></tr>
+            <tr><td>Prior DVT or PE</td><td class="num">3</td><td>Unilateral leg pain</td><td class="num">3</td></tr>
+            <tr><td>Surgery (general anesthesia) or leg fracture ≤ 1 mo</td><td class="num">2</td><td>Leg vein tenderness + unilateral edema</td><td class="num">4</td></tr>
+            <tr><td>Active cancer</td><td class="num">2</td><td><span class="pairline">HR 75–94</span><span class="pairline">HR ≥&nbsp;95</span></td><td class="num"><span class="pairline">3</span><span class="pairline">5</span></td></tr>
+          </tbody>
+        </table>
+      </aside><section class="panel c-wf" id="p-D">
+        <div class="ph"><span class="num">D</span><h2>Chest imaging</h2><span class="src">ASH 2018 rec 30&nbsp;· 2026 AHA/ACC (2a)&nbsp;· ACOG PB 196&nbsp;· CO 723</span></div>
+        <div class="flow img2">
+          <div class="node q" data-kind="decision"><b>Pregnant:</b> leg symptoms → CUS first → <a href="#p-C" class="xlink"><span class="xref here">C</span></a>; otherwise <b>chest x-ray</b> first. <b>Postpartum: CTPA.</b></div>
+          <div class="stem"></div>
+          <div class="split two rv-stack">
+            <div class="arm"><span class="yn rv-soft">CXR normal</span><div class="node"><span class="method">V/Q or low-dose CTPA</span></div></div>
+            <div class="arm"><span class="yn rv-soft">CXR abnormal</span><div class="node"><span class="method">CTPA</span></div></div>
+          </div>
+        </div>
+        <div class="imaging-evidence"><b>CXR normal:</b> <b>V/Q</b>, perfusion-only first (ASH prefers) <b>or low-dose CTPA</b> (AHA/ACC 2026, 2a)&nbsp;— use the faster test.</div>
+        <div class="nondx">Nondiagnostic V/Q or CTPA → the other test, or CUS if not done. Negative CUS does not exclude PE.</div>
+        <div class="nondx wait"><b>Waiting for imaging?</b> Start therapeutic LMWH now and continue until PE is excluded, unless bleeding risk forbids (RCOG 37b); birth, neuraxial or lysis near → IV UFH → <a href="#p-E" class="xlink"><span class="xref here">E</span></a>.</div>
+        <ul class="ls small">
+          <li>Fetal dose from either test ≪ <b>50&nbsp;mGy</b>; no anomalies, FGR or loss reported below it (<span class="nowrap">CO 723</span>). Don’t withhold imaging.</li>
+          <li>Iodinated contrast is acceptable in pregnancy; breastfeeding continues (CO 723).</li>
+        </ul>
+      </section><p class="rerr"><a class="" href="../report.html#16/D">Report an error in 16 · D</a></p></div></div><div class="rp c-wf" data-t="Treat" data-id="E"><button class="rsum" type="button" aria-controls="s-E" aria-expanded="false"><b>E</b><span><strong>Treat</strong><em>Enoxaparin 1 mg/kg SUBQ q12h (q24h if CrCl &lt; 30); birth or neuraxial near: IV UFH; pregnancy: no warfarin or DOACs</em></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 10l6 6 6-6"></path></svg></button><button class="rshut" type="button" aria-controls="s-E" aria-label="Close E, Treat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 14l6-6 6 6"></path></svg></button><div class="rbody" id="s-E"><section class="panel c-wf" id="p-E">
+        <div class="ph"><span class="num">E</span><h2>Treat</h2><span class="src">ACOG PB 196 tables&nbsp;· ASH 2018 recs 2, 4, 5, 9&nbsp;· ACCP 2012&nbsp;· Lovenox label</span></div>
+        <div class="pre-rx"><b>Delivery or neuraxial procedure?</b> Check timing and anesthesia review first → <a href="#p-F" class="xlink"><span class="xref here">F</span></a> <a href="20.html#p-C" class="xlink"><span class="xref c-wf">20&nbsp;· C</span></a></div>
+        <table class="t rx">
+          <tbody>
+            <tr><td class="k">LMWH (first line)</td><td><span class="primary"><b>Enoxaparin</b> <span class="dose">1&nbsp;mg/kg SUBQ q12h</span> (actual weight).</span>Alt: dalteparin <span class="dose">200&nbsp;units/kg daily</span> or <span class="dose">100&nbsp;units/kg q12h</span>. Low risk → outpatient OK if FM attending agrees: normal vitals; no severe pain, extensive clot, late gestation or comorbidity; teaching + follow-up arranged.</td></tr>
+            <tr><td class="k">UFH</td><td>Birth, neuraxial or surgery near → <b>IV</b> per nomogram (stop 4–6&nbsp;h before). Otherwise SUBQ: start <span class="dose">10,000&nbsp;units q12h</span>, adjust to aPTT 1.5–2.5 × control at 6&nbsp;h; longer neuraxial hold <a href="20.html#p-C" class="xlink"><span class="xref c-wf">20&nbsp;· C</span></a></td></tr>
+            <tr><td class="k">Renal</td><td>CrCl &lt; 30: enoxaparin <span class="dose">1&nbsp;mg/kg SUBQ q24h</span> or UFH&nbsp;— pharmacy.</td></tr>
+            <tr><td class="k">Anti-Xa</td><td><b>Not routine</b> (ASH rec 5). Check for weight extremes, renal impairment, recurrence on treatment. For q12h dosing, check the peak 4&nbsp;h after a dose; target 0.6–1.0&nbsp;units/mL.</td></tr>
+            <tr><td class="k">Duration</td><td>Continue until <b>both</b> are met: <b>≥ 3 mo total treatment AND ≥ 6&nbsp;wk postpartum</b>.</td></tr>
+          </tbody>
+        </table>
+        <div class="box stop prohibition small"><span class="tag stop">Stop</span> In pregnancy: no warfarin, no DOACs (AHA/ACC 2026: Harm).</div>
+        <div class="box local small">IV UFH nomogram: <span class="lfv lun" data-local="ufh_vte_nomogram" title="Not set: ask pharmacy">Not set: ask pharmacy</span>&nbsp;· enoxaparin syringe rounding: <span class="lfv lun" data-local="enoxaparin_rounding" title="Not set: ask pharmacy">not set</span>&nbsp;· anticoag pharmacy / hematology: <span class="lfv lun" data-local="anticoag_pharmacy_hematology" title="Not set: ask charge RN">Not set: ask charge RN</span></div>
+      </section><p class="rerr"><a class="" href="../report.html#16/E">Report an error in 16 · E</a></p></div></div><div class="rp c-wf" data-t="Delivery &amp; neuraxial" data-id="F"><button class="rsum" type="button" aria-controls="s-F" aria-expanded="false"><b>F</b><span><strong>Delivery &amp; neuraxial</strong><em>Before induction, cesarean, neuraxial: stop therapeutic LMWH ≥ 24 h (≥ 48 h if CrCl &lt; 30), IV UFH 4–6 h + normal aPTT</em></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 10l6 6 6-6"></path></svg></button><button class="rshut" type="button" aria-controls="s-F" aria-label="Close F, Delivery &amp; neuraxial"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 14l6-6 6 6"></path></svg></button><div class="rbody" id="s-F"><section class="panel c-wf" id="p-F">
+        <div class="ph"><span class="num">F</span><h2>Delivery &amp; neuraxial</h2><span class="src">ASH 2018 rec 10&nbsp;· ACOG PB 196&nbsp;· SOAP 2018</span></div>
+        <ul class="ls small">
+          <li><b>Schedule delivery</b>, anticoagulant held first; antenatal anesthesia consult; MFM + hematology.</li>
+          <li><b>Labor, ROM or bleeding → hold the next dose</b>; note last dose time; call FM attending + anesthesia (SOAP).</li>
+          <li>Optional (protocol): UFH before delivery, timed to likely labor; or stop and induce within 24&nbsp;h (PB 196).</li>
+        </ul>
+        <table class="t timing stripe rv-cards"><colgroup><col class="c1"><col class="c2"><col></colgroup>
+          <thead><tr><th>Drug</th><th>Stop before induction, cesarean or neuraxial</th><th>Restart&nbsp;— after hemostasis and anesthesia review</th></tr></thead>
+          <tbody>
+            <tr><td class="k" data-x="0">Therapeutic LMWH</td><td data-x="1" data-l="Stop before induction, cesarean or neuraxial" class="rv-long"><div class="rv-cell"><span class="interval">≥ 24&nbsp;h</span><span class="restart-caveat">CrCl &lt; 30 (q24h dosing): <b>≥ 48&nbsp;h</b></span></div></td><td data-x="2" data-l="Restart&nbsp;— after hemostasis and anesthesia review" class="rv-long"><div class="rv-cell"><span class="restart-condition"><b>Meet all:</b> <span class="interval">≥ 24&nbsp;h</span> after neuraxial puncture</span><span class="restart-condition"><b>and</b> <span class="interval">≥ 4&nbsp;h</span> after catheter removal</span><span class="restart-condition"><b>and</b> <span class="interval">≥ 24&nbsp;h</span> after surgery (48–72&nbsp;h if high bleeding risk)</span></div></td></tr>
+            <tr><td class="k" data-x="0">IV UFH</td><td data-x="1" data-l="Stop before induction, cesarean or neuraxial" class="rv-long"><div class="rv-cell"><span class="interval">4–6&nbsp;h</span> + normal aPTT</div></td><td data-x="2" data-l="Restart&nbsp;— after hemostasis and anesthesia review" class="rv-long"><div class="rv-cell"><span class="restart-condition"><b>Meet both:</b> <span class="interval">≥ 1&nbsp;h</span> after puncture</span><span class="restart-condition"><b>and</b> <span class="interval">≥ 1&nbsp;h</span> after catheter removal</span></div></td></tr>
+          </tbody>
+        </table>
+        <div class="small">Individualize with anesthesia/hematology <a href="06.html#p-C" class="xlink"><span class="xref c-wf">6&nbsp;· C</span></a> <a href="20.html#p-C" class="xlink"><span class="xref c-wf">20&nbsp;· C</span></a></div>
+        <ul class="ls small">
+          <li>Acute VTE near term: IV UFH (stop 4–6&nbsp;h before birth) + hematology; IVC filter only if anticoagulation impossible.</li>
+        </ul>
+      </section><p class="rerr"><a class="" href="../report.html#16/F">Report an error in 16 · F</a></p></div></div><div class="rp c-wf" data-t="Postpartum &amp; breastfeeding" data-id="G"><button class="rsum" type="button" aria-controls="s-G" aria-expanded="false"><b>G</b><span><strong>Postpartum &amp; breastfeeding</strong><em>Breastfeeding: LMWH, UFH, fondaparinux, warfarin compatible; avoid DOACs; progestin-only or nonhormonal contraception</em></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 10l6 6 6-6"></path></svg></button><button class="rshut" type="button" aria-controls="s-G" aria-label="Close G, Postpartum &amp; breastfeeding"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 14l6-6 6 6"></path></svg></button><div class="rbody" id="s-G"><section class="panel c-wf" id="p-G">
+        <div class="ph"><span class="num">G</span><h2>Postpartum &amp; breastfeeding</h2><span class="src">ASH 2018 recs 12–13&nbsp;· LactMed (NLM, 2026)&nbsp;· ACCP 2012</span></div>
+        <ul class="ls small">
+          <li><b>Compatible:</b> LMWH, UFH, fondaparinux, <b>warfarin</b> (INR 2–3; overlap parenteral ≥ 5&nbsp;d + INR ≥ 2 for 24&nbsp;h).</li>
+          <li><b>DOACs: avoid while breastfeeding</b> (ASH strong rec). LactMed: apixaban milk levels high; rivaroxaban, dabigatran low, data limited. Not breastfeeding → DOAC OK.</li>
+          <li>Contraception: progestin-only or nonhormonal; CHC is MEC 3 on therapeutic anticoagulation for acute VTE (MEC 4 early postpartum) <a href="06.html#p-F" class="xlink"><span class="xref c-wf">6&nbsp;· F</span></a></li>
+        </ul>
+      </section><p class="rerr"><a class="" href="../report.html#16/G">Report an error in 16 · G</a></p></div></div><div class="rp c-wf" data-t="Not PE? Think of" data-id="H"><button class="rsum" type="button" aria-controls="s-H" aria-expanded="false"><b>H</b><span><strong>Not PE? Think of</strong><em>ECG, troponin, BNP, CXR, SpO₂ / ABG; echo if hypoxic, hypotensive or RV strain; think PPCM, SCAD, AFE, sepsis</em></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 10l6 6 6-6"></path></svg></button><button class="rshut" type="button" aria-controls="s-H" aria-label="Close H, Not PE? Think of"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 14l6-6 6 6"></path></svg></button><div class="rbody" id="s-H"><section class="panel c-wf grow" id="p-H">
+        <div class="ph"><span class="num">H</span><h2>Not PE? Think of</h2><span class="src">SMFM AFE checklist 2026&nbsp;· ESC HFA PPCM 2010&nbsp;· AHA SCAD statement 2018</span></div>
+        <dl class="kv reas c-wf">
+          <dt>PPCM</dt><dd>Late pregnancy to months postpartum; orthopnea, edema; BNP, echo: LVEF &lt; 45%.</dd>
+          <dt>ACS / SCAD</dt><dd>Chest pain: ECG, troponin; SCAD is the leading cause of pregnancy-associated MI, mostly postpartum.</dd>
+          <dt>AFE</dt><dd>Sudden hypoxia + hypotension or arrest, ± DIC, in labor or ≤&nbsp;30&nbsp;min after placenta → code <a href="02.html#p-D" class="xlink"><span class="xref c-stop">2&nbsp;· D</span></a></dd>
+          <dt>Workup</dt><dd>ECG, troponin, BNP or NT-proBNP, CXR, SpO₂ / ABG, echo if hypoxic, hypotensive or RV strain suspected.</dd>
+          <dt>Others</dt><dd>Pneumonia or aspiration, pulmonary edema of preeclampsia <a href="02.html#p-B" class="xlink"><span class="xref c-htn">2&nbsp;· B</span></a>, sepsis <a href="13.html#p-A" class="xlink"><span class="xref c-inf">13&nbsp;· A</span></a>, asthma, anemia.</dd>
+        </dl>
+      </section><p class="rerr"><a class="" href="../report.html#16/H">Report an error in 16 · H</a></p></div></div><details class="rsrc"><summary>Sources</summary><div><b>Sources:</b> Creager MA et al., 2026 AHA/ACC/ACCP/ACEP/CHEST/SCAI/SHM/SIR/SVM/SVN Guideline for the Evaluation and Management of Acute Pulmonary Embolism in Adults, Circulation 2026;153(12):e977–e1051 (doi 10.1161/CIR.0000000000001415; JACC doi 10.1016/j.jacc.2025.11.005); van der Pol LM et al., Pregnancy-adapted YEARS algorithm (Artemis), N Engl J Med 2019;380:1139–49; Righini M et al., Diagnosis of PE during pregnancy (CT-PE-Pregnancy), Ann Intern Med 2018;169:766–73; Le Gal G et al., revised Geneva score, Ann Intern Med 2006; Bates SM et al., ASH 2018 guidelines: VTE in the context of pregnancy, Blood Adv 2018;2(22):3317–59; ACOG Practice Bulletin 196, Thromboembolism in Pregnancy (2018, reaff. 2025); ACOG CO 723, Imaging during pregnancy and lactation; RCOG GTG 37b (2015) §6.1; Douketis JD et al., ACCP perioperative, Chest 2012 (rec 4.4); Bates SM et al., ACCP 9th ed., Chest 2012;141(2 Suppl):e691S–736S; Chan WS et al., CMAJ 2013;185:E194–200; Le Gal G et al., BMJ 2012;344:e2635; Leffert L et al., SOAP consensus on neuraxial procedures in obstetric patients on anticoagulants, Anesth Analg 2018; SMFM Consult #9, Amniotic fluid embolism (2016); Martinez-King LC et al., SMFM checklist for initial management of amniotic fluid embolism, updated 2026, Pregnancy 2026;2(5):e70364; Sliwa K et al., ESC HFA PPCM position statement, Eur J Heart Fail 2010; Hayes SN et al., AHA SCAD scientific statement, Circulation 2018; FDA labels (Lovenox, Activase); NLM LactMed 2026 (apixaban, rivaroxaban, dabigatran, warfarin, enoxaparin, heparin). Items tagged <b>LOCAL</b> are program policy.</div></details></main><nav class="rfoot"><a id="rprev" aria-label="Previous section"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 14l6-6 6 6"></path></svg></a><a class="now" id="rnow" href="#list"><b></b><span>Sections</span></a><a id="rnext" aria-label="Next section"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 10l6 6 6-6"></path></svg></a></nav><script>(function(){
+var qn=function(t){return (t||'').toLowerCase().replace(/[\u00a0\u202f\u2009]/g,' ').replace(/\u00ad/g,'').replace(/[\u2080-\u2089]/g,function(d){return String.fromCharCode(d.charCodeAt(0)-0x2050)}).replace(/\s+/g,' ').replace(/\b\d{1,2}b? · [a-z](?![a-z0-9])/g,'').trim()};
+function qHash(h){h=(h||'').replace(/^#/,'');var i=h.indexOf('~q='),q=[];if(i>=0){try{q=decodeURIComponent(h.slice(i+3)).split(';').filter(Boolean).map(function(w){return w.split('|')})}catch(e){}h=h.slice(0,i)}return{id:h,q:q}}
+function qLine(root,q){
+  if(!root||!q.length)return null;
+  var num=function(f){return /^\d+!?$|^\?/.test(f[0])},some=q.some(function(f){return !num(f)}),R=q.map(function(f){var N=some&&num(f);var L=f.map(function(w,i){w=w.replace(/^\?/,'');var x=/!$/.test(w);if(x)w=w.slice(0,-1);return{r:new RegExp('(^|[^a-z0-9])'+w.replace(/[.*+?^${}()|[\]\\]/g,'\\</body>')+(x?'(?![a-z0-9])':'')),k:N?0.5:i?0.9:1}});L.num=N;return L}),
+  hit=function(t){var n=0,k=0;R.forEach(function(F){var b=0;F.forEach(function(x){if(x.k>b&&x.r.test(t))b=x.k});if(b){if(!F.num)n++;k+=b}});return[n,k]},
+  shown=function(e){return e.getClientRects().length>0},E=[].slice.call(root.querySelectorAll('*')).filter(function(e){return !e.closest('.src,.ph>.num,.band>.lt,summary,script,style')&&(!e.closest('svg')||e.matches('svg'))}),
+  C=[],best=0;
+  E.forEach(function(e,i){var t=qn(e.dataset&&e.dataset.q||(e.querySelector('br,div,p,td,li,span')?e.innerText:0)||e.textContent);if(!t||t.length>420&&!e.matches('img,svg'))return;var h=hit(t);if(!h[0]||!shown(e))return;C.push({e:e,n:h[0],k:h[1],t:t,i:i});if(h[0]>best)best=h[0]});
+  C=C.filter(function(c){return c.n===best});C=C.filter(function(c){return !C.some(function(d){return d!==c&&c.e!==d.e&&c.e.contains(d.e)})});
+  if(!C.length)return null;
+  var row=function(e){var x=e.closest('tr,li,.st,.rv-row,.rv-card>*,dd,dt,p,.m,.fld,h3,h4');return x&&root.contains(x)&&qn(x.textContent).length<600?x:e};
+  // a drug's own line beats a passing mention: bold name, near the start, with a dose
+  C.forEach(function(c){var r=c.row=row(c.e),t=qn(r.innerText||r.textContent),head=+getComputedStyle(c.e).fontWeight>=650;
+    c.s=c.k+(head?1.2:0)+(hit(t.slice(0,16))[0]?1:hit(t.slice(0,40))[0]?0.4:0)+(/\d\s?(mg|mcg|g|units?|ml|mmol|meq|milliunits)\b/.test(t)?1.2:/\d\s?(h|wk|min|d)\b|[<>≥≤]\s?\d/.test(t)?0.4:0)-(c.e.matches('img,svg')?0.3:0)-c.i/1e4});
+  C.sort(function(a,b){return b.s-a.s});return C[0].row}
+function qMark(e){[].forEach.call(document.querySelectorAll('.rhit'),function(x){x.classList.remove('rhit')});if(e)e.classList.add('rhit')}
+
+var P=[].slice.call(document.querySelectorAll('.rp[data-id]')),now=document.getElementById('rnow'),po=document.getElementById('rposter'),pv=document.getElementById('rprev'),nx=document.getElementById('rnext'),b=now.querySelector('b'),s=now.querySelector('span'),all=document.getElementById('rall'),cur=-2,D=document,root=D.documentElement;
+var body=function(p){return p.querySelector('.rbody')},isOpen=function(p){return p.classList.contains('open')};
+function show(p,on){p.classList.toggle('open',on);p.querySelector('.rsum').setAttribute('aria-expanded',on);if(on)body(p).removeAttribute('hidden');else body(p).setAttribute('hidden','until-found');all.textContent=P.every(isOpen)?'Close all':'Open all'}
+var start=!!D.querySelector('main').dataset.open;P.forEach(function(p){show(p,start);
+  p.querySelector('.rsum').addEventListener('click',function(){show(p,true);history.replaceState(null,'','#p-'+p.dataset.id);var t=p.getBoundingClientRect().top;if(t<60)top_(p);p.querySelector('.rshut').focus({preventScroll:true});at()});
+  p.querySelector('.rshut').addEventListener('click',function(){show(p,false);if(location.hash)history.replaceState(null,'',location.pathname);if(p.getBoundingClientRect().top<60)top_(p);p.querySelector('.rsum').focus({preventScroll:true});at()});
+  body(p).addEventListener('beforematch',function(){show(p,true)})});
+root.classList.add('jr');
+all.addEventListener('click',function(){var on=!P.every(isOpen);P.forEach(function(p){show(p,on)});at()});
+addEventListener('beforeprint',function(){P.forEach(function(p){p._o=isOpen(p);show(p,true)})});addEventListener('afterprint',function(){P.forEach(function(p){show(p,p._o)})});
+function pad(){return parseFloat(getComputedStyle(root).scrollPaddingTop)||60}
+function top_(e){scrollBy(0,e.getBoundingClientRect().top-pad())}
+// #p-B opens section B; #p-B~q=words also goes to the line that has them
+function go(h){var x=qHash(h);if(!x.id||x.id==='list'){return false}var e=D.getElementById(x.id);if(!e)return false;var p=e.closest('.rp[data-id]');if(p)show(p,true);var l=p&&qLine(body(p),x.q);qMark(l||(p&&e.closest('.rp')===p&&/^p-/.test(x.id)?p.querySelector('.band,.ph')||null:e));
+  if(l){var r=l.getBoundingClientRect(),a=p.getBoundingClientRect().top;if(r.bottom-a<innerHeight-pad()-70)top_(p);else scrollBy(0,r.top-Math.max(pad()+16,innerHeight*.22))}else top_(p&&/^p-/.test(x.id)&&e.getBoundingClientRect().top-p.getBoundingClientRect().top<90?p:e);at();return true}
+function set(i){if(i===cur)return;cur=i;var p=P[i];po.hash=p?'p-'+p.dataset.id:'poster';b.textContent=p&&/^[A-Z]$/.test(p.dataset.id)?p.dataset.id:'';s.textContent=p?p.dataset.t:'Sections';[[pv,i-1],[nx,i+1]].forEach(function(x){var q=P[x[1]];if(x[1]===-1&&i===0){x[0].href='#list';x[0].removeAttribute('aria-disabled')}else if(q){x[0].href='#p-'+q.dataset.id;x[0].removeAttribute('aria-disabled')}else{x[0].removeAttribute('href');x[0].setAttribute('aria-disabled','true')}})}
+function at(){var i=-1;for(var k=0;k<P.length;k++)if(isOpen(P[k])&&P[k].getBoundingClientRect().top<=140)i=k;if(i>=0&&P[i].getBoundingClientRect().bottom<60)i=-1;set(i)}
+var q=0;addEventListener('scroll',function(){if(!q)q=requestAnimationFrame(function(){q=0;at()})},{passive:true});at();
+[pv,nx].forEach(function(a){a.addEventListener('click',function(e){var h=a.getAttribute('href');if(!h||h==='#list')return;e.preventDefault();if(P[cur])show(P[cur],false);history.replaceState(null,'',h);go(h)})});
+addEventListener('hashchange',function(){go(location.hash)});
+D.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a||a===pv||a===nx)return;var h=a.getAttribute('href');if(h==='#list'){e.preventDefault();history.replaceState(null,'',location.pathname);scrollTo(0,0);return}if(h===location.hash){e.preventDefault();go(h)}});
+// links to another sheet remember the tapped link and its height on screen (pixels alone drift when the font loads); the back control there returns to it.
+// The gestational-age pick on 01 survives that round trip only: opened afresh, 01 starts at All (next patient).
+var S=sessionStorage,here=location.pathname,get=function(k){try{return JSON.parse(S.getItem(k))}catch(e){return null}},put=function(k,v){try{S.setItem(k,JSON.stringify(v))}catch(e){}},st=get('rv-stack')||[],y=get('rv-y'),bk=D.getElementById('rback'),opened=function(){return P.filter(isOpen).map(function(p){return p.dataset.id})},reopen=function(o){P.forEach(function(p){if(o&&o.indexOf(p.dataset.id)>=0)show(p,true)})};
+if(st.length&&st[st.length-1].p===here){st.pop();put('rv-stack',st)}
+var pk=D.querySelectorAll('.gapick input'),g=get('rv-ga');if(pk.length&&!(y&&y.p===here))put('rv-ga',null);
+// a new pick hides rows: the row being read stays where it is on the screen (focusing the hidden radio would scroll away from it)
+var B=[].slice.call(D.querySelectorAll('.rp,.gr,.gl')),T=[],snap=function(){T=B.map(function(e){return e.getClientRects().length?e.getBoundingClientRect().top:null})},hold=function(){var k=-1,d=1e9;B.forEach(function(e,i){if(T[i]!=null&&e.getClientRects().length&&Math.abs(T[i]-130)<d){d=Math.abs(T[i]-130);k=i}});if(k>=0&&scrollY>200)scrollBy(0,B[k].getBoundingClientRect().top-T[k])};
+pk.forEach(function(r){if(g===r.id&&y&&y.p===here)r.checked=true;var l=D.querySelector('label[for='+r.id+']');l.addEventListener('click',function(e){e.preventDefault();if(r.checked)return;snap();r.checked=true;r.focus({preventScroll:true});hold();put('rv-ga',r.id)});r.addEventListener('keydown',snap);r.addEventListener('change',function(){hold();put('rv-ga',r.id)})});
+var moved=0;['touchstart','wheel','keydown'].forEach(function(n){addEventListener(n,function(){moved=1},{once:true,passive:true})});
+var settle=function(f){f();if(D.fonts)D.fonts.ready.then(function(){requestAnimationFrame(function(){if(!moved)f()})})},nav=(performance.getEntriesByType('navigation')[0]||{}).type,was=get('rv-was:'+here);
+if(y&&y.p===here&&!location.hash){reopen(y.o);var L=D.querySelectorAll('main a[href]')[y.i];scrollTo(0,y.y);settle(function(){if(L)scrollBy(0,L.getBoundingClientRect().top-y.t);else scrollTo(0,y.y);at()})}
+else if(nav==='back_forward'&&was){reopen(was.o);settle(function(){scrollTo(0,was.y);at()})}
+else if(location.hash)settle(function(){go(location.hash)});
+put('rv-y',null);addEventListener('pagehide',function(){put('rv-was:'+here,{o:opened(),y:scrollY})});
+var top=st[st.length-1];var hq=null;try{hq=S.getItem('rv-q')}catch(e){}if(hq)bk.href='../index.html'+hq;
+if(top&&top.to===here){bk.querySelector('span').textContent=top.n;bk.setAttribute('aria-label','Back to '+(/^\d/.test(top.n)?'sheet ':'')+top.n);bk.onclick=function(e){e.preventDefault();put('rv-y',{p:top.p,y:top.y,i:top.i,t:top.t,o:top.o});location.href=top.p}}
+D.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('main a[href]');if(!a||a.origin!==location.origin||a.pathname===here||!/\/read\//.test(a.pathname))return;st.push({p:here,to:a.pathname,y:scrollY,o:opened(),i:[].indexOf.call(D.querySelectorAll('main a[href]'),a),t:a.getBoundingClientRect().top,n:D.querySelector('.rbar .here b').textContent});put('rv-stack',st.slice(-20))});
+if('serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('../sw.js').catch(function(){});})();</script></body></html>

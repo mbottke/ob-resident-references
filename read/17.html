@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en"><head><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta charset="utf-8"><title>17 Maternal syphilis → newborn</title>
+<link rel="stylesheet" href="../src/css/system.css">
+<style>
+  /* desk card 17 FRONT · clinical text >= 10 pt printed (CSS pt × --k unless written calc(X / var(--k))) */
+  .sheet { --accent: var(--inf); --fb: calc(10pt / var(--k)); --gap: 0.13in;
+    padding: calc(0.38in / var(--k)) calc(0.5in / var(--k)) calc(0.28in / var(--k)); }
+  .masthead .sub .start { font-weight: 800; color: var(--ink); }
+  /* front/back identity: turn-over tab at the end of the legend row, clear of the footer QR */
+  .foot .legend > .turn { position: static; margin-left: auto; flex: 0 1 auto; max-width: 100%; white-space: normal; padding: calc(3pt / var(--k)) calc(8pt / var(--k)); background: var(--ink-fill); color: #fff;
+    font: 600 calc(10pt / var(--k))/1.1 "Inter"; border-radius: 2pt; }
+  .foot .turn b { color: #fff; font-weight: 800; }
+  .panel { gap: 0.05in; padding-top: 0.07in; }
+  /* one-line panel header: number · title · source on the same baseline */
+  .ph.inl { grid-template-columns: auto auto minmax(0, 1fr); }
+  .ph.inl .num { grid-row: auto; }
+  .ph.inl .src { grid-column: 3; align-self: baseline; }
+  .ph .start-badge { display: inline-block; vertical-align: .15em; margin-right: 6pt; font: 800 calc(10pt / var(--k))/1 "Inter"; color: #fff; background: var(--ink); padding: calc(3pt / var(--k)) calc(6pt / var(--k)); border-radius: 999px; }
+  .foot { padding-top: 0.06in; font-size: calc(7pt / var(--k)); }
+  .small { font-size: var(--fb); line-height: 1.24; }
+  .stopline { font-weight: 800; color: var(--stop); }
+
+  /* 01 · intake band: what to send before choosing a scenario */
+  .intake { display: grid; grid-template-columns: 0.95fr 1.25fr 1.6fr; gap: 0 calc(12pt / var(--k)); font-size: var(--fb); line-height: 1.24; }
+  .intake > div { border-top: 2pt solid var(--ink); padding-top: 3pt; min-width: 0; }
+  .intake h3 { font: 800 calc(10pt / var(--k))/1.1 "Inter"; color: var(--ink); border: 0; margin: 0 0 2pt; padding: 0; }
+  .intake p + p { margin-top: 2pt; }
+  /* urgent entry route to Scenario 1, in the matrix's free top-row space */
+  .mx .inrow { display: grid; grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.25fr); gap: 0 calc(14pt / var(--k)); align-items: start; }
+  .mx .route { border-left: calc(4pt / var(--k)) solid var(--stop); padding: 2pt 0 2pt 7pt; background: var(--t-stop); padding-right: 6pt; }
+  .mx .route-action b.now { color: var(--stop); }
+  .mx .route-other { display: block; margin-top: 2pt; color: var(--ink-2); }
+
+  /* 02 · four-scenario matrix: white body, one structural accent */
+  .mx { display: grid; grid-template-columns: max-content 1.1fr 1.66fr 1.06fr 0.94fr; column-gap: 5pt; font-size: var(--fb); line-height: 1.22; }
+  .mx > .rl { font: 800 var(--fb)/1.2 "Inter"; color: var(--ink); background: var(--t-ink); padding: 3.5pt 3pt 3.5pt 5pt; border-top: 0.75pt solid var(--rule); }
+  .mx > .rl { white-space: nowrap; }
+  .mx > .rl.top { border-top: none; background: none; }
+  .mx > .c { padding: 3.5pt 7pt 4pt; background: var(--paper); border-top: 0.75pt solid var(--rule); border-left: 1pt solid var(--ink); }
+  .mx > .hd { border-top: none; padding: 4pt 7pt 4pt; background: #fff; }
+  .mx > .hd b { display: flex; align-items: baseline; gap: 6pt; font: 800 calc(12pt / var(--k))/1.1 "Inter"; color: var(--ink); margin-bottom: 2pt; }
+  .mx > .hd b i { font-style: normal; color: #fff; background: var(--ink-fill); padding: 2pt 5pt 1.5pt; border-radius: 2pt; font-variant-numeric: tabular-nums; }
+  .mx > .hd span { font: 600 var(--fb)/1.2 "Inter"; color: var(--ink-2); }
+  .mx .span3 { grid-column: span 3; }
+  .mx .span2 { grid-column: span 2; }
+  .mx > .treatment { border-top: 2pt solid var(--ink); background: var(--paper); }
+  .mx > .rl.treatment { background: var(--t-ink); color: var(--ink); }
+  .mx .tx { display: block; font: 800 calc(11.5pt / var(--k))/1.2 "Inter"; color: var(--ink); }
+  .mx .or { font: 800 calc(10pt / var(--k))/1 "Inter"; color: var(--ink); display: block; margin: 4pt 0 2pt; }
+  .mx .xref { font-size: calc(10pt / var(--k)); }
+  .mx .c ul.ls { gap: 1.5pt; }
+  .mx .c ul.ls > li { padding-left: 10pt; }
+  .mx .c ul.ls > li::before { width: 4pt; height: 4pt; top: .5em; }
+  .mx .tx-option { display: block; }
+  .mx .tx-option + .tx-option { margin-top: 2pt; }
+  .mx .or.in { display: inline; margin: 0 2pt 0 0; }
+  .mx .tx.in { display: inline; }
+  .mx .s2-gate { margin-top: 4pt; padding: 3pt 6pt 4pt 7pt; border-left: 2.5pt solid var(--ink); background: #fff; }
+  .mx .s2-gate b { font-weight: 800; }
+  .mx .s2x { display: grid; grid-template-columns: minmax(0, 1fr); gap: 3pt; margin-top: 3pt; }
+  .mx .s2-ex { padding-top: 3pt; border-top: 0.75pt solid var(--ink); color: var(--ink-2); }
+  .mx .s2-ex b { color: var(--ink); }
+  .mx .both { display: block; margin-top: 1pt; }
+  .mx .both b.op { color: var(--ink); font-weight: 800; }
+  .mx .opt { color: var(--ink-2); }
+  .mx .opt b { color: var(--ink); }
+
+  /* bottom: 03 regimens · 04 follow-up */
+  .bot { display: grid; grid-template-columns: 0.92fr 1fr; gap: var(--gap); flex: 1; min-height: 0; }
+  .bot > .panel { min-height: 0; overflow: visible; }
+  .rg3 { display: grid; grid-template-columns: 1.4fr 0.8fr 0.9fr; gap: 0 calc(10pt / var(--k)); font-size: var(--fb); line-height: 1.24; }
+  .rg3 > div { border-top: 2pt solid var(--ink); padding-top: 3pt; min-width: 0; }
+  .rg3 .nm { display: block; font-weight: 800; }
+  .rg3 .nm small { font-weight: 400; color: var(--ink-3); font-size: var(--fb); }
+  .rg3 .dose { display: block; font-size: 1.1em; font-weight: 800; white-space: nowrap; margin: 1pt 0; }
+  .rg3 .ln { display: block; }
+  .rg3 .ln b { white-space: nowrap; }
+  .rgfoot { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: calc(10pt / var(--k)); align-items: stretch; font-size: var(--fb); line-height: 1.24; }
+  .wt { border-collapse: collapse; font-size: var(--fb); }
+  .wt td, .wt th { padding: 1.5pt 4pt; border-bottom: 0.75pt solid var(--rule); text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .wt th { font: 800 calc(10pt / var(--k))/1.1 "Inter"; color: var(--ink-3); text-align: left; padding-left: 0; }
+  .wt tr:last-child > * { border-bottom: none; }
+  .wt td.u { font-weight: 700; }
+  /* benzathine volume row: dose in mL, so a whole syringe is never given */
+  .wt tr.ml > * { border-top: 1.4pt solid var(--ink-3); }
+  .wt tr.ml th { color: var(--ink); }
+  .bot .box.stop .ln { display: block; margin-top: 2pt; }
+  .rg3 .nm small.blk { display: block; }
+  .bot .box.stop { padding: 4pt 8pt 5pt; }
+  table.fu td { font-size: var(--fb); line-height: 1.22; padding: 3.5pt 5pt; }
+  table.fu td.k { white-space: normal; width: 1%; font-weight: 700; }
+  table.fu td.k .nowrap { white-space: nowrap; }
+  table.fu tr:not(.sep) td.k { white-space: nowrap; }
+  table.fu td.k { padding-right: 12pt; }
+  table.fu .when { font-weight: 800; color: var(--ink); white-space: nowrap; }
+  table.fu tr.sep > td { border-top: 1.4pt solid var(--ink-3); }
+</style><link rel="stylesheet" href="../src/css/reading.css"><script>document.documentElement.className='js'</script></head>
+<body class="reading" style="--rc: #56651B;"><nav class="rbar"><a href="../index.html" id="rback" aria-label="All sheets"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5l-7 7 7 7"></path></svg><span>All</span></a><a class="here" href="#list"><b>17</b><span>Maternal syphilis → newborn</span></a><a href="../index.html#find" aria-label="Search all sheets"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"></circle><path d="M15 15l5 5"></path></svg></a><a href="../call.html" aria-label="Who to call"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h3.2l1.6 4.2-2 1.6a12 12 0 0 0 5.9 5.9l1.6-2 4.2 1.6V18a2.5 2.5 0 0 1-2.7 2.5A15.8 15.8 0 0 1 3.5 6.2 2.5 2.5 0 0 1 6 3.5z"></path></svg></a><a id="rposter" href="../src/posters/17-syphilis-newborn.html#poster">Poster</a></nav><main class="sheet  c-inf" style="--rc: #56651B;"><header class="rhead"><p class="rk">Nursery · L&amp;D · desk card 17 · front</p><h1><b>17</b>Maternal syphilis → newborn</h1><div class="rsub"><span class="start">Start: delivery titers, infant exam, maternal treatment history</span>, then the scenario. Mother reactive in pregnancy and at delivery; neonates &lt; 30&nbsp;d. Maternal staging <a href="08.html#p-B" class="xlink"><span class="xref c-inf">8&nbsp;· B</span></a></div><p class="rsee">See also<a href="08.html">8 Infections</a><a href="05.html">5 Newborn</a><a href="18.html">18 Nursery card</a></p></header><p class="rall" id="list"><button class="" type="button" id="rall">Open all</button></p><div class="rp c-inf" data-t="Send at birth" data-id="A"><button class="rsum" type="button" aria-controls="s-A" aria-expanded="false"><b>A</b><span><strong>Send at birth</strong><em>Quantitative RPR/VDRL on infant serum, not cord blood, plus mother’s at delivery, same test; no infant treponemal test</em></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 10l6 6 6-6"></path></svg></button><button class="rshut" type="button" aria-controls="s-A" aria-label="Close A, Send at birth"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 14l6-6 6 6"></path></svg></button><div class="rbody" id="s-A"><section class="panel c-inf" id="p-A">
+    <div class="ph inl"><span class="num">A</span><h2><span class="start-badge">Start here</span>Send at birth</h2><span class="src">CDC STI Guidelines 2021&nbsp;· Congenital syphilis&nbsp;· collect these before choosing a scenario in B</span></div>
+    <div class="intake rv-stack">
+      <div><h3>Mother</h3>
+        <p><b>Quantitative RPR or VDRL at delivery</b>&nbsp;— same test as the infant’s, ideally same lab.</p>
+        <p>No mother or baby leaves without maternal serology documented in pregnancy.</p></div>
+      <div><h3>Infant</h3>
+        <p><b>Quantitative nontreponemal test on infant serum.</b> <span class="stopline">Not cord blood:</span> maternal blood can give a false positive; Wharton’s jelly, a false negative.</p>
+        <p><b>No treponemal test on the infant</b> (maternal IgG persists &gt; 15 mo)&nbsp;· no IgM tests. <b>HIV test</b> for every at-risk neonate.</p></div>
+      <div><h3>Exam&nbsp;· pathology</h3>
+        <p><b>Exam:</b> hydrops&nbsp;· direct hyperbilirubinemia (direct &gt; 2&nbsp;mg/dL or &gt; 20% of total) or cholestasis&nbsp;· hepatosplenomegaly&nbsp;· rhinitis&nbsp;· rash&nbsp;· pseudoparalysis of a limb.</p>
+        <p><b>Placenta / cord to pathology:</b> <i>T. pallidum</i> IHC (not silver stain) or CLIA-validated PCR. Lesion or nasal discharge: darkfield or PCR. Stillbirth: skeletal survey.</p></div>
+    </div>
+  </section><p class="rerr"><a class="" href="../report.html#17/A">Report an error in 17 · A</a></p></div></div><div class="rp c-inf" data-t="Four scenarios" data-id="B"><button class="rsum" type="button" aria-controls="s-B" aria-expanded="false"><b>B</b><span><strong>Four scenarios</strong><em>Infant titer ≥ 4× mother’s, exam findings or + lesion/tissue test: 10 d IV penicillin G regardless of maternal treatment</em></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 10l6 6 6-6"></path></svg></button><button class="rshut" type="button" aria-controls="s-B" aria-label="Close B, Four scenarios"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 14l6-6 6 6"></path></svg></button><div class="rbody" id="s-B"><section class="panel c-inf" style="margin-top: var(--gap)" id="p-B">
+      <div class="ph inl"><span class="num">B</span><h2>Four scenarios</h2><span class="src">CDC 2021 Scenarios 1–4&nbsp;· infant RPR/VDRL titer vs mother’s at delivery, same test&nbsp;· <b>fourfold = 2 dilutions</b>; 1 dilution is test variability; infant titer &lt; 4× mother’s: congenital syphilis is still possible</span></div>
+      <div class="rv-by mx"><div class="rv-card"><div class="c hd s1"><b><i>1</i>Proven or highly probable</b><span>maternal treatment doesn’t matter</span></div><div class="rv-row"><div class="rv-lab">Infant</div><div class="rv-val  "><b>Any one:</b> exam consistent with congenital syphilis&nbsp;· infant titer <b>≥ 4× mother’s</b> (1:2 → ≥ 1:8; 1:8 → ≥ 1:32)&nbsp;· positive lesion / nasal darkfield, tissue IHC or CLIA‑validated PCR</div></div><div class="rv-row"><div class="rv-lab">Mother</div><div class="rv-val  ">Treat the infant regardless of maternal treatment history</div></div><div class="rv-row"><div class="rv-lab">Evaluate</div><div class="rv-val  "><b>CSF</b> VDRL, cells, protein&nbsp;· <b>CBC</b>, diff, platelets&nbsp;· <b>long-bone films</b>&nbsp;· as indicated: CXR, LFTs, neuroimaging, eye exam, ABR</div></div><div class="rv-row"><div class="rv-lab">Treat</div><div class="rv-val   treatment"><span class="tx">10&nbsp;d aqueous penicillin G IV</span>or procaine IM if obtainable <a href="#p-C" class="xlink"><span class="xref here">C</span></a></div></div></div><div class="rv-card"><div class="c hd s2"><b><i>2</i>Possible</b><span>mother not adequately treated</span></div><div class="rv-row"><div class="rv-lab">Infant</div><div class="rv-val inrow rv-stack"><div><b>Normal exam and infant titer &lt; 4× mother’s</b> (e.g., mother 1:8 → infant ≤ 1:16)&nbsp;— then classify by the mother ↓</div>
+          <div class="route"><span class="route-action"><b class="now">Exception&nbsp;· don’t wait:</b> <b>maternal rapid treponemal + at delivery</b>, late or no prenatal care → send maternal lab RPR + treponemal test, but <b class="now">evaluate and treat 10&nbsp;d as Scenario 1</b>; specialist consult.</span><span class="route-other">Other maternal discordant patterns <a href="17b.html#p-A" class="xlink"><span class="xref c-inf">17b&nbsp;· A</span></a></span></div></div></div><div class="rv-row"><div class="rv-lab">Mother</div><div class="rv-val  "><b>Any one:</b>
+          <ul class="ls"><li>No, inadequate or undocumented treatment</li><li>Erythromycin or any non-penicillin G regimen (= untreated)</li><li>Correct regimen started <b>&lt; 30&nbsp;d</b> before delivery</li><li><b>Reinfection / relapse concern</b> (maternal titer ≥ 4× rise) or partner recently diagnosed</li></ul></div></div><div class="rv-row"><div class="rv-lab">Evaluate</div><div class="rv-val  "><b>CSF</b> VDRL, cells, protein&nbsp;· <b>CBC</b>, diff, platelets&nbsp;· <b>long-bone films</b>. <span class="opt"><b>Evaluation optional with 10-d treatment</b>; LP still useful.</span> CSF needs a clean tap; neonatal reference values <a href="17b.html#p-D" class="xlink"><span class="xref c-inf">17b&nbsp;· D</span></a></div></div><div class="rv-row"><div class="rv-lab">Treat</div><div class="rv-val   treatment"><span class="tx-option"><span class="tx in">10&nbsp;d IV or IM</span> <a href="#p-C" class="xlink"><span class="xref here">C</span></a></span><span class="tx-option"><span class="or in">or</span> <span class="tx in">Benzathine × 1</span> only if CSF, CBC and films all normal <b>and</b> follow-up certain</span>
+          <div class="s2-gate"><b>10&nbsp;d if:</b> any part of the evaluation abnormal or not done&nbsp;· bloody CSF&nbsp;· follow-up uncertain</div>
+          <div class="s2x"><div class="s2-ex"><b>Infant RPR/VDRL nonreactive</b> and maternal risk of untreated syphilis low → benzathine × 1 without evaluation may be considered.</div>
+          <div class="s2-ex"><b>Untreated early maternal syphilis</b> → consider 10&nbsp;d even if all normal.</div></div></div></div></div><div class="rv-card"><div class="c hd s3"><b><i>3</i>Less likely</b><span>adequate treatment in pregnancy</span></div><div class="rv-row"><div class="rv-lab">Infant</div><div class="rv-val inrow rv-stack"><div><b>Normal exam and infant titer &lt; 4× mother’s</b> (e.g., mother 1:8 → infant ≤ 1:16)&nbsp;— then classify by the mother ↓</div>
+          <div class="route"><span class="route-action"><b class="now">Exception&nbsp;· don’t wait:</b> <b>maternal rapid treponemal + at delivery</b>, late or no prenatal care → send maternal lab RPR + treponemal test, but <b class="now">evaluate and treat 10&nbsp;d as Scenario 1</b>; specialist consult.</span><span class="route-other">Other maternal discordant patterns <a href="17b.html#p-A" class="xlink"><span class="xref c-inf">17b&nbsp;· A</span></a></span></div></div></div><div class="rv-row"><div class="rv-lab">Mother</div><div class="rv-val  "><b>Both:</b>
+          <ul class="ls"><li>Treated in pregnancy, regimen right for stage, started <b>≥ 30&nbsp;d</b> before delivery</li><li>No evidence of reinfection or relapse</li></ul></div></div><div class="rv-row"><div class="rv-lab">Evaluate</div><div class="rv-val  ">No evaluation</div></div><div class="rv-row"><div class="rv-lab">Treat</div><div class="rv-val   treatment"><span class="tx">Benzathine penicillin G <span class="nowrap">50,000&nbsp;units/kg IM × 1</span></span><span class="or">or</span><b>No treatment only if BOTH apply:</b><span class="both"><b class="op">1</b> Follow-up certain: infant titers q2–3 mo × 6 mo</span><span class="both"><b class="op">AND 2</b> Maternal titer <i>either</i> fell ≥ 4× after early-syphilis treatment <b class="op">OR</b> stayed low (VDRL &lt; 1:2, RPR &lt; 1:4) in latent syphilis</span></div></div></div><div class="rv-card"><div class="c hd s4"><b><i>4</i>Unlikely</b><span>adequate treatment before pregnancy</span></div><div class="rv-row"><div class="rv-lab">Infant</div><div class="rv-val inrow rv-stack"><div><b>Normal exam and infant titer &lt; 4× mother’s</b> (e.g., mother 1:8 → infant ≤ 1:16)&nbsp;— then classify by the mother ↓</div>
+          <div class="route"><span class="route-action"><b class="now">Exception&nbsp;· don’t wait:</b> <b>maternal rapid treponemal + at delivery</b>, late or no prenatal care → send maternal lab RPR + treponemal test, but <b class="now">evaluate and treat 10&nbsp;d as Scenario 1</b>; specialist consult.</span><span class="route-other">Other maternal discordant patterns <a href="17b.html#p-A" class="xlink"><span class="xref c-inf">17b&nbsp;· A</span></a></span></div></div></div><div class="rv-row"><div class="rv-lab">Mother</div><div class="rv-val  "><b>Both:</b>
+          <ul class="ls"><li>Adequately treated <b>before</b> pregnancy</li><li>Titer low and stable (serofast) before, during and at delivery: VDRL ≤ 1:2 or RPR ≤ 1:4</li></ul></div></div><div class="rv-row"><div class="rv-lab">Evaluate</div><div class="rv-val  ">No evaluation</div></div><div class="rv-row"><div class="rv-lab">Treat</div><div class="rv-val   treatment"><span class="tx">None required</span>Follow titers to nonreactive. Benzathine × 1 may be considered if the infant’s RPR/VDRL is reactive and follow-up uncertain.</div></div></div></div>
+    </section><p class="rerr"><a class="" href="../report.html#17/B">Report an error in 17 · B</a></p></div></div><div class="rp c-inf" data-t="Penicillin G regimens" data-id="C"><button class="rsum" type="button" aria-controls="s-C" aria-expanded="false"><b>C</b><span><strong>Penicillin G regimens</strong><em>Aqueous penicillin G 50,000 units/kg IV q12h through day 7 of life, then q8h to complete 10 d; benzathine IM only</em></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 10l6 6 6-6"></path></svg></button><button class="rshut" type="button" aria-controls="s-C" aria-label="Close C, Penicillin G regimens"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 14l6-6 6 6"></path></svg></button><div class="rbody" id="s-C"><section class="panel c-inf" id="p-C">
+      <div class="ph inl"><span class="num">C</span><h2>Penicillin G regimens</h2><span class="src">CDC 2021&nbsp;· per kg, &lt; 30&nbsp;d&nbsp;· allergy, shortage, peds ID <a href="17b.html#p-B" class="xlink"><span class="xref c-wf">17b&nbsp;· B</span></a></span></div>
+      <div class="rg3 rv-stack">
+        <div><span class="nm">Aqueous crystalline penicillin G <small>preferred&nbsp;· 10&nbsp;d</small></span><span class="dose rv-soft">50,000&nbsp;units/kg IV</span><span class="ln"><b>q12h</b> through day 7 of life, then <b>q8h</b> to complete 10&nbsp;d&nbsp;— interval by age, not day of therapy</span></div>
+        <div><span class="nm">Procaine penicillin G <small>discontinued in US</small></span><span class="dose rv-soft">50,000&nbsp;units/kg IM</span><span class="ln"><b>once daily × 10&nbsp;d</b></span></div>
+        <div><span class="nm">Benzathine penicillin G <small class="blk">Bicillin L‑A&nbsp;· <b class="stopline">never C‑R</b></small></span><span class="dose rv-soft">50,000&nbsp;units/kg IM × 1</span><span class="ln stopline">IM only&nbsp;— never IV</span></div>
+      </div>
+      <div class="rgfoot rv-stack">
+        <table class="wt">
+          <tbody><tr><th>Weight (kg)</th><td>2.5</td><td>3</td><td>3.5</td><td>4</td></tr><tr><th>Units / dose</th><td class="u">125,000</td><td class="u">150,000</td><td class="u">175,000</td><td class="u">200,000</td></tr></tbody>
+        </table>
+        <div class="box stop small"><b>1‑mL Bicillin L‑A syringe = 600,000&nbsp;units = 4× a 3‑kg dose</b>&nbsp;— pharmacy prepares the weight‑based dose.<span class="ln"><b>≥ 24&nbsp;h of therapy missed → restart the course.</b> Ampicillin for sepsis doesn’t count.</span></div>
+      </div>
+    </section><p class="rerr"><a class="" href="../report.html#17/C">Report an error in 17 · C</a></p></div></div><div class="rp c-inf" data-t="Follow-up titers" data-id="D"><button class="rsum" type="button" aria-controls="s-D" aria-expanded="false"><b>D</b><span><strong>Follow-up titers</strong><em>RPR/VDRL q2–3 mo until nonreactive; untreated and still reactive at 6 mo: treat; never follow with treponemal tests</em></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 10l6 6 6-6"></path></svg></button><button class="rshut" type="button" aria-controls="s-D" aria-label="Close D, Follow-up titers"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 14l6-6 6 6"></path></svg></button><div class="rbody" id="s-D"><section class="panel c-inf" id="p-D">
+      <div class="ph inl"><span class="num">D</span><h2>Follow-up titers</h2><span class="src">CDC 2021&nbsp;· every titer here is RPR / VDRL, same test</span></div>
+      <table class="t fu">
+        <tbody>
+          <tr><td class="k">Infant reactive</td><td><span class="when">q2–3 mo:</span> exam + titer until nonreactive</td></tr>
+          <tr><td class="k">Not treated (S3, S4)</td><td>Falling by <span class="when">3 mo</span>, nonreactive by <span class="when">6 mo</span> = passive antibody. Still reactive at 6 mo → likely infected: <b>treat</b></td></tr>
+          <tr><td class="k">Treated</td><td><span class="when">6–12 mo:</span> still reactive → CSF evaluation, expert consult; may need a 2nd 10-d course</td></tr>
+          <tr><td class="k">Abnormal first CSF</td><td><span class="when">6–12 mo:</span> titers persist after penicillin G → repeat LP. Nonpenicillin regimen: repeat CSF (peds ID).</td></tr>
+          <tr class="sep"><td class="k"><span class="nowrap">Infant nonreactive,</span> <span class="nowrap">mother reactive</span></td><td><span class="when">3 mo:</span> repeat infant RPR/VDRL (incubating infection)</td></tr>
+        </tbody>
+      </table>
+      <div class="small"><b>Never follow with treponemal tests.</b> Hand-off: scenario, treatment, titer dates.</div>
+    </section><p class="rerr"><a class="" href="../report.html#17/D">Report an error in 17 · D</a></p></div></div><details class="rsrc"><summary>Sources</summary><div><b>Sources:</b> Workowski KA et al. CDC STI Treatment Guidelines 2021, MMWR Recomm Rep 2021;70(RR-4)&nbsp;— Congenital Syphilis (scenarios, reverse-sequence situations, follow-up, special considerations) and Syphilis During Pregnancy; AAP Congenital Syphilis Evaluation and Treatment Guide (2025; ≥ 24&nbsp;h rule) and Red Book 2024 Fig 3.18 (reinfection / partner); Papp JR et al. MMWR Recomm Rep 2024;73(RR-1) (placenta / cord IHC); Bicillin L-A label (DailyMed 2026); MedlinePlus, penicillin G procaine (2026). Maternal regimens: 8&nbsp;· B. <b>LOCAL</b> = program policy.</div></details></main><nav class="rfoot"><a id="rprev" aria-label="Previous section"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 14l6-6 6 6"></path></svg></a><a class="now" id="rnow" href="#list"><b></b><span>Sections</span></a><a id="rnext" aria-label="Next section"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 10l6 6 6-6"></path></svg></a></nav><script>(function(){
+var qn=function(t){return (t||'').toLowerCase().replace(/[\u00a0\u202f\u2009]/g,' ').replace(/\u00ad/g,'').replace(/[\u2080-\u2089]/g,function(d){return String.fromCharCode(d.charCodeAt(0)-0x2050)}).replace(/\s+/g,' ').replace(/\b\d{1,2}b? · [a-z](?![a-z0-9])/g,'').trim()};
+function qHash(h){h=(h||'').replace(/^#/,'');var i=h.indexOf('~q='),q=[];if(i>=0){try{q=decodeURIComponent(h.slice(i+3)).split(';').filter(Boolean).map(function(w){return w.split('|')})}catch(e){}h=h.slice(0,i)}return{id:h,q:q}}
+function qLine(root,q){
+  if(!root||!q.length)return null;
+  var num=function(f){return /^\d+!?$|^\?/.test(f[0])},some=q.some(function(f){return !num(f)}),R=q.map(function(f){var N=some&&num(f);var L=f.map(function(w,i){w=w.replace(/^\?/,'');var x=/!$/.test(w);if(x)w=w.slice(0,-1);return{r:new RegExp('(^|[^a-z0-9])'+w.replace(/[.*+?^${}()|[\]\\]/g,'\\</body>')+(x?'(?![a-z0-9])':'')),k:N?0.5:i?0.9:1}});L.num=N;return L}),
+  hit=function(t){var n=0,k=0;R.forEach(function(F){var b=0;F.forEach(function(x){if(x.k>b&&x.r.test(t))b=x.k});if(b){if(!F.num)n++;k+=b}});return[n,k]},
+  shown=function(e){return e.getClientRects().length>0},E=[].slice.call(root.querySelectorAll('*')).filter(function(e){return !e.closest('.src,.ph>.num,.band>.lt,summary,script,style')&&(!e.closest('svg')||e.matches('svg'))}),
+  C=[],best=0;
+  E.forEach(function(e,i){var t=qn(e.dataset&&e.dataset.q||(e.querySelector('br,div,p,td,li,span')?e.innerText:0)||e.textContent);if(!t||t.length>420&&!e.matches('img,svg'))return;var h=hit(t);if(!h[0]||!shown(e))return;C.push({e:e,n:h[0],k:h[1],t:t,i:i});if(h[0]>best)best=h[0]});
+  C=C.filter(function(c){return c.n===best});C=C.filter(function(c){return !C.some(function(d){return d!==c&&c.e!==d.e&&c.e.contains(d.e)})});
+  if(!C.length)return null;
+  var row=function(e){var x=e.closest('tr,li,.st,.rv-row,.rv-card>*,dd,dt,p,.m,.fld,h3,h4');return x&&root.contains(x)&&qn(x.textContent).length<600?x:e};
+  // a drug's own line beats a passing mention: bold name, near the start, with a dose
+  C.forEach(function(c){var r=c.row=row(c.e),t=qn(r.innerText||r.textContent),head=+getComputedStyle(c.e).fontWeight>=650;
+    c.s=c.k+(head?1.2:0)+(hit(t.slice(0,16))[0]?1:hit(t.slice(0,40))[0]?0.4:0)+(/\d\s?(mg|mcg|g|units?|ml|mmol|meq|milliunits)\b/.test(t)?1.2:/\d\s?(h|wk|min|d)\b|[<>≥≤]\s?\d/.test(t)?0.4:0)-(c.e.matches('img,svg')?0.3:0)-c.i/1e4});
+  C.sort(function(a,b){return b.s-a.s});return C[0].row}
+function qMark(e){[].forEach.call(document.querySelectorAll('.rhit'),function(x){x.classList.remove('rhit')});if(e)e.classList.add('rhit')}
+
+var P=[].slice.call(document.querySelectorAll('.rp[data-id]')),now=document.getElementById('rnow'),po=document.getElementById('rposter'),pv=document.getElementById('rprev'),nx=document.getElementById('rnext'),b=now.querySelector('b'),s=now.querySelector('span'),all=document.getElementById('rall'),cur=-2,D=document,root=D.documentElement;
+var body=function(p){return p.querySelector('.rbody')},isOpen=function(p){return p.classList.contains('open')};
+function show(p,on){p.classList.toggle('open',on);p.querySelector('.rsum').setAttribute('aria-expanded',on);if(on)body(p).removeAttribute('hidden');else body(p).setAttribute('hidden','until-found');all.textContent=P.every(isOpen)?'Close all':'Open all'}
+var start=!!D.querySelector('main').dataset.open;P.forEach(function(p){show(p,start);
+  p.querySelector('.rsum').addEventListener('click',function(){show(p,true);history.replaceState(null,'','#p-'+p.dataset.id);var t=p.getBoundingClientRect().top;if(t<60)top_(p);p.querySelector('.rshut').focus({preventScroll:true});at()});
+  p.querySelector('.rshut').addEventListener('click',function(){show(p,false);if(location.hash)history.replaceState(null,'',location.pathname);if(p.getBoundingClientRect().top<60)top_(p);p.querySelector('.rsum').focus({preventScroll:true});at()});
+  body(p).addEventListener('beforematch',function(){show(p,true)})});
+root.classList.add('jr');
+all.addEventListener('click',function(){var on=!P.every(isOpen);P.forEach(function(p){show(p,on)});at()});
+addEventListener('beforeprint',function(){P.forEach(function(p){p._o=isOpen(p);show(p,true)})});addEventListener('afterprint',function(){P.forEach(function(p){show(p,p._o)})});
+function pad(){return parseFloat(getComputedStyle(root).scrollPaddingTop)||60}
+function top_(e){scrollBy(0,e.getBoundingClientRect().top-pad())}
+// #p-B opens section B; #p-B~q=words also goes to the line that has them
+function go(h){var x=qHash(h);if(!x.id||x.id==='list'){return false}var e=D.getElementById(x.id);if(!e)return false;var p=e.closest('.rp[data-id]');if(p)show(p,true);var l=p&&qLine(body(p),x.q);qMark(l||(p&&e.closest('.rp')===p&&/^p-/.test(x.id)?p.querySelector('.band,.ph')||null:e));
+  if(l){var r=l.getBoundingClientRect(),a=p.getBoundingClientRect().top;if(r.bottom-a<innerHeight-pad()-70)top_(p);else scrollBy(0,r.top-Math.max(pad()+16,innerHeight*.22))}else top_(p&&/^p-/.test(x.id)&&e.getBoundingClientRect().top-p.getBoundingClientRect().top<90?p:e);at();return true}
+function set(i){if(i===cur)return;cur=i;var p=P[i];po.hash=p?'p-'+p.dataset.id:'poster';b.textContent=p&&/^[A-Z]$/.test(p.dataset.id)?p.dataset.id:'';s.textContent=p?p.dataset.t:'Sections';[[pv,i-1],[nx,i+1]].forEach(function(x){var q=P[x[1]];if(x[1]===-1&&i===0){x[0].href='#list';x[0].removeAttribute('aria-disabled')}else if(q){x[0].href='#p-'+q.dataset.id;x[0].removeAttribute('aria-disabled')}else{x[0].removeAttribute('href');x[0].setAttribute('aria-disabled','true')}})}
+function at(){var i=-1;for(var k=0;k<P.length;k++)if(isOpen(P[k])&&P[k].getBoundingClientRect().top<=140)i=k;if(i>=0&&P[i].getBoundingClientRect().bottom<60)i=-1;set(i)}
+var q=0;addEventListener('scroll',function(){if(!q)q=requestAnimationFrame(function(){q=0;at()})},{passive:true});at();
+[pv,nx].forEach(function(a){a.addEventListener('click',function(e){var h=a.getAttribute('href');if(!h||h==='#list')return;e.preventDefault();if(P[cur])show(P[cur],false);history.replaceState(null,'',h);go(h)})});
+addEventListener('hashchange',function(){go(location.hash)});
+D.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a||a===pv||a===nx)return;var h=a.getAttribute('href');if(h==='#list'){e.preventDefault();history.replaceState(null,'',location.pathname);scrollTo(0,0);return}if(h===location.hash){e.preventDefault();go(h)}});
+// links to another sheet remember the tapped link and its height on screen (pixels alone drift when the font loads); the back control there returns to it.
+// The gestational-age pick on 01 survives that round trip only: opened afresh, 01 starts at All (next patient).
+var S=sessionStorage,here=location.pathname,get=function(k){try{return JSON.parse(S.getItem(k))}catch(e){return null}},put=function(k,v){try{S.setItem(k,JSON.stringify(v))}catch(e){}},st=get('rv-stack')||[],y=get('rv-y'),bk=D.getElementById('rback'),opened=function(){return P.filter(isOpen).map(function(p){return p.dataset.id})},reopen=function(o){P.forEach(function(p){if(o&&o.indexOf(p.dataset.id)>=0)show(p,true)})};
+if(st.length&&st[st.length-1].p===here){st.pop();put('rv-stack',st)}
+var pk=D.querySelectorAll('.gapick input'),g=get('rv-ga');if(pk.length&&!(y&&y.p===here))put('rv-ga',null);
+// a new pick hides rows: the row being read stays where it is on the screen (focusing the hidden radio would scroll away from it)
+var B=[].slice.call(D.querySelectorAll('.rp,.gr,.gl')),T=[],snap=function(){T=B.map(function(e){return e.getClientRects().length?e.getBoundingClientRect().top:null})},hold=function(){var k=-1,d=1e9;B.forEach(function(e,i){if(T[i]!=null&&e.getClientRects().length&&Math.abs(T[i]-130)<d){d=Math.abs(T[i]-130);k=i}});if(k>=0&&scrollY>200)scrollBy(0,B[k].getBoundingClientRect().top-T[k])};
+pk.forEach(function(r){if(g===r.id&&y&&y.p===here)r.checked=true;var l=D.querySelector('label[for='+r.id+']');l.addEventListener('click',function(e){e.preventDefault();if(r.checked)return;snap();r.checked=true;r.focus({preventScroll:true});hold();put('rv-ga',r.id)});r.addEventListener('keydown',snap);r.addEventListener('change',function(){hold();put('rv-ga',r.id)})});
+var moved=0;['touchstart','wheel','keydown'].forEach(function(n){addEventListener(n,function(){moved=1},{once:true,passive:true})});
+var settle=function(f){f();if(D.fonts)D.fonts.ready.then(function(){requestAnimationFrame(function(){if(!moved)f()})})},nav=(performance.getEntriesByType('navigation')[0]||{}).type,was=get('rv-was:'+here);
+if(y&&y.p===here&&!location.hash){reopen(y.o);var L=D.querySelectorAll('main a[href]')[y.i];scrollTo(0,y.y);settle(function(){if(L)scrollBy(0,L.getBoundingClientRect().top-y.t);else scrollTo(0,y.y);at()})}
+else if(nav==='back_forward'&&was){reopen(was.o);settle(function(){scrollTo(0,was.y);at()})}
+else if(location.hash)settle(function(){go(location.hash)});
+put('rv-y',null);addEventListener('pagehide',function(){put('rv-was:'+here,{o:opened(),y:scrollY})});
+var top=st[st.length-1];var hq=null;try{hq=S.getItem('rv-q')}catch(e){}if(hq)bk.href='../index.html'+hq;
+if(top&&top.to===here){bk.querySelector('span').textContent=top.n;bk.setAttribute('aria-label','Back to '+(/^\d/.test(top.n)?'sheet ':'')+top.n);bk.onclick=function(e){e.preventDefault();put('rv-y',{p:top.p,y:top.y,i:top.i,t:top.t,o:top.o});location.href=top.p}}
+D.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('main a[href]');if(!a||a.origin!==location.origin||a.pathname===here||!/\/read\//.test(a.pathname))return;st.push({p:here,to:a.pathname,y:scrollY,o:opened(),i:[].indexOf.call(D.querySelectorAll('main a[href]'),a),t:a.getBoundingClientRect().top,n:D.querySelector('.rbar .here b').textContent});put('rv-stack',st.slice(-20))});
+if('serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('../sw.js').catch(function(){});})();</script></body></html>

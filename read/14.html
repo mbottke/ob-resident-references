@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="en"><head><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta charset="utf-8"><title>14 Postpartum headache</title>
+<link rel="stylesheet" href="../src/css/system.css">
+<style>
+  .sheet { --accent: var(--wf); }
+  .sheet .col { gap: .16in; }
+  .sheet .panel { gap: .08in; }
+  .sheet table.img, .sheet table.lac { --cell-y: 4pt; --table-leading: 1.26; }
+
+  /* ===== page: routing strip · entry row · two branch columns · shared reassessment ===== */
+  .page { display: flex; flex-direction: column; gap: 0; flex: 1; min-height: 0; }
+  /* named spacing: compact after the router, standard between page rows */
+  .page > * + * { margin-top: calc(12pt / var(--k)); }
+  .page > .rline + .entry { margin-top: calc(7.2pt / var(--k)); }
+  /* panel citation lines: quieter than the heading above them */
+  .sheet .ph .src { font-weight: 400; }
+  .page > .entry { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: var(--gap); }
+  .page > .cols { flex: 1; grid-template-columns: 1fr 1fr; }
+
+  /* ===== routing: one shared assessment, then sibling finding → panel routes (not a sequence); one return path ===== */
+  .rline { display: grid; grid-template-columns: 0.8fr 1fr 1.42fr 0.78fr; gap: 4pt 6pt; font-size: 11.5pt; line-height: 1.15; font-weight: 700; }
+  .rline .start { grid-column: 1 / span 3; border: 2pt solid var(--ink); border-radius: var(--radius); padding: 2pt 9pt; font-weight: 600; display: flex; align-items: center; gap: 8pt; }
+  .rline .start .k { flex: none; font: 800 10pt/1 "Inter"; color: var(--ink-3); }
+  .rline .start b { font-weight: 800; }
+  .rline .ex { display: flex; align-items: center; justify-content: space-between; gap: 5pt; padding: 2pt 7pt; border-left: 4pt solid var(--ink); background: #fff; }
+  .rline .ex.back { --c: var(--stop); background: var(--t-stop); border: 0; border-left: calc(4pt / var(--k)) solid var(--stop); }
+  /* same-sheet panel address: outlined (filled chips = another sheet) */
+  .sec { display: inline-flex; align-items: center; gap: 2pt; flex: none; font: 800 max(9.5pt, calc(11pt / var(--k)))/1 "Inter"; padding: 1.5pt 4pt; border: 1pt solid var(--ink); border-radius: 2pt; color: var(--ink); background: var(--paper); white-space: nowrap; }
+  /* red-flag list */
+  .flags { display: grid; grid-template-columns: 1fr 1fr; gap: 0 14pt; }
+  .flags ul.ls { gap: 2.5pt; }
+  .flags ul.ls > li::before { background: var(--stop); }
+  .callout-stop .act { display: block; font: 800 13pt/1.2 "Inter"; margin-bottom: 2pt; }
+  .callout-stop .stroke { display: block; margin-bottom: 2pt; }
+
+  /* BP: severe gate first (with first doses, so this sheet stands alone), then the lower threshold */
+  .bp2 { display: grid; grid-template-columns: 2.05fr 1fr; gap: 0.12in; }
+  .bp2 > div { border-top: 4pt solid var(--ink); background: #fff; padding: 6pt 10pt 8pt; font-size: 11.5pt; line-height: 1.28; }
+  .bp2 > div.sev { background: #fff; }
+  .bp2 .hero { display: block; font-size: calc(17pt / var(--k)); color: var(--ink); margin-bottom: 2pt; white-space: normal; }
+  .bp2 .hero.sm { font-size: calc(13pt / var(--k)); }
+  .bp2 .hero.sm i { font-size: .85em; }
+  .bp2 .hero i { font-style: normal; font-size: .72em; font-weight: 700; }
+  .bp2 .cond { display: block; font-weight: 800; margin-bottom: 4pt; }
+  .bp2 .cond .deadline { background: var(--ink-fill); margin-left: 4pt; }
+  .bp2 .lb { margin-left: 8pt; font-weight: 700; color: var(--ink-2); }
+  .bp2 br + .lb { margin-left: 0; }
+  .bp2 ul.fd { list-style: none; margin: 1pt 0 3pt; }
+  .bp2 ul.fd > li { padding: 1.5pt 0; border-bottom: .75pt solid var(--ink); }
+  .bp2 ul.fd b { color: var(--ink); }
+  .bp2 .then { display: block; font-weight: 700; }
+  .bp2 .av { font-weight: 400; color: var(--ink-2); }
+  /* contacts: compact full-width rail */
+  .call .ph h2 { font-size: calc(22pt / var(--k)); }
+  .call-grid { display: grid; grid-template-columns: 1.45in 2.25fr 1fr; gap: 0.2in; align-items: start; }
+  .call .ph .src { grid-column: 1; }
+  .call .reas { grid-template-columns: auto minmax(0, 1fr); }
+  .call .box.local { margin-top: 0; }
+  /* imaging table: suspect | clue | study → then */
+  table.img { table-layout: fixed; }
+  table.img td { font-size: 11.5pt; line-height: var(--table-leading); }
+  table.img td.k { white-space: normal; }
+  table.img td.st { font-weight: 700; background: #fff; padding-left: 6pt; }
+  table.img th:last-child { color: var(--ink); border-bottom-color: var(--wf); padding-left: 6pt; }
+  table.img .then { display: block; font-weight: 400; }
+  .terms { font-size: 11.5pt; line-height: 1.25; color: var(--ink-2); }
+
+  /* primary headache: prerequisite first */
+  .prereq { border-left: calc(4pt / var(--k)) solid var(--stop); padding: 2pt 0 2pt 8pt; font-size: 11.5pt; line-height: 1.26; font-weight: 700; }
+  table.lac td { font-size: 11.5pt; line-height: var(--table-leading); }
+  table.lac td.k { width: 1.3in; white-space: normal; }
+  table.lac .dose { white-space: nowrap; }
+  table.lac .rx { display: block; }
+  table.lac .rx + .rx, table.lac .rx + .note { margin-top: 3pt; }
+  table.lac .rx .nt { color: var(--ink-3); }
+  table.lac .note { display: block; margin-top: 3pt; }
+  table.lac .note .x { font-weight: 700; color: var(--stop); }
+  table.lac tr.no td { background: var(--t-stop); }
+  table.lac tr.no td.k { color: var(--stop); padding-left: 4pt; }
+
+  /* PDPH phenotype */
+  .ph-grid { grid-template-columns: 0.9in minmax(0, 1fr); gap: 3pt 10pt; font-size: 11.5pt; line-height: 1.28; }
+  .ph-grid dt { font-weight: 800; color: var(--ink); white-space: normal; }
+  .ph-grid .act { display: block; font-weight: 800; margin-top: 2pt; }
+  /* PDPH treatment: urgent patch pathway first (tinted, not reversed), then supportive care */
+  .patch { border-top: 4pt solid var(--ink); background: #fff; padding: 6pt 10pt 8pt; font-size: 11.5pt; line-height: 1.28; }
+  .patch .k { font: 800 15.5pt/1.15 "Inter"; display: block; margin-bottom: 3pt; color: var(--ink); }
+  .patch .lead { display: block; font-weight: 800; font-size: 13pt; margin-bottom: 2pt; }
+  .ladder { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.1in; }
+  .ladder > div { background: var(--paper); border-left: 2pt solid var(--ink); padding: 3pt 8pt 4pt; font-size: 11.5pt; line-height: 1.26; }
+  .ladder .k { font: 700 calc(12.5pt / var(--k))/1.2 "Inter"; display: block; margin-bottom: 3pt; color: var(--ink); }
+  .ladder .bf-limit { display: block; border-bottom: .75pt solid var(--ink); margin-bottom: 3pt; padding-bottom: 3pt; font-weight: 800; }
+  .supp { font: 800 10pt/1.1 "Inter"; font-feature-settings: "case" 1, "ss04" 1; color: var(--ink-3); }
+
+  /* who to call */
+  .reas { gap: 3pt 10pt; font-size: 11.5pt; line-height: 1.28; }
+  .reas dt { font-weight: 800; color: var(--ink); }
+  .lf { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6pt 14pt; }
+  .lf > span { display: flex; align-items: baseline; gap: 4pt; white-space: nowrap; }
+  .lf > span.w { grid-column: 1 / -1; }
+  .lf .fl { flex: 1; min-width: 0.5in; border-bottom: 0.75pt solid var(--ink); height: 1em; }
+
+  /* reassessment: governs every branch; trigger → action */
+  .reopen .when { font-weight: 400; }   /* pass 7 (K4-02): condition regular, action bold */
+  .reopen .do { font-weight: 700; }
+</style><link rel="stylesheet" href="../src/css/reading.css"><script>document.documentElement.className='js'</script></head>
+<body class="reading" style="--rc: #3B4C61;"><nav class="rbar"><a href="../index.html" id="rback" aria-label="All sheets"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5l-7 7 7 7"></path></svg><span>All</span></a><a class="here" href="#list"><b>14</b><span>Postpartum headache</span></a><a href="../index.html#find" aria-label="Search all sheets"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"></circle><path d="M15 15l5 5"></path></svg></a><a href="../call.html" aria-label="Who to call"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h3.2l1.6 4.2-2 1.6a12 12 0 0 0 5.9 5.9l1.6-2 4.2 1.6V18a2.5 2.5 0 0 1-2.7 2.5A15.8 15.8 0 0 1 3.5 6.2 2.5 2.5 0 0 1 6 3.5z"></path></svg></a><a id="rposter" href="../src/posters/14-pp-headache.html#poster">Poster</a></nav><main class="sheet  c-wf" style="--rc: #3B4C61;"><header class="rhead"><p class="rk">Postpartum unit · triage · ED</p><h1><b>14</b>Postpartum headache</h1><div class="rsub">Red flags, preeclampsia, imaging, post-dural-puncture headache, treatment while breastfeeding.<br><span class="muted">Through 6&nbsp;weeks postpartum. Adult doses.</span></div><p class="rsee">See also<a href="06.html">6 Postpartum</a><a href="02.html">2 Emergencies</a><a href="11.html">11 BP meds</a><a href="20.html">20 Neuraxial</a></p></header><p class="rall" id="list"><button class="" type="button" id="rall">Open all</button></p><div class="rp c-stop" data-t="Red flags" data-id="A"><button class="rsum" type="button" aria-controls="s-A" aria-expanded="false"><b>A</b><span><strong>Red flags</strong><em>Any red flag → examine now; acute focal deficit → stroke alert now; seizure at any BP → presume eclampsia</em></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 10l6 6 6-6"></path></svg></button><button class="rshut" type="button" aria-controls="s-A" aria-label="Close A, Red flags"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 14l6-6 6 6"></path></svg></button><div class="rbody" id="s-A"><div class="rline rv-stack">
+      <div class="start"><span class="k">Every headache</span><span>Check BP, neurologic exam, fundi and red flags now. <b>Follow every matching branch.</b></span></div>
+      <div class="ex back"><span>↺ Any change: reopen</span><span class="sec">G</span></div>
+      <div class="ex" style="--c:var(--stop)"><span>Any red flag</span><span class="sec">A</span></div>
+      <div class="ex" style="--c:var(--htn)"><span>SBP ≥ 140 or DBP ≥ 90</span><span class="sec">B</span></div>
+      <div class="ex" style="--c:var(--wf)"><span>Positional headache ≤ 5&nbsp;d after neuraxial procedure</span><span class="sec">E</span></div>
+      <div class="ex" style="--c:var(--wf)"><span>None of these</span><span class="sec">D</span></div>
+    </div><section class="panel c-stop" id="p-A">
+        <div class="ph"><span class="num">A</span><h2>Red flags <small>secondary headache</small></h2><span class="src">ACOG CPG 3 (2022)&nbsp;· ACR Appropriateness Criteria Headache (2022)</span></div>
+        <div class="flags rv-stack">
+          <ul class="ls small">
+            <li><b>Sudden severe headache:</b> peak intensity ≤ 1&nbsp;h after onset</li>
+            <li><b>Focal deficit</b>, diplopia, field cut</li>
+            <li><b>Seizure</b>, any BP → presume eclampsia: <a href="02.html#p-B" class="xlink"><span class="xref c-htn">2&nbsp;· B</span></a> now</li>
+            <li><b>Altered mental status</b>, confusion</li>
+            <li><b>Fever</b> or neck stiffness</li>
+          </ul>
+          <ul class="ls small">
+            <li><b>Papilledema</b>, visual change</li>
+            <li><b>Positional change</b>: orthostatic headache stops being orthostatic</li>
+            <li><b>SBP ≥ 140 or DBP ≥ 90</b>&nbsp;· abnormal labs (platelets, AST/ALT, Cr)</li>
+            <li>New pattern, different from usual headaches</li>
+          </ul>
+        </div>
+        <div class="callout-stop small"><div class="ico">!</div><div><span class="act">Any red flag → examine now</span><span class="stroke"><b>Acute focal deficit → stroke alert now</b>; note last known well.</span><b>Urgent review + imaging, even if BP normal</b> (C); stroke or bleed suspected, or MRI delayed → <b>CT head now</b>.</div></div>
+        <div class="small">Altered consciousness, vomiting, fever or seizure with HTN → image for <b>PRES or RCVS</b> (C).</div>
+      </section><p class="rerr"><a class="" href="../report.html#14/A">Report an error in 14 · A</a></p></div></div><div class="rp c-htn" data-t="Check BP first" data-id="B"><button class="rsum" type="button" aria-controls="s-B" aria-expanded="false"><b>B</b><span><strong>Check BP first</strong><em>SBP ≥ 160 or DBP ≥ 110: tell FM attending now, recheck ≤ 15 min; still severe → treat within 30–60 min</em></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 10l6 6 6-6"></path></svg></button><button class="rshut" type="button" aria-controls="s-B" aria-label="Close B, Check BP first"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 14l6-6 6 6"></path></svg></button><div class="rbody" id="s-B"><section class="panel c-htn" id="p-B">
+        <div class="ph"><span class="num">B</span><h2>Check BP first</h2><span class="src">ACOG PB 222 (reaff. 2026)&nbsp;· PB 203&nbsp;· CPG 3&nbsp;· Severe HTN Bundle 2025</span></div>
+        <div class="bp2 rv-stack">
+          <div class="sev">
+            <span class="hero">SBP ≥ 160 <i>or</i> DBP ≥ 110</span>
+            <span class="cond">recheck ≤ 15&nbsp;min (sooner OK)&nbsp;· tell FM attending now<br>still severe → <span class="deadline topic">Treat within 30–60&nbsp;min</span><span class="lb">First dose, pick one:</span></span>
+            <ul class="fd">
+              <li><b>Labetalol</b> <span class="dose">20&nbsp;mg IV</span> over 2&nbsp;min&nbsp;· recheck 10&nbsp;min</li>
+              <li><b>hydrALAZINE</b> <span class="dose">5–10&nbsp;mg IV</span> over 2&nbsp;min&nbsp;· recheck 20&nbsp;min</li>
+              <li><b>NIFEdipine IR</b> <span class="dose">10&nbsp;mg PO</span>, swallow whole&nbsp;· recheck 20&nbsp;min</li>
+            </ul>
+            <span class="then">Still SBP ≥ 160 or DBP ≥ 110 → next doses, rescue; below → monitoring schedule <a href="02.html#p-B" class="xlink"><span class="xref c-htn">2&nbsp;· B</span></a>. Target 130–150/80–100. <span class="av">Labetalol: not with asthma, heart block, bradycardia, decompensated HF.</span></span>
+          </div>
+          <div>
+            <span class="hero sm">SBP ≥ 140 <i>or</i> DBP ≥ 90</span>
+            Up to 6&nbsp;wk postpartum, headache + raised BP = <b>preeclampsia until proved otherwise</b>. CBC/platelets, Cr, AST/ALT, urine protein/Cr. New headache unresponsive to medication and not explained by another diagnosis = <b>severe feature</b>.
+          </div>
+        </div>
+        <ul class="ls small">
+          <li><b>Magnesium sulfate</b> <span class="tag med-alert">High alert</span> Severe features or eclampsia → give; new postpartum HTN + headache or blurred vision → consider <a href="06.html#p-B" class="xlink"><span class="xref c-htn">6&nbsp;· B</span></a>. Load <span class="dose">4–6&nbsp;g IV</span> over 20–30&nbsp;min <b>from a separate premixed bag</b>, then <span class="dose">1–2&nbsp;g/h</span> <b>on a pump</b>; toxicity, renal dosing <a href="02.html#p-B" class="xlink"><span class="xref c-htn">2&nbsp;· B</span></a>.</li>
+          <li>BP falls after birth, then rises again days 3–6; preeclampsia can present up to 6&nbsp;wk. Maintenance meds <a href="11.html#p-C" class="xlink"><span class="xref c-htn">11&nbsp;· C</span></a></li>
+        </ul>
+      </section><p class="rerr"><a class="" href="../report.html#14/B">Report an error in 14 · B</a></p></div></div><div class="rp c-wf" data-t="Who to call" data-id="CALL"><button class="rsum" type="button" aria-controls="s-CALL" aria-expanded="false"><b></b><span><strong>Who to call</strong><em>Red flag, severe BP, preeclampsia, seizure: FM attending now; focal deficit: stroke team; suspected PDPH: anesthesia</em></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 10l6 6 6-6"></path></svg></button><button class="rshut" type="button" aria-controls="s-CALL" aria-label="Close Who to call"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 14l6-6 6 6"></path></svg></button><div class="rbody" id="s-CALL"><section class="panel c-wf call" data-panel="CALL" id="p-CALL">
+      <div class="call-grid rv-stack">
+        <div class="ph"><h2>Who to call</h2><span class="src">ASA PDPH statement (2021)&nbsp;· ACOG CPG 3</span></div>
+        <dl class="kv reas c-wf">
+          <dt>FM attending</dt><dd><b>Tell now:</b> red flag, severe BP, preeclampsia, seizure. <b>OB/GYN</b> to bedside: eclampsia, refractory severe BP or ≥ 180/120 <a href="27.html#p-B" class="xlink"><span class="xref c-wf">27&nbsp;· B</span></a></dd>
+          <dt>Stroke team</dt><dd>Acute focal deficit: activate now; note last known well.</dd>
+          <dt>Anesthesia</dt><dd>After any neuraxial: suspected post-dural-puncture headache (PDPH) → review <b>within 24&nbsp;h</b>, then daily.</dd>
+          <dt>Neurology</dt><dd>Red flag or abnormal imaging; seizure once eclampsia treatment is under way.</dd>
+          <dt>MFM</dt><dd>Preeclampsia with severe features, refractory BP, eclampsia. Higher-level care / handoff <a href="27.html#p-E" class="xlink"><span class="xref c-wf">27&nbsp;· E / F</span></a></dd>
+        </dl>
+        <div class="box local small lf rv-stack">
+          <span class="rv-soft">FM attending <i class="fl lun" data-local="fm_attending_contact" title="Not set: ask charge RN">Not set: ask charge RN</i></span>
+          <span class="rv-soft">OB/GYN <i class="fl lun" data-local="obgyn_first_call" title="Not set: ask charge RN">not set</i></span>
+          <span class="rv-soft">Stroke alert <i class="fl lun" data-local="stroke_alert" title="Not set: ask charge RN">not set</i></span>
+          <span class="rv-soft">Anesthesia <i class="fl lun" data-local="anesthesia_contact" title="Not set: ask charge RN">not set</i></span>
+          <span class="rv-soft">Neurology <i class="fl lun" data-local="neurology_contact" title="Not set: ask charge RN">not set</i></span>
+          <span class="rv-soft">MFM <i class="fl lun" data-local="mfm_transfer_center" title="Not set: ask house supervisor">Not set: ask house supervisor</i></span>
+          <span class="w rv-soft">Postpartum HTN readmission <i class="fl lun" data-local="pp_htn_readmission" title="Not set: ask attending">Not set: ask attending</i></span>
+        </div>
+      </div>
+    </section><p class="rerr"><a class="" href="../report.html#14/CALL">Report an error in Who to call</a></p></div></div><div class="rp c-wf" data-t="Imaging by suspected cause" data-id="C"><button class="rsum" type="button" aria-controls="s-C" aria-expanded="false"><b>C</b><span><strong>Imaging by suspected cause</strong><em>Sudden severe headache or focal deficit: CT head w/o now ± CTA; any other red flag: MRI head w/o contrast or CT head w/o</em></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 10l6 6 6-6"></path></svg></button><button class="rshut" type="button" aria-controls="s-C" aria-label="Close C, Imaging by suspected cause"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 14l6-6 6 6"></path></svg></button><div class="rbody" id="s-C"><section class="panel c-wf" id="p-C">
+          <div class="ph"><span class="num">C</span><h2>Imaging by suspected cause</h2><span class="src">ACR AC Headache 2022 (variants 1, 5, 6)&nbsp;· ACOG CPG 3&nbsp;· ACR Manual on Contrast Media</span></div>
+          <table class="t img rv-cards">
+            <colgroup><col style="width:17%"><col style="width:37%"><col style="width:46%"></colgroup>
+            <thead><tr><th>Suspect</th><th>Clue</th><th>Study → then</th></tr></thead>
+            <tbody>
+              <tr><td class="k" data-x="0">Any red flag</td><td data-x="1" data-l="Clue"><div class="rv-cell">Any item in panel A</div></td><td class="st" data-x="2" data-l="Study → then"><div class="rv-cell">MRI head w/o contrast or CT head w/o</div></td></tr>
+              <tr><td class="k" data-x="0">SAH&nbsp;· stroke</td><td data-x="1" data-l="Clue"><div class="rv-cell">Sudden severe headache or focal deficit</div></td><td class="st" data-x="2" data-l="Study → then"><div class="rv-cell">CT head w/o now ± CTA head<span class="then">→ stroke alert. CT negative but SAH suspected, &gt; 6&nbsp;h from onset or new deficit → <b>LP</b></span></div></td></tr>
+              <tr><td class="k" data-x="0">RCVS</td><td data-x="1" data-l="Clue"><div class="rv-cell">Recurrent thunderclap, wk 1–2</div></td><td class="st" data-x="2" data-l="Study → then"><div class="rv-cell">CTA or MRA head; repeat if normal<span class="then">→ stop triptans, SSRIs, decongestants</span></div></td></tr>
+              <tr><td class="k" data-x="0">CVT</td><td data-x="1" data-l="Clue"><div class="rv-cell">Constant, worsening; seizure, papilledema</div></td><td class="st" data-x="2" data-l="Study → then"><div class="rv-cell">MRI + MRV, or CT + CTV<span class="then">→ LMWH, neurology</span></div></td></tr>
+              <tr><td class="k" data-x="0">PRES</td><td data-x="1" data-l="Clue"><div class="rv-cell">HTN, visual change, seizure, encephalopathy</div></td><td class="st" data-x="2" data-l="Study → then"><div class="rv-cell">MRI (FLAIR)<span class="then">→ BP control, magnesium sulfate</span></div></td></tr>
+              <tr><td class="k" data-x="0">Pituitary apoplexy</td><td data-x="1" data-l="Clue"><div class="rv-cell">Sudden headache, field loss, low BP or Na</div></td><td class="st" data-x="2" data-l="Study → then"><div class="rv-cell">Unstable, drowsy or vision loss → <span class="nowrap">hydrocortisone <span class="dose">100&nbsp;mg IV</span></span><span class="then">MRI pituitary; endocrine + neurosurgery</span></div></td></tr>
+            </tbody>
+          </table>
+          <div class="terms"><b>SAH</b> subarachnoid hemorrhage&nbsp;· <b>RCVS</b> reversible cerebral vasoconstriction syndrome&nbsp;· <b>CVT</b> cerebral venous thrombosis&nbsp;· <b>PRES</b> posterior reversible encephalopathy syndrome</div>
+          <div class="small"><b>Postpartum contrast:</b> gadolinium and iodinated contrast are fine&nbsp;— keep breastfeeding (ACR). Classic PDPH needs no imaging before a blood patch (ASA).</div>
+        </section><p class="rerr"><a class="" href="../report.html#14/C">Report an error in 14 · C</a></p></div></div><div class="rp c-wf" data-t="Primary headache" data-id="D"><button class="rsum" type="button" aria-controls="s-D" aria-expanded="false"><b>D</b><span><strong>Primary headache</strong><em>After BP, neuro exam, red flags: acetaminophen 1,000 mg PO + caffeine 130 mg, or ibuprofen 400–600 mg PO q6h</em></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 10l6 6 6-6"></path></svg></button><button class="rshut" type="button" aria-controls="s-D" aria-label="Close D, Primary headache"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 14l6-6 6 6"></path></svg></button><div class="rbody" id="s-D"><section class="panel c-wf grow" id="p-D">
+          <div class="ph"><span class="num">D</span><h2>Primary headache <small>breastfeeding</small></h2><span class="src">ACOG CPG 3&nbsp;· LactMed (NLM, 2026)&nbsp;· FDA labels</span></div>
+          <div class="prereq">Complete BP, neurologic examination and red-flag assessment first → panels A–B.</div>
+          <table class="t lac">
+            <tbody>
+              <tr><td class="k">Step 1</td><td>
+                  <span class="rx"><b>Acetaminophen</b> <span class="dose">1,000&nbsp;mg PO</span> + caffeine <span class="dose">130&nbsp;mg</span> <span class="nt">(acetaminophen max <span class="nowrap">4&nbsp;g/day</span> from all products <a href="19.html#p-D" class="xlink"><span class="xref sm c-wf">19&nbsp;· D</span></a>)</span></span>
+                  <span class="rx"><b>or</b> NSAID: ibuprofen <span class="dose">400–600&nbsp;mg PO q6h</span> <span class="nt">(preferred NSAID in lactation)</span></span>
+                  <span class="note">Ketorolac <span class="dose">15–30&nbsp;mg IV</span> × 1 is acceptable in the first 24–72&nbsp;h. <b>Breastfeeding:</b> another NSAID (ibuprofen) after 24–72&nbsp;h (LactMed) <a href="19.html#p-D" class="xlink"><span class="xref sm c-wf">19&nbsp;· D</span></a></span>
+              </td></tr>
+              <tr><td class="k">No relief at 60&nbsp;min</td><td>
+                  <span class="rx"><b>Metoclopramide</b> <span class="dose">10&nbsp;mg IV</span> + diphenhydramine <span class="dose">25&nbsp;mg IV</span> <span class="nt">· may repeat after 6&nbsp;h</span></span>
+                  <span class="rx"><b>or</b> prochlorperazine <span class="dose">10&nbsp;mg IV</span> slowly <span class="nt">(≤ 5&nbsp;mg/min; no bolus)</span></span>
+                  <span class="note">Compatible short term.</span>
+              </td></tr>
+              <tr><td class="k">Migraine</td><td>
+                  <span class="rx"><b>Sumatriptan</b> <span class="dose">6&nbsp;mg SUBQ</span> <span class="nt">· repeat after ≥ 1&nbsp;h if some response or recurrence; max 12&nbsp;mg/24&nbsp;h</span></span>
+                  <span class="rx"><b>or</b> <span class="dose">50–100&nbsp;mg PO</span> <span class="nt">· if partial response, may repeat after ≥ 2&nbsp;h; max 200&nbsp;mg/24&nbsp;h</span></span>
+                  <span class="note">Compatible (LactMed); no routine pumping-and-discarding. <span class="x">Not with</span> uncontrolled HTN, preeclampsia, CAD or suspected RCVS.</span>
+              </td></tr>
+              <tr class="no"><td class="k">Avoid</td><td><b>Opioids</b> (codeine, HYDROcodone, oxyCODONE: infant sedation, rebound)&nbsp;· <b>butalbital</b> combinations&nbsp;· ergots (ergotamine, DHE).</td></tr>
+            </tbody>
+          </table>
+          <div class="xs muted">ACOG cites expert opinion to pause breastfeeding 9–12&nbsp;h after sumatriptan; LactMed: low milk levels, poor infant absorption, pausing only in extreme cases (e.g., preterm infant).</div>
+        </section><p class="rerr"><a class="" href="../report.html#14/D">Report an error in 14 · D</a></p></div></div><div class="rp c-wf" data-t="Post-dural-puncture headache" data-id="E"><button class="rsum" type="button" aria-controls="s-E" aria-expanded="false"><b>E</b><span><strong>Post-dural-puncture headache</strong><em>Worse upright, eased lying flat, ≤ 5 d after any neuraxial: suspect PDPH; fever, focal sign, high BP → secondary workup</em></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 10l6 6 6-6"></path></svg></button><button class="rshut" type="button" aria-controls="s-E" aria-label="Close E, Post-dural-puncture headache"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 14l6-6 6 6"></path></svg></button><div class="rbody" id="s-E"><section class="panel c-wf" id="p-E">
+          <div class="ph"><span class="num">E</span><h2>Post-dural-puncture headache</h2><span class="src">Uppal et al., JAMA Netw Open 2023 (multisociety PDPH consensus)&nbsp;· ASA 2021&nbsp;· ICHD-3</span></div>
+          <dl class="kv ph-grid c-wf">
+            <dt>Setting</dt><dd>Any neuraxial (epidural, spinal, CSE)&nbsp;— a recognized dural puncture is <b>not</b> required.</dd>
+            <dt>Onset</dt><dd><b>≤ 5&nbsp;d</b> after the procedure (consensus: suspect PDPH in any headache or neuro symptoms in this window).</dd>
+            <dt>Positional</dt><dd>Worse upright, often within ~15&nbsp;min; eased lying flat. Frontal-occipital, neck stiffness.</dd>
+            <dt>With</dt><dd>Tinnitus or muffled hearing, photophobia, nausea.<span class="act">New diplopia or focal sign → imaging (C) + anesthesia, then consider patch.</span></dd>
+            <dt>Atypical</dt><dd><b>Investigate:</b> onset &gt; 5&nbsp;d, nonorthostatic, fever, focal signs, high BP → work up as secondary (panels A–C).</dd>
+          </dl>
+        </section><p class="rerr"><a class="" href="../report.html#14/E">Report an error in 14 · E</a></p></div></div><div class="rp c-wf" data-t="Treat PDPH" data-id="F"><button class="rsum" type="button" aria-controls="s-F" aria-expanded="false"><b>F</b><span><strong>Treat PDPH</strong><em>Severe or refractory PDPH: blood patch, don’t delay, once no fever or infection, coagulation OK, anticoagulant held</em></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 10l6 6 6-6"></path></svg></button><button class="rshut" type="button" aria-controls="s-F" aria-label="Close F, Treat PDPH"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 14l6-6 6 6"></path></svg></button><div class="rbody" id="s-F"><section class="panel c-wf" id="p-F">
+          <div class="ph"><span class="num">F</span><h2>Treat PDPH</h2><span class="src">PDPH consensus 2023 (USPSTF grades)&nbsp;· ASA 2021</span></div>
+          <div class="patch">
+            <span class="k">Epidural blood patch</span>
+            <span class="lead">Severe, disabling, limits infant care, or refractory → don’t delay.</span>
+            Within 48&nbsp;h of puncture: more likely to need a repeat. <span class="dose">15–20&nbsp;mL</span>, stop for back pain.
+          </div>
+          <ul class="ls small">
+            <li><b>Before a patch, confirm all:</b> no fever or sepsis; no local infection; acceptable coagulation status; anticoagulant <b>hold before puncture</b> <a href="20.html#p-C" class="xlink"><span class="xref c-wf">20&nbsp;· C</span></a></li>
+            <li><b>Second patch</b> only after rethinking the diagnosis; <b>before a third</b>, neurology and imaging (ASA).</li>
+          </ul>
+          <div class="supp">Supportive care</div>
+          <div class="ladder rv-stack">
+            <div>
+              <span class="k">Conservative&nbsp;· 24–48&nbsp;h</span>
+              Oral fluids (IV if not drinking). <b>Scheduled</b> acetaminophen + NSAID. Short opioid course only if these fail. No prolonged bed rest (VTE).
+            </div>
+            <div>
+              <span class="k">Caffeine&nbsp;· first 24&nbsp;h</span>
+              <span class="bf-limit">Breastfeeding: ≤ 200&nbsp;mg/day in total (ASA; consensus 200–300), incl. the 130&nbsp;mg in D and drinks.</span>
+              Not breastfeeding: ≤ 300&nbsp;mg/dose, max 900&nbsp;mg/day. Oral; symptom relief only.
+            </div>
+          </div>
+          <ul class="ls small">
+            <li>Not recommended: prophylactic patch, binders, routine triptans, theophylline, hydrocortisone.</li>
+            <li>Follow until resolved; tell the patient whom to call if it returns. Inform primary care.</li>
+          </ul>
+        </section><p class="rerr"><a class="" href="../report.html#14/F">Report an error in 14 · F</a></p></div></div><div class="rp c-stop" data-t="Reopen the diagnosis" data-id="G"><button class="rsum" type="button" aria-controls="s-G" aria-expanded="false"><b>G</b><span><strong>Reopen the diagnosis</strong><em>PDPH loses its positional quality or worsens after a patch → urgent imaging: subdural hematoma, CVT</em></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 10l6 6 6-6"></path></svg></button><button class="rshut" type="button" aria-controls="s-G" aria-label="Close G, Reopen the diagnosis"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 14l6-6 6 6"></path></svg></button><div class="rbody" id="s-G"><section class="panel c-stop grow" id="p-G">
+          <div class="ph"><span class="num">G</span><h2>Reopen the diagnosis <small>every branch</small></h2><span class="src">PDPH consensus 2023&nbsp;· ASA 2021&nbsp;· ACOG CPG 3</span></div>
+          <ul class="ls small reopen">
+            <li><span class="when">PDPH loses its positional quality or worsens after a patch</span> → <span class="do">urgent imaging: subdural hematoma, CVT</span></li>
+            <li><span class="when">New focal deficit, seizure, confusion or fever</span> → <span class="do">panels A and C; post-neuraxial fever with headache → think meningitis</span></li>
+            <li><span class="when">SBP ≥ 140 or DBP ≥ 90 on any recheck</span> → <span class="do">back to panel B</span></li>
+            <li><span class="when">“Migraine” that is the first ever, unlike the usual headache, or not settling with first-line treatment</span> → <span class="do">reassess for a secondary cause (panels A–C)</span></li>
+            <li>“Tension”, “sleep deprivation” or “caffeine withdrawal” only after BP, neuro exam and red flags are all clear.</li>
+            <li><span class="when">Two failed blood patches, or headache beyond 1–2&nbsp;wk</span> → <span class="do">reassess the diagnosis (F)</span></li>
+          </ul>
+        </section><p class="rerr"><a class="" href="../report.html#14/G">Report an error in 14 · G</a></p></div></div><details class="rsrc"><summary>Sources</summary><div><b>Sources:</b> ACOG Clinical Practice Guideline No. 3, Headaches in Pregnancy and Postpartum, Obstet Gynecol 2022;139(5):944–72 (correction 2024); ACOG Practice Bulletin 222, Gestational Hypertension and Preeclampsia (reaff. 2026); ACOG Practice Bulletin 203, Chronic Hypertension in Pregnancy (Boxes 4–6, first-line order sets); ACOG Severe Hypertension in Pregnancy Bundle (2025); American College of Radiology Appropriateness Criteria Headache, 2022 update (variants 1, 5, 6) and ACR Manual on Contrast Media; Uppal V et al., Consensus practice guidelines on postdural puncture headache from a multisociety, international working group: a summary report, JAMA Netw Open 2023;6(8):e2325387; American Society of Anesthesiologists Statement on Post-Dural Puncture Headache Management (Oct 2021); International Classification of Headache Disorders, 3rd ed. (ICHD-3, 2018) 7.2.1; NLM Drugs and Lactation Database (LactMed), 2026 records for sumatriptan, metoclopramide, prochlorperazine, caffeine, butalbital, ibuprofen, ketorolac, acetaminophen; FDA labels (sumatriptan injection 2026, ketorolac); Hoh BL et al., 2023 AHA/ASA Guideline for Aneurysmal Subarachnoid Hemorrhage, Stroke 2023;54:e314 (diagnosis rec. 2); Baldeweg SE et al., Society for Endocrinology emergency guidance: pituitary apoplexy, Endocr Connect 2016;5:G12; ACOG Task Force, Hypertension in Pregnancy (2013), postpartum BP course. Items tagged <b>LOCAL</b> are program policy.</div></details></main><nav class="rfoot"><a id="rprev" aria-label="Previous section"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 14l6-6 6 6"></path></svg></a><a class="now" id="rnow" href="#list"><b></b><span>Sections</span></a><a id="rnext" aria-label="Next section"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 10l6 6 6-6"></path></svg></a></nav><script>(function(){
+var qn=function(t){return (t||'').toLowerCase().replace(/[\u00a0\u202f\u2009]/g,' ').replace(/\u00ad/g,'').replace(/[\u2080-\u2089]/g,function(d){return String.fromCharCode(d.charCodeAt(0)-0x2050)}).replace(/\s+/g,' ').replace(/\b\d{1,2}b? · [a-z](?![a-z0-9])/g,'').trim()};
+function qHash(h){h=(h||'').replace(/^#/,'');var i=h.indexOf('~q='),q=[];if(i>=0){try{q=decodeURIComponent(h.slice(i+3)).split(';').filter(Boolean).map(function(w){return w.split('|')})}catch(e){}h=h.slice(0,i)}return{id:h,q:q}}
+function qLine(root,q){
+  if(!root||!q.length)return null;
+  var num=function(f){return /^\d+!?$|^\?/.test(f[0])},some=q.some(function(f){return !num(f)}),R=q.map(function(f){var N=some&&num(f);var L=f.map(function(w,i){w=w.replace(/^\?/,'');var x=/!$/.test(w);if(x)w=w.slice(0,-1);return{r:new RegExp('(^|[^a-z0-9])'+w.replace(/[.*+?^${}()|[\]\\]/g,'\\</body>')+(x?'(?![a-z0-9])':'')),k:N?0.5:i?0.9:1}});L.num=N;return L}),
+  hit=function(t){var n=0,k=0;R.forEach(function(F){var b=0;F.forEach(function(x){if(x.k>b&&x.r.test(t))b=x.k});if(b){if(!F.num)n++;k+=b}});return[n,k]},
+  shown=function(e){return e.getClientRects().length>0},E=[].slice.call(root.querySelectorAll('*')).filter(function(e){return !e.closest('.src,.ph>.num,.band>.lt,summary,script,style')&&(!e.closest('svg')||e.matches('svg'))}),
+  C=[],best=0;
+  E.forEach(function(e,i){var t=qn(e.dataset&&e.dataset.q||(e.querySelector('br,div,p,td,li,span')?e.innerText:0)||e.textContent);if(!t||t.length>420&&!e.matches('img,svg'))return;var h=hit(t);if(!h[0]||!shown(e))return;C.push({e:e,n:h[0],k:h[1],t:t,i:i});if(h[0]>best)best=h[0]});
+  C=C.filter(function(c){return c.n===best});C=C.filter(function(c){return !C.some(function(d){return d!==c&&c.e!==d.e&&c.e.contains(d.e)})});
+  if(!C.length)return null;
+  var row=function(e){var x=e.closest('tr,li,.st,.rv-row,.rv-card>*,dd,dt,p,.m,.fld,h3,h4');return x&&root.contains(x)&&qn(x.textContent).length<600?x:e};
+  // a drug's own line beats a passing mention: bold name, near the start, with a dose
+  C.forEach(function(c){var r=c.row=row(c.e),t=qn(r.innerText||r.textContent),head=+getComputedStyle(c.e).fontWeight>=650;
+    c.s=c.k+(head?1.2:0)+(hit(t.slice(0,16))[0]?1:hit(t.slice(0,40))[0]?0.4:0)+(/\d\s?(mg|mcg|g|units?|ml|mmol|meq|milliunits)\b/.test(t)?1.2:/\d\s?(h|wk|min|d)\b|[<>≥≤]\s?\d/.test(t)?0.4:0)-(c.e.matches('img,svg')?0.3:0)-c.i/1e4});
+  C.sort(function(a,b){return b.s-a.s});return C[0].row}
+function qMark(e){[].forEach.call(document.querySelectorAll('.rhit'),function(x){x.classList.remove('rhit')});if(e)e.classList.add('rhit')}
+
+var P=[].slice.call(document.querySelectorAll('.rp[data-id]')),now=document.getElementById('rnow'),po=document.getElementById('rposter'),pv=document.getElementById('rprev'),nx=document.getElementById('rnext'),b=now.querySelector('b'),s=now.querySelector('span'),all=document.getElementById('rall'),cur=-2,D=document,root=D.documentElement;
+var body=function(p){return p.querySelector('.rbody')},isOpen=function(p){return p.classList.contains('open')};
+function show(p,on){p.classList.toggle('open',on);p.querySelector('.rsum').setAttribute('aria-expanded',on);if(on)body(p).removeAttribute('hidden');else body(p).setAttribute('hidden','until-found');all.textContent=P.every(isOpen)?'Close all':'Open all'}
+var start=!!D.querySelector('main').dataset.open;P.forEach(function(p){show(p,start);
+  p.querySelector('.rsum').addEventListener('click',function(){show(p,true);history.replaceState(null,'','#p-'+p.dataset.id);var t=p.getBoundingClientRect().top;if(t<60)top_(p);p.querySelector('.rshut').focus({preventScroll:true});at()});
+  p.querySelector('.rshut').addEventListener('click',function(){show(p,false);if(location.hash)history.replaceState(null,'',location.pathname);if(p.getBoundingClientRect().top<60)top_(p);p.querySelector('.rsum').focus({preventScroll:true});at()});
+  body(p).addEventListener('beforematch',function(){show(p,true)})});
+root.classList.add('jr');
+all.addEventListener('click',function(){var on=!P.every(isOpen);P.forEach(function(p){show(p,on)});at()});
+addEventListener('beforeprint',function(){P.forEach(function(p){p._o=isOpen(p);show(p,true)})});addEventListener('afterprint',function(){P.forEach(function(p){show(p,p._o)})});
+function pad(){return parseFloat(getComputedStyle(root).scrollPaddingTop)||60}
+function top_(e){scrollBy(0,e.getBoundingClientRect().top-pad())}
+// #p-B opens section B; #p-B~q=words also goes to the line that has them
+function go(h){var x=qHash(h);if(!x.id||x.id==='list'){return false}var e=D.getElementById(x.id);if(!e)return false;var p=e.closest('.rp[data-id]');if(p)show(p,true);var l=p&&qLine(body(p),x.q);qMark(l||(p&&e.closest('.rp')===p&&/^p-/.test(x.id)?p.querySelector('.band,.ph')||null:e));
+  if(l){var r=l.getBoundingClientRect(),a=p.getBoundingClientRect().top;if(r.bottom-a<innerHeight-pad()-70)top_(p);else scrollBy(0,r.top-Math.max(pad()+16,innerHeight*.22))}else top_(p&&/^p-/.test(x.id)&&e.getBoundingClientRect().top-p.getBoundingClientRect().top<90?p:e);at();return true}
+function set(i){if(i===cur)return;cur=i;var p=P[i];po.hash=p?'p-'+p.dataset.id:'poster';b.textContent=p&&/^[A-Z]$/.test(p.dataset.id)?p.dataset.id:'';s.textContent=p?p.dataset.t:'Sections';[[pv,i-1],[nx,i+1]].forEach(function(x){var q=P[x[1]];if(x[1]===-1&&i===0){x[0].href='#list';x[0].removeAttribute('aria-disabled')}else if(q){x[0].href='#p-'+q.dataset.id;x[0].removeAttribute('aria-disabled')}else{x[0].removeAttribute('href');x[0].setAttribute('aria-disabled','true')}})}
+function at(){var i=-1;for(var k=0;k<P.length;k++)if(isOpen(P[k])&&P[k].getBoundingClientRect().top<=140)i=k;if(i>=0&&P[i].getBoundingClientRect().bottom<60)i=-1;set(i)}
+var q=0;addEventListener('scroll',function(){if(!q)q=requestAnimationFrame(function(){q=0;at()})},{passive:true});at();
+[pv,nx].forEach(function(a){a.addEventListener('click',function(e){var h=a.getAttribute('href');if(!h||h==='#list')return;e.preventDefault();if(P[cur])show(P[cur],false);history.replaceState(null,'',h);go(h)})});
+addEventListener('hashchange',function(){go(location.hash)});
+D.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a||a===pv||a===nx)return;var h=a.getAttribute('href');if(h==='#list'){e.preventDefault();history.replaceState(null,'',location.pathname);scrollTo(0,0);return}if(h===location.hash){e.preventDefault();go(h)}});
+// links to another sheet remember the tapped link and its height on screen (pixels alone drift when the font loads); the back control there returns to it.
+// The gestational-age pick on 01 survives that round trip only: opened afresh, 01 starts at All (next patient).
+var S=sessionStorage,here=location.pathname,get=function(k){try{return JSON.parse(S.getItem(k))}catch(e){return null}},put=function(k,v){try{S.setItem(k,JSON.stringify(v))}catch(e){}},st=get('rv-stack')||[],y=get('rv-y'),bk=D.getElementById('rback'),opened=function(){return P.filter(isOpen).map(function(p){return p.dataset.id})},reopen=function(o){P.forEach(function(p){if(o&&o.indexOf(p.dataset.id)>=0)show(p,true)})};
+if(st.length&&st[st.length-1].p===here){st.pop();put('rv-stack',st)}
+var pk=D.querySelectorAll('.gapick input'),g=get('rv-ga');if(pk.length&&!(y&&y.p===here))put('rv-ga',null);
+// a new pick hides rows: the row being read stays where it is on the screen (focusing the hidden radio would scroll away from it)
+var B=[].slice.call(D.querySelectorAll('.rp,.gr,.gl')),T=[],snap=function(){T=B.map(function(e){return e.getClientRects().length?e.getBoundingClientRect().top:null})},hold=function(){var k=-1,d=1e9;B.forEach(function(e,i){if(T[i]!=null&&e.getClientRects().length&&Math.abs(T[i]-130)<d){d=Math.abs(T[i]-130);k=i}});if(k>=0&&scrollY>200)scrollBy(0,B[k].getBoundingClientRect().top-T[k])};
+pk.forEach(function(r){if(g===r.id&&y&&y.p===here)r.checked=true;var l=D.querySelector('label[for='+r.id+']');l.addEventListener('click',function(e){e.preventDefault();if(r.checked)return;snap();r.checked=true;r.focus({preventScroll:true});hold();put('rv-ga',r.id)});r.addEventListener('keydown',snap);r.addEventListener('change',function(){hold();put('rv-ga',r.id)})});
+var moved=0;['touchstart','wheel','keydown'].forEach(function(n){addEventListener(n,function(){moved=1},{once:true,passive:true})});
+var settle=function(f){f();if(D.fonts)D.fonts.ready.then(function(){requestAnimationFrame(function(){if(!moved)f()})})},nav=(performance.getEntriesByType('navigation')[0]||{}).type,was=get('rv-was:'+here);
+if(y&&y.p===here&&!location.hash){reopen(y.o);var L=D.querySelectorAll('main a[href]')[y.i];scrollTo(0,y.y);settle(function(){if(L)scrollBy(0,L.getBoundingClientRect().top-y.t);else scrollTo(0,y.y);at()})}
+else if(nav==='back_forward'&&was){reopen(was.o);settle(function(){scrollTo(0,was.y);at()})}
+else if(location.hash)settle(function(){go(location.hash)});
+put('rv-y',null);addEventListener('pagehide',function(){put('rv-was:'+here,{o:opened(),y:scrollY})});
+var top=st[st.length-1];var hq=null;try{hq=S.getItem('rv-q')}catch(e){}if(hq)bk.href='../index.html'+hq;
+if(top&&top.to===here){bk.querySelector('span').textContent=top.n;bk.setAttribute('aria-label','Back to '+(/^\d/.test(top.n)?'sheet ':'')+top.n);bk.onclick=function(e){e.preventDefault();put('rv-y',{p:top.p,y:top.y,i:top.i,t:top.t,o:top.o});location.href=top.p}}
+D.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('main a[href]');if(!a||a.origin!==location.origin||a.pathname===here||!/\/read\//.test(a.pathname))return;st.push({p:here,to:a.pathname,y:scrollY,o:opened(),i:[].indexOf.call(D.querySelectorAll('main a[href]'),a),t:a.getBoundingClientRect().top,n:D.querySelector('.rbar .here b').textContent});put('rv-stack',st.slice(-20))});
+if('serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('../sw.js').catch(function(){});})();</script></body></html>

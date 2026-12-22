@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="en"><head><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta charset="utf-8"><title>21 Before discharge</title>
+<link rel="stylesheet" href="../src/css/system.css">
+<style>
+  .sheet { --accent: var(--wf); --body: 11pt; --gap: 0.22in; }
+  .sheet .small { font-size: var(--body); line-height: 1.28; }
+  .sheet .xs { font-size: 10pt; line-height: 1.25; }
+  .sheet .panel { gap: 5pt; }
+  /* A: universal gate — three columns of checks */
+  .gate { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6pt 0.22in; font-size: var(--body); line-height: 1.28; }
+  .gate ul.ls.check { gap: 5pt; }
+  .gate ul.ls.check > li { padding-left: 18pt; }
+  .gate ul.ls.check > li::before { width: 10.5pt; height: 10.5pt; top: .12em; border-width: 1.6pt; }
+  .gate b.k { color: var(--ink); }
+  .g3 { display: flex; flex-direction: column; gap: 8pt; }
+  .g3 .box.local { margin-top: auto; }
+  .discharge-stop { font-size: 11.5pt; line-height: 1.25; font-weight: 600; }
+  .discharge-stop b { font-weight: 800; }
+  /* B: complaint table */
+  table.dc { table-layout: fixed; --cell-y: 4pt; --table-leading: 1.25; }
+  table.dc td { font-size: 11.5pt; }
+  table.dc thead th { font-size: 10pt; }
+  table.dc tbody th { text-align: left; vertical-align: top; font: 800 11.5pt/1.2 "Inter"; color: var(--ink); padding: var(--cell-y) 6pt var(--cell-y) 8pt;
+    border-left: 4pt solid var(--ink); border-bottom: 0.75pt solid var(--rule); text-transform: none; letter-spacing: 0; }
+  table.dc tbody th:first-child { padding-left: 8pt; }
+  table.dc tbody tr:last-child th { border-bottom: none; }
+  /* decision columns: neutral divider + labelled escalation column; neutral row striping */
+  table.dc :is(thead th:last-child, td.esc) { border-left: 1pt solid var(--rule); padding-left: 10pt; }
+  table.dc thead th .subhead { margin-left: 4pt; text-transform: none; letter-spacing: 0; font-weight: 600; font-size: 11.5pt; }
+  table.dc thead th:last-child { color: var(--ink); background: #fff; }
+  table.dc.stripe tbody tr:nth-child(even) > th { background: color-mix(in srgb, var(--ink) 4.5%, white); }
+  .nowrap { white-space: nowrap; }
+  table.dc thead th:first-child { padding-left: 12pt; }
+  table.dc td:first-of-type { padding-left: 8pt; }
+  table.dc td.esc { color: var(--ink-2); }
+  table.dc td.esc b { color: var(--ink); }
+  table.dc .lc { color: var(--ink); font-weight: 600; }
+  table.dc .lc .tag { margin-right: 2pt; }
+  table.dc .st { color: var(--stop); font-weight: 700; }
+  /* severe-range BP line: hypertension topic colour, not stop-red (V4, C8) */
+  table.dc .sev { color: var(--ink); font-weight: 700; }
+  table.dc .sev .deadline { vertical-align: .05em; }
+  .gate li.att b.k { color: var(--ink); }
+  .lfx { white-space: nowrap; }
+  /* lower grid: lettered pairs read across */
+  .pairs { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--gap); align-items: stretch; }
+  .pairs > .panel > .box.local:last-child { margin-top: auto; }
+  .lead { color: var(--ink); }
+  .rail.dcr { grid-template-columns: 0.85in minmax(0, 1fr); font-size: var(--body); line-height: 1.28; }
+  .rail.dcr > .do { font-weight: 400; }
+  .rail.dcr > .when { color: var(--ink); }
+  /* consecutive rails own their spacing (fo3 #2) */
+  .rail-list { display: flex; flex-direction: column; gap: 0; }
+  .rail-list > .rail { margin: 0; padding-block: calc(4pt / var(--k)); }
+  .rail-list > .rail + .rail { border-top: calc(.75pt / var(--k)) solid var(--rule); }
+  .rail-list > .rail:first-child { padding-top: 0; }
+  .rail-list > .rail:last-child { padding-bottom: 0; }
+  /* D: patient-facing warning signs */
+  .help .urgent-head { font-size: 13pt; line-height: 1.2; }
+  .signs { list-style: none; columns: 2; column-gap: 12pt; font: 400 11.5pt/1.2 "Inter"; }
+  .signs > li { border-left: 1.5pt solid var(--rule); padding: 1pt 0 1pt 7pt; margin-bottom: 4pt; break-inside: avoid; }
+  .signs > li b { font-weight: 800; }
+  .say { font: 800 15.5pt/1.2 "Inter"; color: var(--ink); margin-top: 2pt; }
+  .say q { quotes: "“" "”"; color: var(--stop); }
+  .route { display: grid; grid-template-columns: max-content max-content minmax(0, 1fr); gap: 6pt; }
+  .route > div { background: var(--t-stop); border-top: 0; border-left: calc(4pt / var(--k)) solid var(--stop); padding: 3pt 6pt 4pt; font: 600 11.5pt/1.2 "Inter"; }
+  .route > div > span { display: block; font-weight: 400; }
+  .route > div > b { display: block; font-weight: 800; }
+  .help .box.local { font-size: 11.5pt; font-weight: 600; margin-top: 0; }
+  .dfoot { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8pt; align-items: stretch; }
+  .help .box.local .lfx { display: block; }
+  /* F: condition → action list */
+  .kv.wk { grid-template-columns: 0.98in minmax(0, 1fr); gap: 3pt 9pt; font-size: var(--body); line-height: 1.28; }
+  .kv.wk dt { color: var(--ink); white-space: normal; }
+  .kv.wk dd + dt, .kv.wk dd + dt + dd { border-top: 0.75pt solid var(--rule); padding-top: 3pt; }
+  /* G: teach-back prompts */
+  .tb { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 4pt 10pt; font: 600 11.5pt/1.26 "Inter"; }
+  .tb > li { border-left: 3pt solid var(--ink); padding-left: 7pt; }
+  /* H: documentation checklist */
+  ul.ls.check.doc { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3pt 10pt; font-size: var(--body); line-height: 1.24; }
+  .ph.inl .src { grid-column: 3; grid-row: 1; text-align: right; align-self: baseline; padding-inline-start: 0; }
+  .ph.inl.wscope { grid-template-columns: auto auto minmax(0, 1fr) auto; }
+  .ph.inl.wscope .scope { grid-column: 3; grid-row: 1; align-self: baseline; padding-inline-start: 0; color: var(--ink); font: 600 10pt/1.25 "Inter"; }
+  .ph.inl.wscope .src { grid-column: 4; }
+  .box.local.pending-plan::before { content: "LOCAL · PENDING-RESULT PLAN"; }
+  .pending-plan .field-row { display: flex; flex-wrap: wrap; column-gap: 10pt; }
+  .pending-plan .field-row + .field-row { margin-top: 2pt; }
+  .duo { display: grid; grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr); gap: 0.16in; align-items: center; }
+  .duo > .box.local { margin-top: 4pt; }
+  .pairs > .panel > .duo:last-child { margin-top: auto; }
+  .sheet > .pairs, .sheet > .panel { flex: none; }
+  .sheet > .panel + .panel, .sheet > .panel + .pairs { margin-top: var(--gap); }
+</style><link rel="stylesheet" href="../src/css/reading.css"><script>document.documentElement.className='js'</script></head>
+<body class="reading" style="--rc: #3B4C61;"><nav class="rbar"><a href="../index.html" id="rback" aria-label="All sheets"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5l-7 7 7 7"></path></svg><span>All</span></a><a class="here" href="#list"><b>21</b><span>Before discharge</span></a><a href="../index.html#find" aria-label="Search all sheets"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"></circle><path d="M15 15l5 5"></path></svg></a><a href="../call.html" aria-label="Who to call"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h3.2l1.6 4.2-2 1.6a12 12 0 0 0 5.9 5.9l1.6-2 4.2 1.6V18a2.5 2.5 0 0 1-2.7 2.5A15.8 15.8 0 0 1 3.5 6.2 2.5 2.5 0 0 1 6 3.5z"></path></svg></a><a id="rposter" href="../src/posters/21-before-discharge.html#poster">Poster</a></nav><main class="sheet  c-wf" style="--rc: #3B4C61;"><header class="rhead"><p class="rk">L&amp;D triage · pregnant ≥ 20 wk · triage → home</p><h1><b>21</b>Before discharge</h1><div class="rsub">Evaluate <b>A</b> → check the complaint <b>B</b> → plan <b>C–F</b> → teach-back <b>G</b> → document <b>H</b>.<br><span class="muted">Doses, algorithms and trauma observation thresholds → linked sheets.</span><br>After birth: maternal care <a href="06.html" class="xlink"><span class="xref c-wf">Sheet&nbsp;6</span></a>&nbsp;· mother-baby discharge <a href="25.html" class="xlink"><span class="xref c-wf">Sheet&nbsp;25</span></a></div><p class="rsee">See also<a href="01.html">1 Triage</a><a href="03.html">3 Labor &amp; EFM</a><a href="06.html">6 Postpartum</a><a href="26.html">26 Induction&nbsp;· labor</a><a href="27.html">27 OB/GYN consult</a></p></header><p class="rall" id="list"><button class="" type="button" id="rall">Open all</button></p><div class="rp c-wf" data-t="Home only when all are met" data-id="A"><button class="rsum" type="button" aria-controls="s-A" aria-expanded="false"><b>A</b><span><strong>Home only when all are met</strong><em>Home only if repeat vitals normal or explained, fetal assessment reassuring, applicable B rows met, FM attending agrees</em></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 10l6 6 6-6"></path></svg></button><button class="rshut" type="button" aria-controls="s-A" aria-label="Close A, Home only when all are met"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 14l6-6 6 6"></path></svg></button><div class="rbody" id="s-A"><section class="panel c-wf" id="p-A">
+    <div class="ph inl wscope"><span class="num">A</span><h2>Home only when all are met</h2><span class="scope">The MFTI prioritizes evaluation; it does not replace the complete maternal / fetal evaluation.</span><span class="src">ACOG CO 667 (2016)&nbsp;· AWHONN MFTI FAQ (2022)</span></div>
+    <div class="urgent-head discharge-stop"><span><b>Unresolved concern, worsening symptoms or discordant findings → pause discharge; reassess + tell the FM attending</b> <a href="27.html" class="xlink"><span class="xref c-wf">Sheet&nbsp;27</span></a> Severe BP, significant bleeding or maternal / fetal compromise <a href="01.html" class="xlink"><span class="xref c-wf">Sheet&nbsp;1</span></a> <a href="02.html" class="xlink"><span class="xref c-wf">Sheet&nbsp;2</span></a></span></div>
+    <div class="gate rv-stack">
+      <ul class="ls check">
+        <li><b class="k">Diagnosis named:</b> a working diagnosis&nbsp;— or the remaining uncertainty stated in one line. Complaint, GA / best EDD and risks reviewed.</li>
+        <li><b class="k">Repeat vitals + symptoms</b> after observation / treatment: normal, or each abnormal finding explained and met by its row in <b>B</b>. Symptoms controlled on the home plan; oral fluids / medicines tolerated when relevant.</li>
+      </ul>
+      <ul class="ls check">
+        <li><b class="k">Fetal assessment</b> fits GA + indication; interpreted and reassuring <a href="03.html#p-A" class="xlink"><span class="xref c-fet">3&nbsp;· A</span></a></li>
+        <li><b class="k">Every applicable row in B met;</b> name any unmet criterion.</li>
+        <li><b class="k">Plan in hand:</b> follow-up booked and each pending result owned (<b>C</b>); medicines, language, safety and transport solved (<b>F</b>).</li>
+      </ul>
+
+      <div class="g3">
+        <ul class="ls check">
+          <li><b class="k">Teach-back done:</b> patient states return signs, where to go and how (<b>D</b>, <b>G</b>).</li>
+          <li class="att"><b class="k">FM attending agrees</b> with the disposition before the patient leaves <a href="04.html#p-B" class="xlink"><span class="xref c-wf">4&nbsp;· B</span></a></li>
+        </ul>
+        <div class="box local small"><span class="lfx rv-soft">Disposition clinician <span class="lfv lun" data-local="maternal_disposition_clinician" title="Not set: ask attending">Not set: ask attending</span> <a href="27.html#p-F" class="xlink"><span class="xref c-wf">27&nbsp;· F</span></a></span>&nbsp;· <span class="lfx rv-soft">attending-review exceptions <span class="lfv lun" data-local="triage_attending_review_exceptions" title="Not set: ask attending">not set</span></span>&nbsp;· <span class="lfx">discharge order / workflow <span class="lfv lun" data-local="triage_discharge_workflow" title="Not set: ask attending">not set</span></span></div>
+      </div>
+    </div>
+  </section><p class="rerr"><a class="" href="../report.html#21/A">Report an error in 21 · A</a></p></div></div><div class="rp c-wf" data-t="Complaint check — before home" data-id="B"><button class="rsum" type="button" aria-controls="s-B" aria-expanded="false"><b>B</b><span><strong>Complaint check — before home</strong><em>Row unmet or uncertain: keep evaluating. SBP ≥ 160 or DBP ≥ 110: recheck ≤ 15 min; still severe: treat within 30–60 min</em></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 10l6 6 6-6"></path></svg></button><button class="rshut" type="button" aria-controls="s-B" aria-label="Close B, Complaint check — before home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 14l6-6 6 6"></path></svg></button><div class="rbody" id="s-B"><section class="panel c-wf" id="p-B">
+    <div class="ph inl"><span class="num">B</span><h2>Complaint check&nbsp;— before home</h2><span class="src">ACOG CO 766&nbsp;· PB 171&nbsp;· PB 217&nbsp;· CO 828&nbsp;· PB 222&nbsp;· SMFM Consult 44&nbsp;· CO 723&nbsp;· PB 189&nbsp;· CC 4 (2023)&nbsp;· treatment regimens stay on the linked sheets</span></div>
+    <table class="t dc stripe rv-cards">
+      <colgroup><col style="width:12%"><col style="width:47%"><col style="width:41%"></colgroup>
+      <thead><tr><th>Complaint</th><th>Required before home</th><th>Criteria unmet or uncertain <span class="subhead">→ continue the linked evaluation pathway</span></th></tr></thead>
+      <tbody>
+        <tr class="c-lab"><th data-x="0">Labor rule-out</th>
+          <td data-x="1" data-l="Required before home"><div class="rv-cell"><b>Term / latent:</b> maternal + fetal status reassuring; coping at home; shared self-care and reassessment plan. <b>Preterm:</b> indicated evaluation complete; no progressive cervical change or unresolved PTL concern.</div></td>
+          <td class="esc rv-long" data-x="2" data-l="Criteria unmet or uncertain → continue the linked evaluation pathway"><div class="rv-cell">Pain / fatigue may warrant admission. <a href="01.html#p-E" class="xlink"><span class="xref c-lab">1&nbsp;· E</span></a> <a href="01.html#p-F" class="xlink"><span class="xref c-ptl">1&nbsp;· F</span></a> <a href="03.html#p-B" class="xlink"><span class="xref c-lab">3&nbsp;· B</span></a> <a href="26.html#p-F" class="xlink"><span class="xref c-lab">26&nbsp;· F</span></a> <span class="lc"><span class="lfx rv-soft"><span class="tag local">Local</span> observation / repeat exam <span class="lfv lun" data-local="labor_rule_out_observation" title="Not set: ask attending">Not set: ask attending</span></span>&nbsp;· <span class="lfx">reassessment <span class="lfv lun" data-local="labor_rule_out_reassessment" title="Not set: ask attending">not set</span></span></span></div></td></tr>
+        <tr class="c-ptl"><th data-x="0">ROM rule-out</th>
+          <td data-x="1" data-l="Required before home"><div class="rv-cell">Clinical evaluation supports intact membranes; discordant findings resolved; no infection, bleeding, labor or fetal concern. <b>A negative adjunct test or normal fluid volume alone does not establish intact membranes.</b></div></td>
+          <td class="esc rv-long" data-x="2" data-l="Criteria unmet or uncertain → continue the linked evaluation pathway"><div class="rv-cell">Persistent leakage / uncertain diagnosis → <b>reassess</b>. Confirmed ROM → separate disposition <span class="nowrap">pathway <a href="01.html#p-D" class="xlink"><span class="xref c-ptl">1&nbsp;· D</span></a></span> <span class="lc"><span class="lfx rv-soft"><span class="tag local">Local</span> equivocal-test pathway / recheck <span class="lfv lun" data-local="rom_equivocal_pathway" title="Not set: ask attending">not set</span></span></span></div></td></tr>
+        <tr class="c-fet"><th data-x="0">Decreased fetal movement</th>
+          <td data-x="1" data-l="Required before home"><div class="rv-cell">GA-appropriate assessment reassuring; concern resolved; no other indication for surveillance / delivery. Single resolved episode + reassuring evaluation + no other indication → <b>no automatic repeat surveillance</b>.</div></td>
+          <td class="esc rv-long" data-x="2" data-l="Criteria unmet or uncertain → continue the linked evaluation pathway"><div class="rv-cell">Persistent concern or abnormal testing → <b>FM attending review (A)</b> <a href="01.html#p-H" class="xlink"><span class="xref c-fet">1&nbsp;· H</span></a> <a href="03.html#p-A" class="xlink"><span class="xref c-fet">3&nbsp;· A</span></a> Recurrent decrease → <b>prompt reassessment</b>.</div></td></tr>
+        <tr class="c-htn"><th data-x="0">Hypertension / preeclampsia evaluation</th>
+          <td data-x="1" data-l="Required before home"><div class="rv-cell">BP trend, symptoms, indicated labs and fetal assessment reviewed; no severe features; diagnosis / GA permits outpatient care; monitoring feasible. <span class="lc"><span class="lfx rv-soft"><span class="tag local">Local</span> next BP / review <span class="lfv lun" data-local="triage_htn_next_bp" title="Not set: ask attending">not set</span></span>&nbsp;· <span class="lfx">reviewer <span class="lfv lun" data-local="triage_htn_bp_reviewer" title="Not set: ask attending">not set</span></span></span></div></td>
+          <td class="esc rv-long" data-x="2" data-l="Criteria unmet or uncertain → continue the linked evaluation pathway"><div class="rv-cell"><span class="sev">SBP ≥ 160 or DBP ≥ 110 → recheck ≤ 15&nbsp;min (sooner OK)&nbsp;· still severe → treat within <span class="deadline topic c-htn">30–60&nbsp;min</span>&nbsp;· tell FM attending now</span> <a href="02.html#p-B" class="xlink"><span class="xref c-htn">2&nbsp;· B</span></a> Gestational HTN / preeclampsia <b>≥ 37w0d → delivery</b> <a href="01.html#p-C" class="xlink"><span class="xref c-htn">1&nbsp;· C</span></a></div></td></tr>
+        <tr class="c-hem"><th data-x="0">Vaginal bleeding</th>
+          <td data-x="1" data-l="Required before home"><div class="rv-cell"><b>Individualized disposition: FM attending (A)</b> <span class="tag local">Local</span> Maternal status stable; fetal assessment reassuring; no active pathologic bleeding or unresolved labor / abruption concern; cause + placental location assessed. Rh / indicated RhIG addressed <a href="01.html#p-B" class="xlink"><span class="xref c-hem">1&nbsp;· B</span></a> <a href="01.html#p-J" class="xlink"><span class="xref c-hem">1&nbsp;· J</span></a> <b>Normal US does not exclude abruption.</b></div></td>
+          <td class="esc rv-long" data-x="2" data-l="Criteria unmet or uncertain → continue the linked evaluation pathway"><div class="rv-cell">Previa / vasa previa, recurrent or unexplained bleeding → <b>explicit specialist plan</b>. <span class="lc"><span class="lfx"><span class="tag local">Local</span> observation <span class="lfv lun" data-local="bleeding_observation" title="Not set: ask attending">not set</span></span>&nbsp;· <span class="lfx">follow-up <span class="lfv lun" data-local="bleeding_followup" title="Not set: ask attending">not set</span></span></span></div></td></tr>
+        <tr class="c-trm"><th data-x="0">Trauma / MVA</th>
+          <td data-x="1" data-l="Required before home"><div class="rv-cell">Required maternal / fetal observation complete; no criterion for extended observation; injuries addressed; obstetric + trauma disposition agreed. Indicated FMH testing / RhIG addressed <a href="01.html#p-I" class="xlink"><span class="xref c-trm">1&nbsp;· I</span></a> <a href="01.html#p-J" class="xlink"><span class="xref c-hem">1&nbsp;· J</span></a> <b>Counsel</b> about delayed pain, uterine tenderness, contractions, bleeding, leaking and decreased movement. <span class="lc"><span class="lfx"><span class="tag local">Local</span> follow-up <span class="lfv lun" data-local="trauma_followup" title="Not set: ask attending">not set</span></span></span></div></td>
+          <td class="esc rv-long" data-x="2" data-l="Criteria unmet or uncertain → continue the linked evaluation pathway"><div class="rv-cell">Criterion for extended observation met → <b>continue observation</b>. <span class="lc"><span class="lfx rv-soft"><span class="tag local">Local</span> observation pathway <span class="lfv lun" data-local="trauma_observation_pathway" title="Not set: ask attending">not set</span></span></span></div></td></tr>
+        <tr class="c-wf"><th data-x="0">Abdominal pain</th>
+          <td data-x="1" data-l="Required before home"><div class="rv-cell">Reassessment + indicated tests complete; no unresolved obstetric / surgical concern; symptoms manageable with home plan.</div></td>
+          <td class="esc rv-long" data-x="2" data-l="Criteria unmet or uncertain → continue the linked evaluation pathway"><div class="rv-cell">Persistent focal, severe, worsening or unexplained pain → <b>further evaluation</b> <a href="01.html#p-L" class="xlink"><span class="xref c-wf">1&nbsp;· L</span></a> If uncertainty remains, explain it and specify reassessment. <span class="lc"><span class="lfx"><span class="tag local">Local</span> time / location <span class="lfv lun" data-local="abd_pain_reassessment" title="Not set: ask attending">not set</span></span></span></div></td></tr>
+        <tr class="c-wf"><th data-x="0">Vomiting</th>
+          <td data-x="1" data-l="Required before home"><div class="rv-cell"><b>New after 20&nbsp;wk → evaluate another cause</b> <a href="01.html#p-M" class="xlink"><span class="xref c-wf">1&nbsp;· M</span></a> Cause assessed; hydration restored; concerning metabolic findings addressed; oral fluids / planned medicines retained.</div></td>
+          <td class="esc rv-long" data-x="2" data-l="Criteria unmet or uncertain → continue the linked evaluation pathway"><div class="rv-cell">Persistent dehydration, severe pain, neurologic symptoms or concerning maternal / fetal findings → <b>continue evaluation / admit</b>. <span class="lc"><span class="lfx"><span class="tag local">Local</span> oral challenge <span class="lfv lun" data-local="vomiting_oral_challenge" title="Not set: ask attending">not set</span></span>&nbsp;· <span class="lfx">symptom / lab recheck <span class="lfv lun" data-local="vomiting_recheck" title="Not set: ask attending">not set</span></span></span></div></td></tr>
+        <tr class="c-inf"><th data-x="0">UTI / cystitis</th>
+          <td data-x="1" data-l="Required before home"><div class="rv-cell">No upper-tract / systemic findings; oral treatment tolerated and obtainable; urine culture sent; susceptibility review assigned. <span class="lc"><span class="lfx rv-soft"><span class="tag local">Local</span> culture reviewer <span class="lfv lun" data-local="pending_result_owner" title="Not set: ask attending">not set</span></span>&nbsp;· <span class="lfx">review deadline <span class="lfv lun" data-local="pending_result_review_deadline" title="Not set: ask attending">not set</span></span>&nbsp;· <span class="lfx">symptom recheck <span class="lfv lun" data-local="uti_symptom_recheck" title="Not set: ask attending">not set</span></span></span></div></td>
+          <td class="esc rv-long" data-x="2" data-l="Criteria unmet or uncertain → continue the linked evaluation pathway"><div class="rv-cell">Regimen + follow-up policy <a href="08.html#p-A" class="xlink"><span class="xref c-inf">8&nbsp;· A</span></a> Upper-tract or systemic findings → <b>manage as suspected pyelonephritis</b> (next row).</div></td></tr>
+        <tr class="c-inf"><th data-x="0">Suspected pyelo­nephritis</th>
+          <td data-x="1" data-l="Required before home"><div class="rv-cell"><span class="st">Initially inpatient</span> <a href="08.html#p-A" class="xlink"><span class="xref c-inf">8&nbsp;· A</span></a> Fever, flank / CVA pain, systemic illness or vomiting requires reassessment; <span class="st">do not clear as uncomplicated cystitis.</span></div></td>
+          <td class="esc rv-long" data-x="2" data-l="Criteria unmet or uncertain → continue the linked evaluation pathway"><div class="rv-cell">Discharge after inpatient pyelonephritis treatment belongs in the infection pathway.</div></td></tr>
+      </tbody>
+    </table>
+  </section><p class="rerr"><a class="" href="../report.html#21/B">Report an error in 21 · B</a></p></div></div><div class="rp c-wf" data-t="Next encounter + every pending result" data-id="C"><button class="rsum" type="button" aria-controls="s-C" aria-expanded="false"><b>C</b><span><strong>Next encounter + every pending result</strong><em>Gestational HTN/preeclampsia, no severe features, outpatient: visit ≥ weekly, labs weekly, fetal testing twice weekly</em></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 10l6 6 6-6"></path></svg></button><button class="rshut" type="button" aria-controls="s-C" aria-label="Close C, Next encounter + every pending result"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 14l6-6 6 6"></path></svg></button><div class="rbody" id="s-C"><section class="panel c-wf" id="p-C">
+      <div class="ph"><span class="num">C</span><h2>Next encounter + every pending result</h2><span class="src">ACOG PB 222 (2020)&nbsp;· ACOG/SMFM CO 828 (2021)&nbsp;· ACOG CO 517 (2012)&nbsp;· owner / deadline fields are LOCAL</span></div>
+      <div class="small"><b>Before departure:</b> specify next visit, BP check, lab review and fetal test as indicated.</div>
+      <div class="box local small"><span class="lfx">Purpose ____</span>&nbsp;· <span class="lfx">date / time ____</span>&nbsp;· <span class="lfx">location ____</span>&nbsp;· <span class="lfx">receiving clinician ____</span>&nbsp;· <span class="lfx">scheduling confirmed ____</span></div>
+      <div class="small c-htn"><b class="lead">Established outpatient gestational HTN / preeclampsia, no severe features:</b> Serial BP / symptom assessment; <b>at least weekly in-person review + weekly labs; fetal surveillance twice weekly; ultrasound: fluid at least weekly, growth every 3–4&nbsp;wk.</b> Reassess sooner for change.</div>
+      <div class="small c-htn"><b class="lead">Elevated BP, no established diagnosis:</b> <span class="tag local">Local</span> next BP / clinical review <span class="lfv lun" data-local="triage_htn_next_bp" title="Not set: ask attending">Not set: ask attending</span>. Today’s reassuring evaluation does not exclude evolving disease.</div>
+      <div class="box local small pending-plan">
+        <div class="field-row"><span class="lfx">Test ____</span><span class="lfx">expected availability ____</span><span class="lfx">review deadline <span class="lfv lun" data-local="pending_result_review_deadline" title="Not set: ask attending">not set</span></span><span class="lfx">action for abnormal result ____</span></div>
+        <div class="field-row"><span class="lfx">Reviewing clinician / team <span class="lfv lun" data-local="pending_result_owner" title="Not set: ask attending">not set</span></span><span class="lfx">backup <span class="lfv lun" data-local="pending_result_backup" title="Not set: ask attending">not set</span></span><span class="lfx">patient-contact owner <span class="lfv lun" data-local="patient_contact_owner" title="Not set: ask attending">not set</span></span><span class="lfx">handoff accepted by ____</span></div>
+        <div class="field-row"><span class="lfx">Safe contact method ____</span><span class="lfx">escalation if unreachable <span class="lfv lun" data-local="unreachable_escalation" title="Not set: ask attending">not set</span></span></div>
+      </div>
+      <div class="small">Document review, contact and action. <b>Portal release alone does not complete the LOCAL callback plan.</b></div>
+      <div class="xs muted">Cuff / log technique <a href="11.html#p-E" class="xlink"><span class="xref c-htn">11&nbsp;· E</span></a> The 72-h / 7–10-day postpartum BP intervals on 06 / 11 are not antepartum triage follow-up rules.</div>
+    </section><p class="rerr"><a class="" href="../report.html#21/C">Report an error in 21 · C</a></p></div></div><div class="rp c-stop" data-t="Get help now — do not wait for the next visit" data-id="D"><button class="rsum" type="button" aria-controls="s-D" aria-expanded="false"><b>D</b><span><strong>Get help now — do not wait for the next visit</strong><em>Severe headache, vision change, fever ≥ 100.4 °F, trouble breathing, less movement, bleeding &gt; spotting: care right away</em></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 10l6 6 6-6"></path></svg></button><button class="rshut" type="button" aria-controls="s-D" aria-label="Close D, Get help now — do not wait for the next visit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 14l6-6 6 6"></path></svg></button><div class="rbody" id="s-D"><section class="panel c-stop help" id="p-D">
+      <div class="ph"><span class="num">D</span><h2>Get help now&nbsp;— do not wait for the next visit</h2><span class="src">CDC HEAR HER (2024)&nbsp;· show and read with the patient&nbsp;· postpartum bleeding thresholds <a href="06.html" class="xlink"><span class="xref c-wf">Sheet&nbsp;6</span></a></span></div>
+      <div class="urgent-head">Any of these, now or at home → get care right away <span class="deadline">Now</span></div>
+      <ul class="signs" style="columns: 1;">
+        <li><b>Headache:</b> severe, won’t go away or getting worse</li>
+        <li><b>Fainting</b> or dizziness that won’t go away</li>
+        <li><b>Changes in vision</b></li>
+        <li><b>Fever:</b> 100.4 °F / 38&nbsp;°C or higher</li>
+        <li><b>Marked swelling</b> of face or hands</li>
+        <li><b>Thoughts of harming</b> yourself or the baby</li>
+        <li><b>Trouble breathing</b></li>
+        <li><b>Chest discomfort</b> or racing / irregular heartbeat</li>
+        <li><b>Severe vomiting</b> or can’t keep fluids down</li>
+        <li><b>Severe belly pain</b> that won’t go away</li>
+        <li><b>Baby moving less</b> or stopped moving</li>
+        <li><b>Bleeding</b> more than spotting, leaking fluid or bad-smelling discharge</li>
+        <li><b>Painful, red or swollen</b> arm or leg, especially one side</li>
+        <li><b>Sudden overwhelming</b> weakness or tiredness</li>
+      </ul>
+      <div class="say">Something feels wrong? Seek care. Say: <q>I am pregnant.</q></div>
+      <div class="dfoot rv-stack">
+        <div class="route rv-stack">
+          <div><span>Urgent symptoms →</span><b>get medical care now</b></div>
+          <div><span>Life-threatening →</span><b>call 911</b></div>
+          <div><span>Can’t reach your care team →</span><b>go to the emergency department</b></div>
+        </div>
+        <div class="box local"><span class="lfx rv-soft">L&amp;D number <span class="lfv lun" data-local="ld_phone" title="Not set: ask charge RN">Not set: ask charge RN</span></span><span class="lfx rv-soft">return location <span class="lfv lun" data-local="antepartum_return_location" title="Not set: ask charge RN">not set</span></span></div>
+      </div>
+    </section><p class="rerr"><a class="" href="../report.html#21/D">Report an error in 21 · D</a></p></div></div><div class="rp c-wf" data-t="Labor + fetal movement" data-id="E"><button class="rsum" type="button" aria-controls="s-E" aria-expanded="false"><b>E</b><span><strong>Labor + fetal movement</strong><em>&lt; 37 wk: regular or frequent tightening, even painless: call now. Any GA, less movement: contact L&amp;D promptly</em></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 10l6 6 6-6"></path></svg></button><button class="rshut" type="button" aria-controls="s-E" aria-label="Close E, Labor + fetal movement"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 14l6-6 6 6"></path></svg></button><div class="rbody" id="s-E"><section class="panel c-wf" id="p-E">
+      <div class="ph"><span class="num">E</span><h2>Labor + fetal movement</h2><span class="src">ACOG FAQ087 (2023)&nbsp;· FAQ004 (rev. 2025)&nbsp;· ACOG/SMFM CO 828&nbsp;· parity-specific numbers are LOCAL</span></div>
+      <div class="rail-list">
+        <div class="rail dcr c-ptl"><span class="when">&lt; 37&nbsp;wk</span><span class="do"><b>Call now / return for assessment for any of these:</b> regular or frequent tightening (<b>even painless</b>), pelvic pressure, persistent dull backache, cramps, changed discharge or leaking. Do not wait for a term contraction pattern.</span></div>
+        <div class="rail dcr c-lab"><span class="when">≥ 37&nbsp;wk</span><span class="do">Increasingly strong, regular contractions → follow individualized plan (LOCAL triggers below). After outpatient ripening <a href="26.html#p-C" class="xlink"><span class="xref c-lab">26&nbsp;· C</span></a></span></div>
+        <div class="rail dcr c-stop"><span class="when">Any GA</span><span class="do">Water breaking, heavy bleeding, severe continuous pain or less movement → <b>urgent assessment.</b></span></div>
+        <div class="rail dcr c-fet"><span class="when">Movement</span><span class="do">Know the baby’s usual pattern. Reduced / absent movement → <b>contact L&amp;D promptly, even after reassuring testing today.</b> A count must not override concern about a clear change.</span></div>
+      </div>
+      <div class="box local small"><div><b>≥ 37&nbsp;wk call / return —</b> <span class="lfx rv-soft">first birth <span class="lfv lun" data-local="term_return_first_birth" title="Not set: ask attending">Not set: ask attending</span></span>&nbsp;· <span class="lfx">previous birth <span class="lfv lun" data-local="term_return_previous_birth" title="Not set: ask attending">not set</span></span>&nbsp;· <span class="lfx rv-soft">prior rapid birth, long travel or other risk: earlier-return trigger <span class="lfv lun" data-local="earlier_return_trigger" title="Not set: ask attending">not set</span></span></div><div class="mt1"><b>If formal counting prescribed:</b> <span class="lfx">start GA <span class="lfv lun" data-local="fetal_movement_start_ga" title="Not set: ask attending">not set</span></span>&nbsp;· <span class="lfx">method <span class="lfv lun" data-local="fetal_movement_method" title="Not set: ask attending">not set</span></span>&nbsp;· <span class="lfx">action threshold <span class="lfv lun" data-local="fetal_movement_action_threshold" title="Not set: ask attending">not set</span></span></div></div>
+    </section><p class="rerr"><a class="" href="../report.html#21/E">Report an error in 21 · E</a></p></div></div><div class="rp c-wf" data-t="Make the home plan workable" data-id="F"><button class="rsum" type="button" aria-controls="s-F" aria-expanded="false"><b>F</b><span><strong>Make the home plan workable</strong><em>No prenatal care: confirm dating; indicated HIV, HBV, HCV, syphilis testing; name clinician. IPV: see patient alone</em></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 10l6 6 6-6"></path></svg></button><button class="rshut" type="button" aria-controls="s-F" aria-label="Close F, Make the home plan workable"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 14l6-6 6 6"></path></svg></button><div class="rbody" id="s-F"><section class="panel c-wf" id="p-F">
+      <div class="ph"><span class="num">F</span><h2>Make the home plan workable <small>substance use <a href="24.html#p-B" class="xlink"><span class="xref c-wf">24&nbsp;· B–D</span></a></small></h2><span class="src">CDC (2024)&nbsp;· ACOG CS 23 (2025)&nbsp;· CO 518 (2012)&nbsp;· CS 11 (2024)&nbsp;· ACOG/ASAM CO 711 (2017)</span></div>
+      <dl class="kv wk">
+        <dt>No prenatal care</dt><dd>Confirm best dating / available records; review missing prenatal evaluation; obtain indicated <b>HIV, HBV, HCV and syphilis</b> testing. Identify receiving prenatal clinician; assign pending results.</dd>
+        <dt>Language&nbsp;· access</dt><dd>Ask preferred spoken / written language and communication needs. <b>Qualified medical interpreter</b>; understandable translated instructions / accommodations.</dd>
+        <dt>Safety&nbsp;· IPV</dt><dd>Intimate partner violence (IPV): speak with patient <b>alone</b>; professional interpreter. Explain confidentiality limits before screening. Assess safe destination / contact; offer advocacy + patient-directed safety plan.</dd>
+        <dt>Transport&nbsp;· resources</dt><dd>Confirm ride home + return route, pharmacy / medicine access, housing, food, telephone. Barriers that defeat necessary outpatient monitoring → <b>escalate for an achievable disposition.</b></dd>
+        <dt>Substance use</dt><dd>Nonjudgmental verbal screen; assess intoxication / withdrawal + immediate safety. Continue prescribed treatment; offer linkage. <b>Toxicology testing requires informed consent</b> + explanation of implications.</dd>
+      </dl>
+      <div class="box local small"><span class="lfx">Prenatal appt <span class="lfv lun" data-local="prenatal_appt_booking" title="Not set: ask attending">Not set: ask attending</span></span>&nbsp;· <span class="lfx rv-soft">interim contact <span class="lfv lun" data-local="interim_contact" title="Not set: ask charge RN">Not set: ask charge RN</span></span>&nbsp;· <span class="lfx">interpreter access <span class="lfv lun" data-local="interpreter_access" title="Not set: ask charge RN">not set</span></span>&nbsp;· <span class="lfx">advocate / SW <span class="lfv lun" data-local="advocate_social_work" title="Not set: ask charge RN">not set</span></span>&nbsp;· <span class="lfx rv-soft">resources <span class="lfv lun" data-local="community_resources" title="Not set: ask attending">not set</span></span>&nbsp;· <span class="lfx">addiction service <span class="lfv lun" data-local="addiction_service" title="Not set: ask charge RN">not set</span></span></div>
+    </section><p class="rerr"><a class="" href="../report.html#21/F">Report an error in 21 · F</a></p></div></div><div class="rp c-wf" data-t="Teach-back before departure" data-id="G"><button class="rsum" type="button" aria-controls="s-G" aria-expanded="false"><b>G</b><span><strong>Teach-back before departure</strong><em>Patient states findings, return symptoms, where to go, medicines and follow-up in own words; gaps: re-explain, repeat</em></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 10l6 6 6-6"></path></svg></button><button class="rshut" type="button" aria-controls="s-G" aria-label="Close G, Teach-back before departure"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 14l6-6 6 6"></path></svg></button><div class="rbody" id="s-G"><section class="panel c-wf" id="p-G">
+      <div class="ph"><span class="num">G</span><h2>Teach-back before departure</h2><span class="src">ACOG CO 676 (2016)</span></div>
+      <div class="small"><b>Ask the patient to explain in their own words:</b></div>
+      <ul class="tb rv-stack">
+        <li>“What did today’s evaluation show&nbsp;— and what remains uncertain?”</li>
+        <li>“Which symptoms mean return now? Where will you go?”</li>
+        <li>“How will you take medicines / check BP or movement if prescribed?”</li>
+        <li>“When is follow-up? Who will contact you about pending results?”</li>
+      </ul>
+      <div class="duo rv-stack"><div class="small">Plain words + interpreter as needed. Gaps → re-explain → repeat teach-back. Give matching written instructions and a working contact number.</div>
+      <div class="box local small"><span class="lfx">Instruction set <span class="lfv lun" data-local="triage_instruction_set" title="Not set: ask attending">Not set: ask attending</span></span><br><span class="lfx">documentation field <span class="lfv lun" data-local="triage_documentation_field" title="Not set: ask attending">not set</span></span></div></div>
+    </section><p class="rerr"><a class="" href="../report.html#21/G">Report an error in 21 · G</a></p></div></div><div class="rp c-wf" data-t="Document the disposition" data-id="H"><button class="rsum" type="button" aria-controls="s-H" aria-expanded="false"><b>H</b><span><strong>Document the disposition</strong><em>Chart diagnosis/uncertainty, repeat vitals, fetal assessment, why home is appropriate, pending-result owner, teach-back</em></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 10l6 6 6-6"></path></svg></button><button class="rshut" type="button" aria-controls="s-H" aria-label="Close H, Document the disposition"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 14l6-6 6 6"></path></svg></button><div class="rbody" id="s-H"><section class="panel c-wf" id="p-H">
+      <div class="ph"><span class="num">H</span><h2>Document the disposition</h2><span class="src">ACOG CO 517 (2012)&nbsp;· CS 23 (2025) Table 2&nbsp;· checklist fields are LOCAL</span></div>
+      <ul class="ls check doc rv-stack">
+        <li>Complaint + GA / dating</li>
+        <li>Relevant risks</li>
+        <li>Working diagnosis / uncertainty</li>
+        <li>Repeat maternal vitals / symptoms</li>
+        <li>Fetal assessment / interpretation</li>
+        <li>Indicated exams / results</li>
+        <li>Treatment response</li>
+        <li>Why home is appropriate</li>
+        <li>Consultations / decision-maker</li>
+        <li>Medicines / allergies</li>
+        <li>Pending-result owner</li>
+        <li>Next encounter</li>
+        <li>Instructions / interpreter ID</li>
+        <li>Teach-back</li>
+        <li>Safety / transport plan</li>
+      </ul>
+      <div class="duo rv-stack"><div class="small"><b>Recommended care declined:</b> document discussion, patient preferences, alternatives and return plan.</div>
+      <div class="box local small"><span class="lfx">Note template <span class="lfv lun" data-local="triage_note_template" title="Not set: ask attending">Not set: ask attending</span></span><br><span class="lfx">routing / sign-off <span class="lfv lun" data-local="triage_note_routing" title="Not set: ask attending">not set</span></span></div></div>
+    </section><p class="rerr"><a class="" href="../report.html#21/H">Report an error in 21 · H</a></p></div></div><details class="rsrc"><summary>Sources</summary><div><b>Sources:</b> ACOG CO 667 Obstetric Triage (2016); AWHONN MFTI FAQ (2022); ACOG CO 766 Latent Labor (2019); PB 171 Preterm Labor (2016); PB 217 PROM (2020); ACOG/SMFM CO 828 Outpatient Fetal Surveillance (2021); PB 222 Gestational HTN &amp; Preeclampsia (2020), Box 3; SMFM Consult 44 Late-Preterm Bleeding (2018; scope late preterm, broader criteria LOCAL); CO 723 Imaging in Pregnancy (2017); PB 189 NVP (2018); CC 4 UTI in Pregnancy (2023); LOCAL UnityPoint UTI protocol v1.2 (2026); CDC Hear Her Maternal Warning Signs (2024); CO 517 Handoffs (2012); FAQ087 Preterm Labor (2023); FAQ004 When Labor Begins (rev. 2025); CDC Pregnancy Infection Screening (2024); CS 23 Patient–Physician Communication (2025); CO 518 IPV (2012); CS 11 Social &amp; Structural Determinants (2024); ACOG/ASAM CO 711 Opioid Use in Pregnancy (2017); CO 676 Health Literacy (2016). Criteria are a clinical synthesis, not a single national discharge checklist. Items tagged <b>LOCAL</b> are program policy.</div></details></main><nav class="rfoot"><a id="rprev" aria-label="Previous section"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 14l6-6 6 6"></path></svg></a><a class="now" id="rnow" href="#list"><b></b><span>Sections</span></a><a id="rnext" aria-label="Next section"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 10l6 6 6-6"></path></svg></a></nav><script>(function(){
+var qn=function(t){return (t||'').toLowerCase().replace(/[\u00a0\u202f\u2009]/g,' ').replace(/\u00ad/g,'').replace(/[\u2080-\u2089]/g,function(d){return String.fromCharCode(d.charCodeAt(0)-0x2050)}).replace(/\s+/g,' ').replace(/\b\d{1,2}b? · [a-z](?![a-z0-9])/g,'').trim()};
+function qHash(h){h=(h||'').replace(/^#/,'');var i=h.indexOf('~q='),q=[];if(i>=0){try{q=decodeURIComponent(h.slice(i+3)).split(';').filter(Boolean).map(function(w){return w.split('|')})}catch(e){}h=h.slice(0,i)}return{id:h,q:q}}
+function qLine(root,q){
+  if(!root||!q.length)return null;
+  var num=function(f){return /^\d+!?$|^\?/.test(f[0])},some=q.some(function(f){return !num(f)}),R=q.map(function(f){var N=some&&num(f);var L=f.map(function(w,i){w=w.replace(/^\?/,'');var x=/!$/.test(w);if(x)w=w.slice(0,-1);return{r:new RegExp('(^|[^a-z0-9])'+w.replace(/[.*+?^${}()|[\]\\]/g,'\\</body>')+(x?'(?![a-z0-9])':'')),k:N?0.5:i?0.9:1}});L.num=N;return L}),
+  hit=function(t){var n=0,k=0;R.forEach(function(F){var b=0;F.forEach(function(x){if(x.k>b&&x.r.test(t))b=x.k});if(b){if(!F.num)n++;k+=b}});return[n,k]},
+  shown=function(e){return e.getClientRects().length>0},E=[].slice.call(root.querySelectorAll('*')).filter(function(e){return !e.closest('.src,.ph>.num,.band>.lt,summary,script,style')&&(!e.closest('svg')||e.matches('svg'))}),
+  C=[],best=0;
+  E.forEach(function(e,i){var t=qn(e.dataset&&e.dataset.q||(e.querySelector('br,div,p,td,li,span')?e.innerText:0)||e.textContent);if(!t||t.length>420&&!e.matches('img,svg'))return;var h=hit(t);if(!h[0]||!shown(e))return;C.push({e:e,n:h[0],k:h[1],t:t,i:i});if(h[0]>best)best=h[0]});
+  C=C.filter(function(c){return c.n===best});C=C.filter(function(c){return !C.some(function(d){return d!==c&&c.e!==d.e&&c.e.contains(d.e)})});
+  if(!C.length)return null;
+  var row=function(e){var x=e.closest('tr,li,.st,.rv-row,.rv-card>*,dd,dt,p,.m,.fld,h3,h4');return x&&root.contains(x)&&qn(x.textContent).length<600?x:e};
+  // a drug's own line beats a passing mention: bold name, near the start, with a dose
+  C.forEach(function(c){var r=c.row=row(c.e),t=qn(r.innerText||r.textContent),head=+getComputedStyle(c.e).fontWeight>=650;
+    c.s=c.k+(head?1.2:0)+(hit(t.slice(0,16))[0]?1:hit(t.slice(0,40))[0]?0.4:0)+(/\d\s?(mg|mcg|g|units?|ml|mmol|meq|milliunits)\b/.test(t)?1.2:/\d\s?(h|wk|min|d)\b|[<>≥≤]\s?\d/.test(t)?0.4:0)-(c.e.matches('img,svg')?0.3:0)-c.i/1e4});
+  C.sort(function(a,b){return b.s-a.s});return C[0].row}
+function qMark(e){[].forEach.call(document.querySelectorAll('.rhit'),function(x){x.classList.remove('rhit')});if(e)e.classList.add('rhit')}
+
+var P=[].slice.call(document.querySelectorAll('.rp[data-id]')),now=document.getElementById('rnow'),po=document.getElementById('rposter'),pv=document.getElementById('rprev'),nx=document.getElementById('rnext'),b=now.querySelector('b'),s=now.querySelector('span'),all=document.getElementById('rall'),cur=-2,D=document,root=D.documentElement;
+var body=function(p){return p.querySelector('.rbody')},isOpen=function(p){return p.classList.contains('open')};
+function show(p,on){p.classList.toggle('open',on);p.querySelector('.rsum').setAttribute('aria-expanded',on);if(on)body(p).removeAttribute('hidden');else body(p).setAttribute('hidden','until-found');all.textContent=P.every(isOpen)?'Close all':'Open all'}
+var start=!!D.querySelector('main').dataset.open;P.forEach(function(p){show(p,start);
+  p.querySelector('.rsum').addEventListener('click',function(){show(p,true);history.replaceState(null,'','#p-'+p.dataset.id);var t=p.getBoundingClientRect().top;if(t<60)top_(p);p.querySelector('.rshut').focus({preventScroll:true});at()});
+  p.querySelector('.rshut').addEventListener('click',function(){show(p,false);if(location.hash)history.replaceState(null,'',location.pathname);if(p.getBoundingClientRect().top<60)top_(p);p.querySelector('.rsum').focus({preventScroll:true});at()});
+  body(p).addEventListener('beforematch',function(){show(p,true)})});
+root.classList.add('jr');
+all.addEventListener('click',function(){var on=!P.every(isOpen);P.forEach(function(p){show(p,on)});at()});
+addEventListener('beforeprint',function(){P.forEach(function(p){p._o=isOpen(p);show(p,true)})});addEventListener('afterprint',function(){P.forEach(function(p){show(p,p._o)})});
+function pad(){return parseFloat(getComputedStyle(root).scrollPaddingTop)||60}
+function top_(e){scrollBy(0,e.getBoundingClientRect().top-pad())}
+// #p-B opens section B; #p-B~q=words also goes to the line that has them
+function go(h){var x=qHash(h);if(!x.id||x.id==='list'){return false}var e=D.getElementById(x.id);if(!e)return false;var p=e.closest('.rp[data-id]');if(p)show(p,true);var l=p&&qLine(body(p),x.q);qMark(l||(p&&e.closest('.rp')===p&&/^p-/.test(x.id)?p.querySelector('.band,.ph')||null:e));
+  if(l){var r=l.getBoundingClientRect(),a=p.getBoundingClientRect().top;if(r.bottom-a<innerHeight-pad()-70)top_(p);else scrollBy(0,r.top-Math.max(pad()+16,innerHeight*.22))}else top_(p&&/^p-/.test(x.id)&&e.getBoundingClientRect().top-p.getBoundingClientRect().top<90?p:e);at();return true}
+function set(i){if(i===cur)return;cur=i;var p=P[i];po.hash=p?'p-'+p.dataset.id:'poster';b.textContent=p&&/^[A-Z]$/.test(p.dataset.id)?p.dataset.id:'';s.textContent=p?p.dataset.t:'Sections';[[pv,i-1],[nx,i+1]].forEach(function(x){var q=P[x[1]];if(x[1]===-1&&i===0){x[0].href='#list';x[0].removeAttribute('aria-disabled')}else if(q){x[0].href='#p-'+q.dataset.id;x[0].removeAttribute('aria-disabled')}else{x[0].removeAttribute('href');x[0].setAttribute('aria-disabled','true')}})}
+function at(){var i=-1;for(var k=0;k<P.length;k++)if(isOpen(P[k])&&P[k].getBoundingClientRect().top<=140)i=k;if(i>=0&&P[i].getBoundingClientRect().bottom<60)i=-1;set(i)}
+var q=0;addEventListener('scroll',function(){if(!q)q=requestAnimationFrame(function(){q=0;at()})},{passive:true});at();
+[pv,nx].forEach(function(a){a.addEventListener('click',function(e){var h=a.getAttribute('href');if(!h||h==='#list')return;e.preventDefault();if(P[cur])show(P[cur],false);history.replaceState(null,'',h);go(h)})});
+addEventListener('hashchange',function(){go(location.hash)});
+D.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a||a===pv||a===nx)return;var h=a.getAttribute('href');if(h==='#list'){e.preventDefault();history.replaceState(null,'',location.pathname);scrollTo(0,0);return}if(h===location.hash){e.preventDefault();go(h)}});
+// links to another sheet remember the tapped link and its height on screen (pixels alone drift when the font loads); the back control there returns to it.
+// The gestational-age pick on 01 survives that round trip only: opened afresh, 01 starts at All (next patient).
+var S=sessionStorage,here=location.pathname,get=function(k){try{return JSON.parse(S.getItem(k))}catch(e){return null}},put=function(k,v){try{S.setItem(k,JSON.stringify(v))}catch(e){}},st=get('rv-stack')||[],y=get('rv-y'),bk=D.getElementById('rback'),opened=function(){return P.filter(isOpen).map(function(p){return p.dataset.id})},reopen=function(o){P.forEach(function(p){if(o&&o.indexOf(p.dataset.id)>=0)show(p,true)})};
+if(st.length&&st[st.length-1].p===here){st.pop();put('rv-stack',st)}
+var pk=D.querySelectorAll('.gapick input'),g=get('rv-ga');if(pk.length&&!(y&&y.p===here))put('rv-ga',null);
+// a new pick hides rows: the row being read stays where it is on the screen (focusing the hidden radio would scroll away from it)
+var B=[].slice.call(D.querySelectorAll('.rp,.gr,.gl')),T=[],snap=function(){T=B.map(function(e){return e.getClientRects().length?e.getBoundingClientRect().top:null})},hold=function(){var k=-1,d=1e9;B.forEach(function(e,i){if(T[i]!=null&&e.getClientRects().length&&Math.abs(T[i]-130)<d){d=Math.abs(T[i]-130);k=i}});if(k>=0&&scrollY>200)scrollBy(0,B[k].getBoundingClientRect().top-T[k])};
+pk.forEach(function(r){if(g===r.id&&y&&y.p===here)r.checked=true;var l=D.querySelector('label[for='+r.id+']');l.addEventListener('click',function(e){e.preventDefault();if(r.checked)return;snap();r.checked=true;r.focus({preventScroll:true});hold();put('rv-ga',r.id)});r.addEventListener('keydown',snap);r.addEventListener('change',function(){hold();put('rv-ga',r.id)})});
+var moved=0;['touchstart','wheel','keydown'].forEach(function(n){addEventListener(n,function(){moved=1},{once:true,passive:true})});
+var settle=function(f){f();if(D.fonts)D.fonts.ready.then(function(){requestAnimationFrame(function(){if(!moved)f()})})},nav=(performance.getEntriesByType('navigation')[0]||{}).type,was=get('rv-was:'+here);
+if(y&&y.p===here&&!location.hash){reopen(y.o);var L=D.querySelectorAll('main a[href]')[y.i];scrollTo(0,y.y);settle(function(){if(L)scrollBy(0,L.getBoundingClientRect().top-y.t);else scrollTo(0,y.y);at()})}
+else if(nav==='back_forward'&&was){reopen(was.o);settle(function(){scrollTo(0,was.y);at()})}
+else if(location.hash)settle(function(){go(location.hash)});
+put('rv-y',null);addEventListener('pagehide',function(){put('rv-was:'+here,{o:opened(),y:scrollY})});
+var top=st[st.length-1];var hq=null;try{hq=S.getItem('rv-q')}catch(e){}if(hq)bk.href='../index.html'+hq;
+if(top&&top.to===here){bk.querySelector('span').textContent=top.n;bk.setAttribute('aria-label','Back to '+(/^\d/.test(top.n)?'sheet ':'')+top.n);bk.onclick=function(e){e.preventDefault();put('rv-y',{p:top.p,y:top.y,i:top.i,t:top.t,o:top.o});location.href=top.p}}
+D.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('main a[href]');if(!a||a.origin!==location.origin||a.pathname===here||!/\/read\//.test(a.pathname))return;st.push({p:here,to:a.pathname,y:scrollY,o:opened(),i:[].indexOf.call(D.querySelectorAll('main a[href]'),a),t:a.getBoundingClientRect().top,n:D.querySelector('.rbar .here b').textContent});put('rv-stack',st.slice(-20))});
+if('serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('../sw.js').catch(function(){});})();</script></body></html>

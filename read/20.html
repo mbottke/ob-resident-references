@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="en"><head><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta charset="utf-8"><title>20 Neuraxial &amp; anticoagulation</title>
+<link rel="stylesheet" href="../src/css/system.css">
+<style>
+  /* desk card 17×11: clinical text >= 10 pt printed (--fb) */
+  .sheet { --accent: var(--wf); --fb: calc(10pt / var(--k)); --gap: 0.13in; padding: calc(0.32in / var(--k)) calc(0.55in / var(--k)) calc(0.25in / var(--k)); }
+  .panel { gap: 0.06in; padding-top: 0.07in; }
+  .panel > *, .col > * { flex-shrink: 0; }
+  .ph.inl { grid-template-columns: auto auto minmax(0, 1fr); }
+  .ph.inl .num { grid-row: auto; }
+  .ph.inl .src { grid-column: 3; }
+  .masthead .sub .own { display: inline-flex; font-size: calc(11pt / var(--k)); line-height: 1.2; }
+  /* fetal-heart-rate pointers to 28/29, under the title (the title block has height to spare beside the subtitle) */
+  .masthead { margin-bottom: calc(1pt / var(--k)); }
+  .masthead .fhr { font: 600 calc(10pt / var(--k))/1.1 "Inter"; color: var(--ink-2); margin-top: calc(-3pt / var(--k)); white-space: nowrap; }
+  table.t, .small, .xs, .chk, .plt, .callout-stop, .box, .own, .qrh, .clk { font-size: var(--fb); line-height: 1.21; }
+  table.t td { padding: 2.5pt 5pt; }
+  table.t th { padding-bottom: 3pt; }
+  table.t td.k { white-space: normal; }
+  .box { padding: 0.05in 0.09in 0.06in; }
+  .box > h4 { font-size: calc(10.5pt / var(--k)); margin-bottom: 2pt; }
+  .box.delivery-plan { padding-block: 0.04in; }
+  .delivery-plan p { margin: 0; }
+  .delivery-plan p + p { margin-top: 2pt; padding-top: 2pt; border-top: 0.75pt solid var(--rule); }
+  .box.plain { background: var(--paper); border: 0.75pt solid var(--rule); border-top: 2pt solid var(--ink); }
+  .foot { padding-top: 0.06in; }
+  .op { font-weight: 800; letter-spacing: .02em; color: var(--ink); }
+  /* restrained high-alert marker for anticoagulant dosing */
+  .tag.med-alert { border: 1pt solid var(--ink); background: var(--t-ink); color: var(--ink); font-size: var(--type-min); vertical-align: .2em; margin-left: 6pt; }
+
+  /* restart-clock key: two independent clocks, each from its own event, merging at one gate */
+  .clk { display: grid; grid-template-columns: auto minmax(0.3in, 0.25fr) auto calc(14pt / var(--k)) minmax(0, 3fr); grid-template-rows: auto auto; align-items: center; row-gap: calc(3pt / var(--k)); padding: calc(3pt / var(--k)) 0 calc(3pt / var(--k)); border-bottom: 0.75pt solid var(--rule); }
+  .clk .ev { display: flex; align-items: center; gap: calc(5pt / var(--k)); font-weight: 700; white-space: nowrap; padding-right: calc(5pt / var(--k)); }
+  .clk .ev i { flex: none; width: calc(9pt / var(--k)); height: calc(9pt / var(--k)); border-radius: 50%; border: 1.6pt solid var(--ink); background: var(--paper); }
+  .clk .clock-line { position: relative; height: 0; border-top: 1.6pt solid var(--ink-2); }
+  .clk .clock-line::after { content: ""; position: absolute; right: -1pt; top: calc(-4.6pt); border-top: 3.6pt solid transparent; border-bottom: 3.6pt solid transparent; border-left: 7pt solid var(--ink-2); }
+  .clk .tk { white-space: nowrap; padding: calc(1pt / var(--k)) calc(6pt / var(--k)); margin-left: calc(4pt / var(--k)); border: 1pt solid var(--ink-2); background: var(--t-go); font-weight: 700; }
+  .clk .tk b { font-weight: 800; }
+  .clk .br { grid-column: 4; grid-row: 1 / span 2; align-self: stretch; position: relative; margin: calc(9pt / var(--k)) 0; border: 1.6pt solid var(--ink-2); border-left: 0; }
+  .clk .br::after { content: ""; position: absolute; left: 100%; top: 50%; width: calc(6pt / var(--k)); border-top: 1.6pt solid var(--ink-2); }
+  .clk .gate { grid-column: 5; grid-row: 1 / span 2; margin-left: calc(6pt / var(--k)); padding: calc(4pt / var(--k)) calc(8pt / var(--k)); border: 1.4pt solid var(--ink); background: var(--t-go); }
+  .clk .gate b { font-weight: 800; }
+  .clk .gate .pre { display: block; margin-top: 2pt; padding-top: 2pt; border-top: 0.75pt solid var(--ink-3); font-weight: 700; }
+
+  /* timing table */
+  .scope { margin: 0; font-size: var(--fb); line-height: 1.2; color: var(--ink); font-weight: 600; border-left: 2pt solid var(--ink); padding-left: calc(6pt / var(--k)); }
+  .scope b { font-weight: 800; }
+  .sheet table.tm th { font-size: calc(10pt / var(--k)); line-height: 1.12; text-transform: none; letter-spacing: 0; text-wrap: wrap; vertical-align: bottom; }
+  table.tm th.c, table.tm td.c { text-align: center; }
+  table.tm td.c { font-weight: 800; font-size: calc(11pt / var(--k)); white-space: nowrap; font-variant-numeric: tabular-nums; }
+  table.tm td.c small { display: block; font: 400 var(--fb)/1.16 "Inter"; color: var(--ink-2); white-space: normal; }
+  table.tm { table-layout: fixed; }
+  table.tm td.k .regimen { font-weight: 800; color: var(--ink); line-height: 1.16; }
+  table.tm td.k .agent { display: block; }
+  table.tm td.k .agent + .agent { margin-top: 2pt; }
+  table.tm td.k .agent b { font-weight: 800; }
+  table.tm td.k small { font-weight: 600; font-size: var(--fb); color: var(--ink-3); line-height: 1.16; }
+  table.tm td.k small::before { content: "· "; }
+  table.tm td.k .agent + small { display: block; }
+  table.tm td.k .agent + small::before { content: ""; }
+  table.tm td.cat { font-size: var(--fb); line-height: 1.16; }
+  table.tm td.cat.mid { vertical-align: middle; }
+  /* one rule shared by several regimen rows: top-aligned, with a bracket spanning its rows */
+  table.tm td.cat.shared { position: relative; vertical-align: top; padding-left: 12pt; }
+  table.tm td.cat.shared::before { content: ""; position: absolute; left: 3pt; top: 4pt; bottom: 4pt; width: 4pt; border-left: 1.5pt solid var(--ink); border-block: 1.5pt solid var(--wf); }
+  table.tm tr.grp td { background: #fff; font: 800 calc(10pt / var(--k))/1.1 "Inter"; letter-spacing: .03em; font-feature-settings: "case" 1, "ss04" 1; color: var(--ink); padding: 2.5pt 5pt 1.5pt; }
+  table.tm tr.grp .grp-note { float: right; text-transform: none; letter-spacing: 0; color: var(--ink); font-weight: 700; font-size: var(--fb); line-height: 1.1; background: var(--paper); border: 0; border-left: 2pt solid var(--ink); padding: 0 5pt; margin: -1pt 0 0; }
+  table.tm td.c.hold { background: #fff; border-left: 1pt solid var(--ink-2); border-right: 1pt solid var(--ink-2); }
+  table.tm td.c.restart { background: var(--t-go); }
+  table.tm td.c.r2 { white-space: normal; }
+  table.tm td.c.qual-answer { font-size: var(--fb); font-weight: 700; padding-inline: 2pt; white-space: normal; }
+  table.tm td.c small b.ink { color: var(--ink); font-weight: 700; }
+  /* header: group labels above the hold column and the paired restart clocks */
+  table.tm th.gh { text-align: center; font-weight: 800; color: var(--ink); padding: 2pt 4pt 2pt; border-bottom: 0.75pt solid var(--ink-2); }
+  table.tm th.gh.hold { border-left: 1pt solid var(--ink-2); border-right: 1pt solid var(--ink-2); border-top: 1pt solid var(--ink-2); }
+  table.tm th.gh.rs { border: 1pt solid var(--ink-2); border-bottom: 0.75pt solid var(--ink-2); background: var(--t-go); }
+  table.tm th.hold-h { border-left: 1pt solid var(--ink-2); border-right: 1pt solid var(--ink-2); border-top: 1pt solid var(--ink-2); padding-top: 2pt; }
+  table.tm th.hold-h b { font-weight: 800; color: var(--ink); }
+  table.tm th.rsh { background: var(--t-go); border-top: 1pt solid var(--ink-2); color: var(--ink); padding-top: 2pt; }
+  table.tm th.r1, table.tm th.r2 { padding-inline: 2pt; white-space: nowrap; }
+  table.tm th.r1 { border-left: 1pt solid var(--ink-2); } table.tm th.r2 { border-right: 1pt solid var(--ink-2); }
+  table.tm td.r1 { border-left: 1pt solid var(--ink-2); }
+  table.tm td.r2 { border-right: 1pt solid var(--ink-2); border-left: 0.75pt dashed var(--ink-3); }
+  table.tm td.restart-qual { background: var(--t-ink); font-size: var(--fb); line-height: 1.16; font-weight: 700; text-align: center; border-left: 1pt solid var(--ink-2); border-right: 1pt solid var(--ink-2); padding: 1.5pt 4pt 2.5pt; }
+  table.tm tr:has(+ tr > td.restart-qual) > td.restart { border-bottom: none; }
+  .tm-notes { margin: 0; font-size: var(--fb); line-height: 1.2; color: var(--ink-2); }
+  .tm-notes b { color: var(--ink); }
+  .nw { white-space: nowrap; }
+
+  /* platelet ladder: full range endpoints; actions bold so meaning survives without colour */
+  .plt-any { margin: 0; padding: 3pt 0 3pt 7pt; border-left: 3pt solid var(--ink); font-weight: 600; }
+  .plt-any b { font-weight: 800; }
+  .plt { display: grid; grid-template-columns: calc(1.42in / var(--k)) minmax(0, 1fr); gap: 0; }
+  .plt > .v { font: 800 calc(11.5pt / var(--k))/1.1 "Inter"; padding: 5pt 6pt; color: #fff; display: flex; align-items: center; white-space: nowrap; border-bottom: 0.75pt solid var(--paper); }
+  .plt > .v { padding-block: 4pt; justify-content: flex-end; font-variant-numeric: tabular-nums; }
+  .plt > .d { padding: 4pt 8pt; border-bottom: 0.75pt solid var(--rule); }
+  .plt .plt-action { color: var(--ink); font-weight: 800; }
+  /* tint + 5 pt bar (as .urgent-head): the 04 hematoma callout stays the card's only solid red field (K5-23) */
+  .plt > .v { color: var(--ink); }
+  .plt > .v.g { background: var(--t-go); box-shadow: inset calc(5pt / var(--k)) 0 0 var(--go); }
+  .plt > .v.a { background: var(--t-warn); box-shadow: inset calc(5pt / var(--k)) 0 0 var(--warn); }
+  .plt > .v.r { background: #fff; box-shadow: inset calc(5pt / var(--k)) 0 0 var(--hem); }
+  .plt > .d.g { background: var(--t-go); } .plt > .d.a { background: var(--t-warn); } .plt > .d.r { background: #fff; }
+
+  .own { display: flex; gap: 0.1in; align-items: center; background: var(--paper); color: var(--ink); border: 0.75pt solid var(--rule); border-left: 4pt solid var(--ink); padding: 0.06in 0.1in; font-weight: 700; }
+  .own .ico { flex: none; font: 800 calc(10pt / var(--k))/1 "Inter"; border: 1.5pt solid var(--ink); color: var(--ink); padding: 3pt 5pt; }
+  .callout-stop { font-weight: 400; }
+  .callout-stop b { font-weight: 800; }
+  .ud { font-size: var(--fb); line-height: 1.21; margin: 0; }
+  .ud dt { font-weight: 800; padding-top: 2pt; border-top: 0.75pt solid var(--rule); }
+  .ud dd { margin: 1pt 0 2pt; padding-left: 7pt; border-left: 3pt solid var(--ink-3); }
+  .ud dd.warn { border-left-color: var(--warn); }
+  .chk { display: grid; grid-template-columns: auto 1fr; gap: 1.5pt 9pt; align-items: baseline; }
+  .chk dt { font-weight: 800; white-space: nowrap; color: var(--ink); }
+  .chk dd { margin: 0; }
+  .chk dt.now { color: var(--stop); }
+  /* hairline between condition rows so adjacent one-word labels never read as one label (K5-05) */
+  .chk { row-gap: 0; }
+  .chk > :is(dt, dd):nth-child(n+3) { border-top: calc(0.5pt / var(--k)) solid var(--rule); padding-top: 1.5pt; margin-top: 1pt; }
+
+  /* hematoma emergency face: trigger → call → image → hand off → after */
+  .ph .deadline { justify-self: start; }
+  .qrh { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0 9pt; align-items: baseline; }
+  .qrh .mode { grid-column: 1 / -1; font: 800 calc(10pt / var(--k))/1.1 "Inter"; color: var(--stop); margin: 1pt 0 1pt; }
+  .qrh dt { font-weight: 800; white-space: nowrap; padding: 3pt 0; border-top: 0.75pt solid var(--rule); }
+  .qrh dd { margin: 0; padding: 3pt 0; border-top: 0.75pt solid var(--rule); }
+  .qrh dd b { font-weight: 800; }
+  .qrh .lf { display: block; margin-top: 1pt; color: var(--ink); font-weight: 600; }
+  .qrh .after { grid-column: 1 / -1; margin-top: 2pt; padding-top: 2pt; border-top: 1.4pt solid var(--ink-3); color: var(--ink-2); }
+  .qrh .after b { color: var(--ink); }
+  .qrh .tag.local { font-size: var(--type-min); padding: 1pt 4pt; margin-right: 3pt; vertical-align: .05em; }
+</style><link rel="stylesheet" href="../src/css/reading.css"><script>document.documentElement.className='js'</script></head>
+<body class="reading" style="--rc: #3B4C61;"><nav class="rbar"><a href="../index.html" id="rback" aria-label="All sheets"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5l-7 7 7 7"></path></svg><span>All</span></a><a class="here" href="#list"><b>20</b><span>Neuraxial &amp; anticoagulation</span></a><a href="../index.html#find" aria-label="Search all sheets"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"></circle><path d="M15 15l5 5"></path></svg></a><a href="../call.html" aria-label="Who to call"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h3.2l1.6 4.2-2 1.6a12 12 0 0 0 5.9 5.9l1.6-2 4.2 1.6V18a2.5 2.5 0 0 1-2.7 2.5A15.8 15.8 0 0 1 3.5 6.2 2.5 2.5 0 0 1 6 3.5z"></path></svg></a><a id="rposter" href="../src/posters/20-neuraxial.html#poster">Poster</a></nav><main class="sheet  c-wf" style="--rc: #3B4C61;"><header class="rhead"><p class="rk">L&amp;D · OR · postpartum · with anesthesia</p><h1><b>20</b>Neuraxial &amp; anticoagulation</h1><div class="rsub"><span class="own"><span class="ico">ANES</span><span>Anesthesia makes the final neuraxial decision. Primary L&amp;D team: confirm drug, dose, last-dose time and platelets; enter the hold order.</span></span></div><p class="rsee">See also<a href="16.html">16 PE / DVT</a><a href="14.html">14 PP headache</a><a href="27.html">27 OB/GYN consult</a></p></header><p class="rall" id="list"><button class="" type="button" id="rall">Open all</button></p><div class="rp c-wf" data-t="Before the needle" data-id="A"><button class="rsum" type="button" aria-controls="s-A" aria-expanded="false"><b>A</b><span><strong>Before the needle</strong><em>UFH or LMWH &gt; 4 d: platelet count (HIT); pulling the catheter = neuraxial procedure, same holds and platelet rules</em></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 10l6 6 6-6"></path></svg></button><button class="rshut" type="button" aria-controls="s-A" aria-label="Close A, Before the needle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 14l6-6 6 6"></path></svg></button><div class="rbody" id="s-A"><section class="panel c-wf" id="p-A">
+        <div class="ph"><span class="num">A</span><h2>Before the needle</h2><span class="src">SOAP 2018&nbsp;· ASRA 2025</span></div>
+        <dl class="chk c-wf">
+          <dt>Drug</dt><dd>Agent, dose, <b>last-dose time</b> (MAR)</dd>
+          <dt>Labs</dt><dd>Platelets (trend) <a href="#p-B" class="xlink"><span class="xref here">B</span></a>; UFH or LMWH &gt; 4&nbsp;d → platelet count (HIT); Cr</dd>
+          <dt>Other</dt><dd>Antiplatelet + anticoagulant together, DOAC, warfarin, fondaparinux → anesthesia</dd>
+          <dt>Bleeding</dt><dd>History, DIC signs, ongoing PPH</dd>
+          <dt>Removal</dt><dd><b>Pulling the catheter = a neuraxial procedure.</b> Same holds, same platelet rules.</dd>
+          <dt>Order</dt><dd>Write the hold and the earliest restart.</dd>
+        </dl>
+      </section><p class="rerr"><a class="" href="../report.html#20/A">Report an error in 20 · A</a></p></div></div><div class="rp c-wf" data-t="Platelets" data-id="B"><button class="rsum" type="button" aria-controls="s-B" aria-expanded="false"><b>B</b><span><strong>Platelets</strong><em>≥ 70,000: reasonable to proceed if no bleeding or DIC; 50,000–69,999: anesthesia decides; &lt; 50,000: reasonable to avoid</em></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 10l6 6 6-6"></path></svg></button><button class="rshut" type="button" aria-controls="s-B" aria-label="Close B, Platelets"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 14l6-6 6 6"></path></svg></button><div class="rbody" id="s-B"><section class="panel c-wf" id="p-B">
+        <div class="ph"><span class="num">B</span><h2>Platelets</h2><span class="src">SOAP Thrombocytopenia Consensus 2021</span></div>
+        <p class="plt-any small"><b>At any platelet count:</b> bleeding history or DIC → avoid neuraxial procedures or consult hematology.</p>
+        <div class="plt">
+          <div class="v g">≥ 70,000</div><div class="d g">Low risk&nbsp;— <b class="plt-action">reasonable to proceed</b> <span class="muted">(GT, ITP, HDP; no bleeding, no DIC)</span></div>
+          <div class="v a">50,000–69,999</div><div class="d a">Competing risks may justify it&nbsp;— <b class="plt-action">anesthesia decides</b></div>
+          <div class="v r">&lt; 50,000</div><div class="d r">Likely ↑ hematoma risk&nbsp;— <b class="plt-action">reasonable to avoid</b></div>
+        </div>
+        <ul class="ls small tight">
+          <li><b>Thrombocytopenia of unknown cause</b> and platelets &lt; 70,000 → consider hematology workup before proceeding.</li>
+          <li><b>HELLP:</b> platelets within 6&nbsp;h of placement or removal.</li>
+        </ul>
+      </section><p class="rerr"><a class="" href="../report.html#20/B">Report an error in 20 · B</a></p></div></div><div class="rp c-wf" data-t="Timing: hold · catheter · restart" data-id="C"><button class="rsum" type="button" aria-controls="s-C" aria-expanded="false"><b>C</b><span><strong>Timing: hold · catheter · restart</strong><em>Hold enoxaparin ≥ 12 h if ≤ 40 mg daily, ≥ 24 h if 1 mg/kg q12h; double if CrCl &lt; 30. UFH 5,000 units: ≥ 4–6 h</em></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 10l6 6 6-6"></path></svg></button><button class="rshut" type="button" aria-controls="s-C" aria-label="Close C, Timing: hold · catheter · restart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 14l6-6 6 6"></path></svg></button><div class="rbody" id="s-C"><div class="box plain small grow delivery-plan">
+        <h4>Before delivery&nbsp;· plan at 36&nbsp;wk</h4>
+        <p>Prenatal team → anesthesia handoff for every patient on UFH or LMWH. On <b>prophylactic</b> LMWH: consider switching to <span class="dose">UFH 5,000&nbsp;units SUBQ BID</span> at 36&nbsp;wk, sooner if early or urgent delivery likely. Therapeutic anticoagulation: individualized delivery plan that keeps treatment intensity.</p>
+        <p>Teach: <b>skip the dose and call</b> with contractions, ROM or bleeding.</p>
+      </div><section class="panel c-wf grow" id="p-C">
+        <div class="ph"><span class="num">C</span><h2>Timing: hold&nbsp;· catheter&nbsp;· restart <span class="tag med-alert">High alert</span></h2><span class="src">SOAP 2018 Table 3&nbsp;· ASRA 2025&nbsp;· Lovenox label 2025&nbsp;· restart clocks match <a href="06.html#p-C" class="xlink"><span class="xref c-wf">6&nbsp;· C</span></a></span></div>
+        <p class="scope"><b>Applies to:</b> subcutaneous dosing unless noted; normal renal function, &gt; 40&nbsp;kg. CrCl &lt; 30: use the enoxaparin row below.</p>
+        <div class="clk" aria-label="Restart clocks">
+          <span class="ev rv-soft"><i></i>Neuraxial puncture</span><span class="clock-line"></span><span class="tk">① <b>After puncture</b></span>
+          <span class="br"></span>
+          <div class="gate"><b>Restart only when BOTH clocks have run</b>, at the later time&nbsp;— and only with hemostasis and no PPH<span class="pre">Catheter still in? Follow the row’s “Indwelling catheter” rule.</span></div>
+          <span class="ev rv-soft"><i></i>Catheter removal</span><span class="clock-line"></span><span class="tk">② <b>After removal</b></span>
+        </div>
+        <table class="t tm rv-cards">
+          <colgroup><col style="width:29%"><col style="width:23%"><col style="width:26%"><col style="width:11%"><col style="width:11%"></colgroup>
+          <thead>
+            <tr><th>Drug&nbsp;· regimen</th><th class="c hold-h"><b>Hold before:</b> last dose → puncture or catheter removal</th><th>Indwelling catheter</th><th class="c r1 rsh">① After<br>puncture</th><th class="c r2 rsh">② After<br>removal</th></tr>
+          </thead>
+          <tbody>
+            <tr class="grp rv-group"><td colspan="5" data-x="0">Unfractionated heparin (UFH)</td></tr>
+            <tr><td class="k" data-x="0"><span class="regimen">5,000&nbsp;units BID or TID</span><small>low&nbsp;dose</small></td><td class="c hold rv-long" data-x="1" data-l="Hold before: last dose → puncture or catheter removal"><div class="rv-cell">≥ 4–6&nbsp;h<small><span class="op">or</span> normal aPTT / anti-Xa</small></div></td><td class="cat" data-x="2" data-l="Indwelling catheter"><div class="rv-cell">OK (5,000&nbsp;units BID); remove ≥ 4–6&nbsp;h after a dose</div></td><td class="c restart r1" data-x="3" data-l="① After puncture"><div class="rv-cell">≥ 1&nbsp;h</div></td><td class="c restart r2" data-x="4" data-l="② After removal"><div class="rv-cell">≥ 1&nbsp;h</div></td></tr>
+            <tr><td class="k" data-x="0"><span class="regimen">7,500 or 10,000&nbsp;units BID; ≤ 20,000&nbsp;units/day</span><small>intermediate</small></td><td class="c hold rv-long" data-x="1" data-l="Hold before: last dose → puncture or catheter removal"><div class="rv-cell">≥ 12&nbsp;h<small><span class="op">and</span> normal coagulation</small></div></td><td class="cat shared" data-x="2" data-l="Indwelling catheter"><div class="rv-cell">Safety not established&nbsp;— anesthesia decides</div></td><td class="c restart r1" data-x="3" data-l="① After puncture"><div class="rv-cell">≥ 1&nbsp;h</div></td><td class="c restart r2" data-x="4" data-l="② After removal"><div class="rv-cell">≥ 1&nbsp;h</div></td></tr>
+            <tr><td class="k" data-x="0"><span class="regimen">&gt; 10,000&nbsp;units/dose or &gt; 20,000&nbsp;units/day</span><small>high</small></td><td class="c hold rv-long" data-x="1" data-l="Hold before: last dose → puncture or catheter removal"><div class="rv-cell">≥ 24&nbsp;h<small><span class="op">and</span> (normal aPTT <span class="op">or</span> undetectable anti-Xa)</small></div></td><td class="cat shared" data-l="Indwelling catheter"><div class="rv-cell">Safety not established&nbsp;— anesthesia decides</div></td><td class="c restart r1" data-x="3" data-l="① After puncture"><div class="rv-cell">≥ 1&nbsp;h</div></td><td class="c restart r2" data-x="4" data-l="② After removal"><div class="rv-cell">≥ 1&nbsp;h</div></td></tr>
+            <tr><td class="k" data-x="0"><span class="regimen">IV infusion</span></td><td class="c hold rv-long" data-x="1" data-l="Hold before: last dose → puncture or catheter removal"><div class="rv-cell">Stop 4–6&nbsp;h<small><span class="op">and</span> normal aPTT</small></div></td><td class="cat" data-x="2" data-l="Indwelling catheter"><div class="rv-cell">Not with the infusion running</div></td><td class="c restart r1" data-x="3" data-l="① After puncture"><div class="rv-cell">≥ 1&nbsp;h<small>no PPH</small></div></td><td class="c r2 qual-answer" data-x="4" data-l="② After removal"><div class="rv-cell">Anesthesia</div></td></tr>
+            <tr class="grp rv-group"><td colspan="5" data-x="0">LMWH&nbsp;· enoxaparin, dalteparin <span class="grp-note">Bloody tap → ASRA: LMWH ≥ 24&nbsp;h after surgery</span></td></tr>
+            <tr><td class="k" data-x="0"><span class="regimen">Enoxaparin ≤ 40&nbsp;mg daily&nbsp;· dalteparin 5,000&nbsp;units daily</span><small>low&nbsp;dose&nbsp;· daily</small></td><td class="c hold rv-long" data-x="1" data-l="Hold before: last dose → puncture or catheter removal"><div class="rv-cell">≥ 12&nbsp;h<small>dalteparin 5,000: ≥ 15&nbsp;h (US label)</small></div></td><td class="cat" data-x="2" data-l="Indwelling catheter"><div class="rv-cell"><b>May stay</b>&nbsp;— first LMWH dose ≥ 12&nbsp;h after placement; remove once the hold has run</div></td><td class="c restart r1" data-x="3" data-l="① After puncture"><div class="rv-cell">≥ 12&nbsp;h</div></td><td class="c restart r2" data-x="4" data-l="② After removal"><div class="rv-cell">≥ 4&nbsp;h</div></td></tr>
+            <tr><td class="k" data-x="0"><span class="regimen">Enoxaparin 30&nbsp;mg q12h</span><small>low&nbsp;dose&nbsp;· q12h</small></td><td class="c hold rv-long" data-x="1" data-l="Hold before: last dose → puncture or catheter removal"><div class="rv-cell">≥ 12&nbsp;h</div></td><td class="cat shared" data-x="2" data-l="Indwelling catheter"><div class="rv-cell"><b>Remove the catheter before the first LMWH dose after neuraxial placement</b></div></td><td class="c restart r1" data-x="3" data-l="① After puncture"><div class="rv-cell">≥ 12&nbsp;h</div></td><td class="c restart r2" data-x="4" data-l="② After removal"><div class="rv-cell">≥ 4&nbsp;h</div></td></tr>
+            <tr><td class="k" data-x="0"><span class="regimen">Enoxaparin &gt; 40&nbsp;mg and &lt; 1.5&nbsp;mg/kg daily, or &gt; 30&nbsp;mg and &lt; 1&nbsp;mg/kg q12h</span><small>intermediate</small></td><td class="c hold rv-long" data-x="1" data-l="Hold before: last dose → puncture or catheter removal"><div class="rv-cell">12–24&nbsp;h<small>anesthesia; 0.75&nbsp;mg/kg q12h ≥ 24&nbsp;h (label)</small></div></td><td class="cat shared" data-l="Indwelling catheter"><div class="rv-cell"><b>Remove the catheter before the first LMWH dose after neuraxial placement</b></div></td><td class="c restart r1" data-x="3" data-l="① After puncture"><div class="rv-cell">≥ 24&nbsp;h</div></td><td class="c restart r2" data-x="4" data-l="② After removal"><div class="rv-cell">≥ 4&nbsp;h</div></td></tr>
+            <tr><td class="k" data-x="0"><span class="regimen agent"><b>Enoxaparin</b> 1&nbsp;mg/kg q12h or 1.5&nbsp;mg/kg daily</span><span class="regimen agent"><b>Dalteparin</b> 100–120&nbsp;units/kg q12h or 200&nbsp;units/kg daily</span><small>high (therapeutic)</small></td><td class="c hold rv-long" data-x="1" data-l="Hold before: last dose → puncture or catheter removal"><div class="rv-cell">≥ 24&nbsp;h<small>after the last dose; on q12h, skip the 2nd daily dose</small></div></td><td class="cat shared" data-l="Indwelling catheter"><div class="rv-cell"><b>Remove the catheter before the first LMWH dose after neuraxial placement</b></div></td><td class="c restart r1" data-x="3" data-l="① After puncture"><div class="rv-cell">≥ 24&nbsp;h</div></td><td class="c restart r2" data-x="4" data-l="② After removal"><div class="rv-cell">≥ 4&nbsp;h</div></td></tr>
+            <tr><td class="k"><span class="regimen agent"><b>Enoxaparin</b> 1&nbsp;mg/kg q12h or 1.5&nbsp;mg/kg daily</span><span class="regimen agent"><b>Dalteparin</b> 100–120&nbsp;units/kg q12h or 200&nbsp;units/kg daily</span><small>high (therapeutic)</small></td><td class="c hold rv-long" data-l="Hold before: last dose → puncture or catheter removal"><div class="rv-cell">≥ 24&nbsp;h<small>after the last dose; on q12h, skip the 2nd daily dose</small></div></td><td class="cat shared" data-l="Indwelling catheter"><div class="rv-cell"><b>Remove the catheter before the first LMWH dose after neuraxial placement</b></div></td><td class="restart-qual" colspan="2" data-x="3" data-l="① After puncture"><div class="rv-cell">Also ≥ 24&nbsp;h after surgery <span class="nw">(48–72&nbsp;h</span> if high bleeding risk)</div></td></tr>
+            <tr><td class="k" data-x="0"><span class="regimen">Enoxaparin, CrCl &lt; 30</span></td><td class="c hold rv-long" data-x="1" data-l="Hold before: last dose → puncture or catheter removal"><div class="rv-cell">Double<small><b class="ink">the hold interval</b></small></div></td><td class="cat" colspan="3" data-x="2" data-l="Indwelling catheter"><div class="rv-cell"><b>Hold ≥ 24&nbsp;h after 30&nbsp;mg daily&nbsp;· ≥ 48&nbsp;h after 1&nbsp;mg/kg/day.</b> Label: elimination prolonged; anti-Xa can help&nbsp;— ask anesthesia and pharmacy.</div></td></tr>
+            <tr class="grp rv-group"><td colspan="5" data-x="0">Antiplatelet drugs</td></tr>
+            <tr><td class="k" data-x="0"><span class="regimen">Low-dose aspirin&nbsp;· NSAIDs alone</span></td><td class="c rv-long" data-x="1" data-l="Hold before: last dose → puncture or catheter removal"><div class="rv-cell">No hold</div></td><td class="cat" colspan="3" data-x="2" data-l="Indwelling catheter"><div class="rv-cell">Catheter in + LMWH: <b>no NSAID or aspirin</b> (ASRA); + UFH: consider holding them (SOAP). <b>Acetaminophen OK.</b> Aspirin + low platelets → anesthesia.</div></td></tr>
+          </tbody>
+        </table>
+        <p class="tm-notes"><b>Bridge:</b> SOAP lets low-dose UFH bridge when LMWH must wait (restart 1&nbsp;h vs 4&nbsp;h). <b>LMWH anti-Xa (ASRA):</b> inside the hold, ≤ 0.1&nbsp;units/mL may support proceeding. <b>SOAP vs ASRA:</b> ASRA restarts low-dose UFH right after removal; card: SOAP ≥ 1&nbsp;h.</p>
+      </section><p class="rerr"><a class="" href="../report.html#20/C">Report an error in 20 · C</a></p></div></div><div class="rp c-stop" data-t="Spinal-epidural hematoma" data-id="D"><button class="rsum" type="button" aria-controls="s-D" aria-expanded="false"><b>D</b><span><strong>Spinal-epidural hematoma</strong><em>New numbness, weakness, back pain, bowel or bladder dysfunction: call anesthesia + neurosurgery now; urgent MRI</em></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 10l6 6 6-6"></path></svg></button><button class="rshut" type="button" aria-controls="s-D" aria-label="Close D, Spinal-epidural hematoma"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 14l6-6 6 6"></path></svg></button><div class="rbody" id="s-D"><section class="panel c-stop" id="p-D">
+        <div class="ph"><span class="num">D</span><h2>Spinal-epidural hematoma</h2><span class="src">ASA 2023&nbsp;· SOAP 2018&nbsp;· Lovenox boxed warning</span></div>
+        <div class="callout-stop"><div class="ico">!</div><div><b>New numbness or weakness, back pain, bowel or bladder dysfunction</b>&nbsp;— especially after the block had worn off.</div></div>
+        <dl class="qrh">
+          <div class="mode">Now&nbsp;· in parallel&nbsp;· tell FM attending</div>
+          <dt>Call</dt><dd><b>Anesthesia and neurosurgery now</b><span class="lf" data-required-local=""><span class="tag local">Local</span>pager <span class="lfv lun" data-local="anesthesia_contact" title="Not set: ask charge RN">Not set: ask charge RN</span>&nbsp;· neurosurgery <span class="lfv lun" data-local="neurosurgery_contact" title="Not set: ask charge RN">not set</span></span></dd>
+          <dt>Image</dt><dd><b>Urgent MRI</b>&nbsp;— don’t delay imaging; CT first if MRI not immediate<span class="lf" data-required-local=""><span class="tag local">Local</span>MRI pathway <span class="lfv lun" data-local="spinal_hematoma_mri_pathway" title="Not set: ask anesthesia">Not set: ask anesthesia</span></span></dd>
+          <dt>Hand off</dt><dd>Symptom onset time ____&nbsp;· decompression ideally within <b>8–12&nbsp;h</b> of onset. Back pain may be transient; weakness can progress.</dd>
+          <dt>Consider</dt><dd>Fever + back pain + deficit → epidural abscess.</dd>
+          <div class="after"><b>After response:</b> report cases&nbsp;— quality, ASA AIRS, MedWatch. <span class="tag local">Local</span>Neuraxial-anticoagulation protocol <span class="lfv lun" data-local="neuraxial_anticoag_protocol" title="Not set: ask anesthesia">not set</span></div>
+        </dl>
+      </section><p class="rerr"><a class="" href="../report.html#20/D">Report an error in 20 · D</a></p></div></div><div class="rp c-wf" data-t="Urgent delivery, hold not met" data-id="E"><button class="rsum" type="button" aria-controls="s-E" aria-expanded="false"><b>E</b><span><strong>Urgent delivery, hold not met</strong><em>Consider GA: high-dose UFH &lt; 24 h or abnormal aPTT, low-dose LMWH &lt; 12 h, higher &lt; 24 h. Lower UFH: neuraxial may be right</em></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 10l6 6 6-6"></path></svg></button><button class="rshut" type="button" aria-controls="s-E" aria-label="Close E, Urgent delivery, hold not met"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 14l6-6 6 6"></path></svg></button><div class="rbody" id="s-E"><section class="panel c-wf" id="p-E">
+        <div class="ph"><span class="num">E</span><h2>Urgent delivery, hold not met</h2><span class="src">SOAP 2018 Figures 3–4&nbsp;· ASRA 2025</span></div>
+        <dl class="ud">
+          <dt>Low- or intermediate-dose UFH, any timing</dt><dd><b>Neuraxial may still be right:</b> in an urgent case the risk of general anesthesia can exceed the hematoma risk&nbsp;— placing without delay may be appropriate.</dd>
+          <dt>High-dose UFH &lt; 24&nbsp;h or abnormal aPTT&nbsp;· low-dose LMWH &lt; 12&nbsp;h&nbsp;· higher-dose LMWH &lt; 24&nbsp;h</dt><dd class="warn"><b>Insufficient data&nbsp;— consider general anesthesia.</b> Anesthesia weighs airway and comorbidity against hematoma risk.</dd>
+        </dl>
+        <div class="small"><b>Protamine</b> only when UFH must be reversed urgently. Every unit keeps a written hold-and-restart protocol shared with nursing (SOAP). Higher-level care <a href="27.html#p-E" class="xlink"><span class="xref c-wf">27&nbsp;· E</span></a> <a href="27.html#p-F" class="xlink"><span class="xref c-wf">27&nbsp;· F</span></a></div>
+      </section><p class="rerr"><a class="" href="../report.html#20/E">Report an error in 20 · E</a></p></div></div><div class="rp c-wf" data-t="Neuro checks" data-id="F"><button class="rsum" type="button" aria-controls="s-F" aria-expanded="false"><b>F</b><span><strong>Neuro checks</strong><em>Dense or rising block any time, or block persisting 4 h after the last dose or infusion stop: call anesthesia</em></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 10l6 6 6-6"></path></svg></button><button class="rshut" type="button" aria-controls="s-F" aria-label="Close F, Neuro checks"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 14l6-6 6 6"></path></svg></button><div class="rbody" id="s-F"><section class="panel c-wf grow" id="p-F">
+        <div class="ph inl"><span class="num">F</span><h2>Neuro checks</h2><span class="src">ASA 2023 statement</span></div>
+        <dl class="chk c-wf">
+          <dt class="now">Any time</dt><dd><b>Call anesthesia now:</b> dense or rising block</dd>
+          <dt>After delivery</dt><dd>Check motor block <b>hourly</b> (straight-leg raise or Bromage) until it resolves</dd>
+          <dt>At 4&nbsp;h</dt><dd>Block persists 4&nbsp;h after the last dose or infusion stop → <b>call anesthesia</b></dd>
+          <dt>Catheter</dt><dd>Removal by anesthesia or per local protocol, only after the hold interval in C</dd>
+        </dl>
+      </section><p class="rerr"><a class="" href="../report.html#20/F">Report an error in 20 · F</a></p></div></div><details class="rsrc"><summary>Sources</summary><div><b>Sources:</b> Leffert L, Butwick A, Carvalho B, et al. SOAP Consensus Statement on the Anesthetic Management of Pregnant and Postpartum Women Receiving Thromboprophylaxis or Higher Dose Anticoagulants. Anesth Analg 2018;126:928–44 (Table 3, Figures 3–4); Bauer ME, Arendt K, Beilin Y, et al. SOAP Interdisciplinary Consensus Statement on Neuraxial Procedures in Obstetric Patients with Thrombocytopenia. Anesth Analg 2021;132:1531–44; Kopp SL, Vandermeulen E, McBane RD, et al. Regional anesthesia in the patient receiving antithrombotic or thrombolytic therapy: ASRA Pain Medicine Evidence-Based Guidelines (5th ed.). Reg Anesth Pain Med 2025 (doi 10.1136/rapm-2024-105766); ASA Statement on Neurologic Complications of Neuraxial Analgesia/Anesthesia in Obstetrics (Oct 2023); Lovenox prescribing information (E/2025) §5.1 and boxed warning; Fragmin US PI §5.1, EU SmPC §4.4. Restart times for LMWH are identical to sheet 6&nbsp;· C. </div></details></main><nav class="rfoot"><a id="rprev" aria-label="Previous section"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 14l6-6 6 6"></path></svg></a><a class="now" id="rnow" href="#list"><b></b><span>Sections</span></a><a id="rnext" aria-label="Next section"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 10l6 6 6-6"></path></svg></a></nav><script>(function(){
+var qn=function(t){return (t||'').toLowerCase().replace(/[\u00a0\u202f\u2009]/g,' ').replace(/\u00ad/g,'').replace(/[\u2080-\u2089]/g,function(d){return String.fromCharCode(d.charCodeAt(0)-0x2050)}).replace(/\s+/g,' ').replace(/\b\d{1,2}b? · [a-z](?![a-z0-9])/g,'').trim()};
+function qHash(h){h=(h||'').replace(/^#/,'');var i=h.indexOf('~q='),q=[];if(i>=0){try{q=decodeURIComponent(h.slice(i+3)).split(';').filter(Boolean).map(function(w){return w.split('|')})}catch(e){}h=h.slice(0,i)}return{id:h,q:q}}
+function qLine(root,q){
+  if(!root||!q.length)return null;
+  var num=function(f){return /^\d+!?$|^\?/.test(f[0])},some=q.some(function(f){return !num(f)}),R=q.map(function(f){var N=some&&num(f);var L=f.map(function(w,i){w=w.replace(/^\?/,'');var x=/!$/.test(w);if(x)w=w.slice(0,-1);return{r:new RegExp('(^|[^a-z0-9])'+w.replace(/[.*+?^${}()|[\]\\]/g,'\\</body>')+(x?'(?![a-z0-9])':'')),k:N?0.5:i?0.9:1}});L.num=N;return L}),
+  hit=function(t){var n=0,k=0;R.forEach(function(F){var b=0;F.forEach(function(x){if(x.k>b&&x.r.test(t))b=x.k});if(b){if(!F.num)n++;k+=b}});return[n,k]},
+  shown=function(e){return e.getClientRects().length>0},E=[].slice.call(root.querySelectorAll('*')).filter(function(e){return !e.closest('.src,.ph>.num,.band>.lt,summary,script,style')&&(!e.closest('svg')||e.matches('svg'))}),
+  C=[],best=0;
+  E.forEach(function(e,i){var t=qn(e.dataset&&e.dataset.q||(e.querySelector('br,div,p,td,li,span')?e.innerText:0)||e.textContent);if(!t||t.length>420&&!e.matches('img,svg'))return;var h=hit(t);if(!h[0]||!shown(e))return;C.push({e:e,n:h[0],k:h[1],t:t,i:i});if(h[0]>best)best=h[0]});
+  C=C.filter(function(c){return c.n===best});C=C.filter(function(c){return !C.some(function(d){return d!==c&&c.e!==d.e&&c.e.contains(d.e)})});
+  if(!C.length)return null;
+  var row=function(e){var x=e.closest('tr,li,.st,.rv-row,.rv-card>*,dd,dt,p,.m,.fld,h3,h4');return x&&root.contains(x)&&qn(x.textContent).length<600?x:e};
+  // a drug's own line beats a passing mention: bold name, near the start, with a dose
+  C.forEach(function(c){var r=c.row=row(c.e),t=qn(r.innerText||r.textContent),head=+getComputedStyle(c.e).fontWeight>=650;
+    c.s=c.k+(head?1.2:0)+(hit(t.slice(0,16))[0]?1:hit(t.slice(0,40))[0]?0.4:0)+(/\d\s?(mg|mcg|g|units?|ml|mmol|meq|milliunits)\b/.test(t)?1.2:/\d\s?(h|wk|min|d)\b|[<>≥≤]\s?\d/.test(t)?0.4:0)-(c.e.matches('img,svg')?0.3:0)-c.i/1e4});
+  C.sort(function(a,b){return b.s-a.s});return C[0].row}
+function qMark(e){[].forEach.call(document.querySelectorAll('.rhit'),function(x){x.classList.remove('rhit')});if(e)e.classList.add('rhit')}
+
+var P=[].slice.call(document.querySelectorAll('.rp[data-id]')),now=document.getElementById('rnow'),po=document.getElementById('rposter'),pv=document.getElementById('rprev'),nx=document.getElementById('rnext'),b=now.querySelector('b'),s=now.querySelector('span'),all=document.getElementById('rall'),cur=-2,D=document,root=D.documentElement;
+var body=function(p){return p.querySelector('.rbody')},isOpen=function(p){return p.classList.contains('open')};
+function show(p,on){p.classList.toggle('open',on);p.querySelector('.rsum').setAttribute('aria-expanded',on);if(on)body(p).removeAttribute('hidden');else body(p).setAttribute('hidden','until-found');all.textContent=P.every(isOpen)?'Close all':'Open all'}
+var start=!!D.querySelector('main').dataset.open;P.forEach(function(p){show(p,start);
+  p.querySelector('.rsum').addEventListener('click',function(){show(p,true);history.replaceState(null,'','#p-'+p.dataset.id);var t=p.getBoundingClientRect().top;if(t<60)top_(p);p.querySelector('.rshut').focus({preventScroll:true});at()});
+  p.querySelector('.rshut').addEventListener('click',function(){show(p,false);if(location.hash)history.replaceState(null,'',location.pathname);if(p.getBoundingClientRect().top<60)top_(p);p.querySelector('.rsum').focus({preventScroll:true});at()});
+  body(p).addEventListener('beforematch',function(){show(p,true)})});
+root.classList.add('jr');
+all.addEventListener('click',function(){var on=!P.every(isOpen);P.forEach(function(p){show(p,on)});at()});
+addEventListener('beforeprint',function(){P.forEach(function(p){p._o=isOpen(p);show(p,true)})});addEventListener('afterprint',function(){P.forEach(function(p){show(p,p._o)})});
+function pad(){return parseFloat(getComputedStyle(root).scrollPaddingTop)||60}
+function top_(e){scrollBy(0,e.getBoundingClientRect().top-pad())}
+// #p-B opens section B; #p-B~q=words also goes to the line that has them
+function go(h){var x=qHash(h);if(!x.id||x.id==='list'){return false}var e=D.getElementById(x.id);if(!e)return false;var p=e.closest('.rp[data-id]');if(p)show(p,true);var l=p&&qLine(body(p),x.q);qMark(l||(p&&e.closest('.rp')===p&&/^p-/.test(x.id)?p.querySelector('.band,.ph')||null:e));
+  if(l){var r=l.getBoundingClientRect(),a=p.getBoundingClientRect().top;if(r.bottom-a<innerHeight-pad()-70)top_(p);else scrollBy(0,r.top-Math.max(pad()+16,innerHeight*.22))}else top_(p&&/^p-/.test(x.id)&&e.getBoundingClientRect().top-p.getBoundingClientRect().top<90?p:e);at();return true}
+function set(i){if(i===cur)return;cur=i;var p=P[i];po.hash=p?'p-'+p.dataset.id:'poster';b.textContent=p&&/^[A-Z]$/.test(p.dataset.id)?p.dataset.id:'';s.textContent=p?p.dataset.t:'Sections';[[pv,i-1],[nx,i+1]].forEach(function(x){var q=P[x[1]];if(x[1]===-1&&i===0){x[0].href='#list';x[0].removeAttribute('aria-disabled')}else if(q){x[0].href='#p-'+q.dataset.id;x[0].removeAttribute('aria-disabled')}else{x[0].removeAttribute('href');x[0].setAttribute('aria-disabled','true')}})}
+function at(){var i=-1;for(var k=0;k<P.length;k++)if(isOpen(P[k])&&P[k].getBoundingClientRect().top<=140)i=k;if(i>=0&&P[i].getBoundingClientRect().bottom<60)i=-1;set(i)}
+var q=0;addEventListener('scroll',function(){if(!q)q=requestAnimationFrame(function(){q=0;at()})},{passive:true});at();
+[pv,nx].forEach(function(a){a.addEventListener('click',function(e){var h=a.getAttribute('href');if(!h||h==='#list')return;e.preventDefault();if(P[cur])show(P[cur],false);history.replaceState(null,'',h);go(h)})});
+addEventListener('hashchange',function(){go(location.hash)});
+D.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a||a===pv||a===nx)return;var h=a.getAttribute('href');if(h==='#list'){e.preventDefault();history.replaceState(null,'',location.pathname);scrollTo(0,0);return}if(h===location.hash){e.preventDefault();go(h)}});
+// links to another sheet remember the tapped link and its height on screen (pixels alone drift when the font loads); the back control there returns to it.
+// The gestational-age pick on 01 survives that round trip only: opened afresh, 01 starts at All (next patient).
+var S=sessionStorage,here=location.pathname,get=function(k){try{return JSON.parse(S.getItem(k))}catch(e){return null}},put=function(k,v){try{S.setItem(k,JSON.stringify(v))}catch(e){}},st=get('rv-stack')||[],y=get('rv-y'),bk=D.getElementById('rback'),opened=function(){return P.filter(isOpen).map(function(p){return p.dataset.id})},reopen=function(o){P.forEach(function(p){if(o&&o.indexOf(p.dataset.id)>=0)show(p,true)})};
+if(st.length&&st[st.length-1].p===here){st.pop();put('rv-stack',st)}
+var pk=D.querySelectorAll('.gapick input'),g=get('rv-ga');if(pk.length&&!(y&&y.p===here))put('rv-ga',null);
+// a new pick hides rows: the row being read stays where it is on the screen (focusing the hidden radio would scroll away from it)
+var B=[].slice.call(D.querySelectorAll('.rp,.gr,.gl')),T=[],snap=function(){T=B.map(function(e){return e.getClientRects().length?e.getBoundingClientRect().top:null})},hold=function(){var k=-1,d=1e9;B.forEach(function(e,i){if(T[i]!=null&&e.getClientRects().length&&Math.abs(T[i]-130)<d){d=Math.abs(T[i]-130);k=i}});if(k>=0&&scrollY>200)scrollBy(0,B[k].getBoundingClientRect().top-T[k])};
+pk.forEach(function(r){if(g===r.id&&y&&y.p===here)r.checked=true;var l=D.querySelector('label[for='+r.id+']');l.addEventListener('click',function(e){e.preventDefault();if(r.checked)return;snap();r.checked=true;r.focus({preventScroll:true});hold();put('rv-ga',r.id)});r.addEventListener('keydown',snap);r.addEventListener('change',function(){hold();put('rv-ga',r.id)})});
+var moved=0;['touchstart','wheel','keydown'].forEach(function(n){addEventListener(n,function(){moved=1},{once:true,passive:true})});
+var settle=function(f){f();if(D.fonts)D.fonts.ready.then(function(){requestAnimationFrame(function(){if(!moved)f()})})},nav=(performance.getEntriesByType('navigation')[0]||{}).type,was=get('rv-was:'+here);
+if(y&&y.p===here&&!location.hash){reopen(y.o);var L=D.querySelectorAll('main a[href]')[y.i];scrollTo(0,y.y);settle(function(){if(L)scrollBy(0,L.getBoundingClientRect().top-y.t);else scrollTo(0,y.y);at()})}
+else if(nav==='back_forward'&&was){reopen(was.o);settle(function(){scrollTo(0,was.y);at()})}
+else if(location.hash)settle(function(){go(location.hash)});
+put('rv-y',null);addEventListener('pagehide',function(){put('rv-was:'+here,{o:opened(),y:scrollY})});
+var top=st[st.length-1];var hq=null;try{hq=S.getItem('rv-q')}catch(e){}if(hq)bk.href='../index.html'+hq;
+if(top&&top.to===here){bk.querySelector('span').textContent=top.n;bk.setAttribute('aria-label','Back to '+(/^\d/.test(top.n)?'sheet ':'')+top.n);bk.onclick=function(e){e.preventDefault();put('rv-y',{p:top.p,y:top.y,i:top.i,t:top.t,o:top.o});location.href=top.p}}
+D.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('main a[href]');if(!a||a.origin!==location.origin||a.pathname===here||!/\/read\//.test(a.pathname))return;st.push({p:here,to:a.pathname,y:scrollY,o:opened(),i:[].indexOf.call(D.querySelectorAll('main a[href]'),a),t:a.getBoundingClientRect().top,n:D.querySelector('.rbar .here b').textContent});put('rv-stack',st.slice(-20))});
+if('serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('../sw.js').catch(function(){});})();</script></body></html>

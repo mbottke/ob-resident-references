@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="en"><head><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta charset="utf-8"><title>3 Labor &amp; fetal monitoring</title>
+<link rel="stylesheet" href="../src/css/system.css">
+<style>
+  /* printed sizes (--k 1): the strips are actual paper size */
+  .sheet { --accent: var(--wf); --gap: .3in; }
+  section.block { gap: .07in; }
+  #strip .band h2 small { max-width: none; white-space: nowrap; }
+  .two { display: grid; align-items: stretch; }
+
+  /* B-V-A-D-T */
+  .bv { display: grid; grid-template-columns: 1.12fr .84fr 1.02fr 1.08fr 1.3fr; border-top: 1.5pt solid var(--ink); border-bottom: 1.5pt solid var(--ink); }
+  .bv > div { padding: 6pt 12pt 7pt; border-left: .75pt solid var(--rule); font-size: 12.5pt; line-height: 1.26; } .bv > div:first-child { padding-left: 0; border-left: 0; } .bv > div:last-child { padding-right: 0; }
+  .bv h3 { border: 0; margin: 0; padding: 0; display: flex; align-items: baseline; gap: 7pt; font: 700 15pt/1 "Inter"; } .bv h3 i { font: 800 30pt/.95 "Inter Display"; }
+  .bv .norm { font: 800 22pt/1.1 "Inter Display"; letter-spacing: -.012em; margin: 3pt 0 4pt; white-space: nowrap; } .bv .norm small { font: 500 12.5pt/1 "Inter"; letter-spacing: 0; }
+  .bv p + p { margin-top: 2pt; }
+
+  /* matcher: pattern row x variability column -> Category -> action */
+  .mt { display: grid; grid-template-columns: 2.95in 5.12in repeat(4, 1.95in) minmax(0, 1fr); column-gap: .08in; }
+  .mt h3 { border: 0; margin: 0; padding: 0; font: 800 22pt/1.1 "Inter Display"; letter-spacing: -.012em; } .mt h3 i { color: var(--c); margin-right: 8pt; font-style: normal; }
+  .mt .h1 { grid-column: 1 / 3; grid-row: 1 / 3; } .mt .h2 { grid-column: 3 / 7; grid-row: 1; } .mt .vh { grid-row: 2; } .mt .nm { grid-column: 1; } .mt .h3 { grid-column: 7; grid-row: 1 / 3; padding-left: .1in; } .mt .hd p { font-size: 13pt; line-height: 1.26; margin-top: 3pt; padding-right: .3in; }
+  .mt .vh { padding: 3pt 0 4pt; align-self: start; } .mt .vh b { font: 700 15.5pt/1.15 "Inter"; } .mt .vh span { font: 400 12.5pt/1.15 "Inter"; white-space: nowrap; } .mt .vh img { display: block; width: 100%; height: auto; margin-top: 2pt; }
+  .mt .vh small { display: block; font: 400 12pt/1.2 "Inter"; color: var(--ink-2); margin-top: 2pt; }
+  .mt .r { display: contents; } .mt .r > * { border-top: .75pt solid var(--rule); }
+  .mt .nm { padding: 4pt 0 3pt; } .mt .nm > b { font: 800 22pt/1.04 "Inter Display"; letter-spacing: -.012em; display: block; } .mt .nm > b small { font: 500 13pt/1 "Inter"; letter-spacing: 0; } .mt .nm p { font-size: 12.5pt; line-height: 1.22; margin-top: 2pt; }
+  .mt .sv { display: flex; align-items: center; padding: 3pt 0; } .mt .sv img { display: block; height: auto; }
+  .mt .c { border: 0; margin: 2pt 0; min-height: .86in; display: flex; flex-direction: column; align-items: center; justify-content: center; font: 700 15pt/1 "Inter"; } .mt .c b { font: 800 30pt/1.1 "Inter Display"; }
+  .mt .c.i { border: 2pt solid var(--go); color: var(--go); } .mt .c.ii { background: #FBF0D0; } .mt .c.hi { background: #F0BC3C; } .mt .c.iii { background: var(--stop); color: #fff; }
+  .mt .c.own { border: 2.25pt dashed var(--ink); } .mt .c.all { grid-column: 3 / 7; flex-direction: row; gap: .2in; }
+  .mt .c .vl { display: none; }
+  .mt .do { padding: 3pt 0 3pt .1in;  display: grid; grid-template-columns: 30pt minmax(0, 1fr); align-content: center; row-gap: 2pt; font-size: 13.5pt; line-height: 1.24; align-items: baseline; }
+  .mt .do b { font-weight: 700; } .mt .do > i { font: 800 16pt/1.15 "Inter Display"; } .mt .do > span { grid-column: 2; } .mt .do > .t { font-size: 15pt; font-weight: 700; } .mt .do .s3 { color: var(--stop); }
+  .any { display: grid; grid-template-columns: 6.4fr 7.2fr 8.2fr; column-gap: .24in; border-top: 1.5pt solid var(--ink); padding-top: 5pt; font-size: 13pt; line-height: 1.26; } .any div { display: grid; grid-template-columns: max-content minmax(0, 1fr); column-gap: 10pt; align-items: baseline; }
+  .any div > b:first-child { font: 800 16pt/1.15 "Inter Display"; white-space: nowrap; }
+  .conf { border: 1pt dashed var(--ink-2); padding: 3pt 9pt 4pt; font-size: 12.5pt; line-height: 1.3; display: flex; justify-content: space-between; gap: 14pt; } .conf > span { white-space: nowrap; }
+
+  /* resuscitation + cord prolapse */
+  #act { grid-template-columns: minmax(0, 1fr) 8.6in; column-gap: .4in; }
+  .res { display: grid; grid-template-columns: .82fr 1.35fr; column-gap: .28in; flex: 1; } .res .cx-steps > .st:first-child { border-top: 0; } .res .cx-steps > .st { padding-block: 6pt; }
+  .res .say { font-size: 18pt; line-height: 1.15; } .res .n { font-size: 28pt; } .res .cx-steps > .st { grid-template-columns: 30pt minmax(0, 1fr); } .res .det { margin-top: 1pt; font-size: 13pt; }
+  .why { display: grid; grid-template-columns: 1.62in minmax(0, 1fr); align-content: space-between; } .why > * { padding: 5pt 0 5pt; border-top: .75pt solid var(--rule); font-size: 13pt; line-height: 1.26; } .why > :nth-child(-n+2) { border-top: 0; } .why dt { font-weight: 700; padding-right: 8pt; }
+  .res .cx-no { grid-column: 1 / 3; align-self: end; }
+  #prolapse .cx-steps { flex: 1; } #prolapse .cx-steps > .st { flex: 1 1 auto; align-items: center; padding-block: 5pt; } #prolapse .st .n { font-size: 30pt; } #prolapse .st .say { font-size: 21pt; }
+
+  /* labor clocks */
+  .clocks { display: grid; grid-template-columns: 1.1fr 1.4fr 1.05fr 1fr; border-top: 1.5pt solid var(--ink); border-bottom: 1.5pt solid var(--ink); }
+  .clocks > div { padding: 6pt 14pt 7pt; border-left: .75pt solid var(--rule); font-size: 13pt; line-height: 1.26; } .clocks > div:first-child { padding-left: 0; border-left: 0; } .clocks > div:last-child { padding-right: 0; }
+  .clocks .big { font: 800 26pt/1.05 "Inter Display"; letter-spacing: -.012em; margin-bottom: 2pt; white-space: nowrap; } .clocks .big small { font: 500 13pt/1 "Inter"; letter-spacing: 0; }
+  .b3 { display: grid; grid-template-columns: 1.5fr 1fr 1.05fr; column-gap: .34in; } .b3 h3, .lh h3 { margin: 0; border: 0; padding: 0 0 3pt; font: 700 17pt/1.15 "Inter"; }
+  .b3 :is(p, li, td), .lh :is(p, li) { font-size: 13pt; line-height: 1.27; } .b3 ul, .lh ul { list-style: none; } .b3 li, .lh li { position: relative; padding-left: 12pt; } .b3 li + li, .lh li + li { margin-top: 3pt; } .b3 li::before, .lh li::before { content: ""; position: absolute; left: 1pt; top: .52em; width: 5pt; height: 5pt; background: var(--ink); }
+  .b3 table { width: 100%; border-collapse: collapse; margin: 5pt 0 4pt; } .b3 td { padding: 4pt 10pt 4pt 0; border-top: .75pt solid var(--rule); vertical-align: top; } .b3 td:first-child { font-weight: 700; width: 1.55in; }
+  .b3 p + p, .b3 ul + p, .b3 .qr { margin-top: 5pt; }
+
+  /* tear depth */
+  #lh { grid-template-columns: 13.1in minmax(0, 1fr); column-gap: .46in; }
+  .tears { display: grid; grid-template-columns: 1.98in repeat(6, minmax(0, 1fr)); column-gap: .07in; border-top: 1.5pt solid var(--ink); padding-top: 5pt; }
+  .tears .ly { grid-row: 1; align-self: end; list-style: none; position: relative; aspect-ratio: auto; } .tears .ly li { display: flex; align-items: center; justify-content: flex-end; text-align: right; padding: 0 5pt 0 0; margin: 0; font: 600 11.5pt/1 "Inter"; white-space: nowrap; } .tears .ly li::before { display: none; }
+  .tears .g { display: grid; grid-row: 1 / 3; grid-template-rows: subgrid; } .tears .g .tp { display: flex; flex-direction: column; justify-content: flex-end; } .tears .g .tp b { font: 800 28pt/1 "Inter Display"; } .tears .g .tp span { font: 600 12.5pt/1.18 "Inter"; margin: 1pt 0 4pt; }
+  .tears .g img { display: block; width: 100%; height: 1.7in; } .tears .g p { padding: 5pt 4pt 0 0; font-size: 12.5pt; line-height: 1.24; }
+  .lh { display: grid; grid-template-columns: 1fr 1.05fr; column-gap: .3in; border-top: .75pt solid var(--rule); padding-top: 6pt; }
+
+  .ap { width: 100%; border-collapse: collapse; } .ap th, .ap td { text-align: center; padding: 3.5pt 4pt; border-bottom: .75pt solid var(--rule); font-size: 13pt; line-height: 1.2; } .ap th { font: 800 17pt/1 "Inter Display"; border-bottom: 1.5pt solid var(--ink); } .ap :is(th, td):first-child { text-align: left; font-weight: 700; padding-left: 0; } .ap th:first-child { font: 700 13pt/1 "Inter"; }
+  #newborn p, #newborn li { font-size: 13pt; line-height: 1.27; }
+  .gas { display: grid; grid-template-columns: 4.1in minmax(0, 1fr); column-gap: .24in; } .gas table { border-collapse: collapse; width: 100%; } .gas td, .gas th { padding: 3pt 0; border-bottom: .75pt solid var(--rule); font-size: 13pt; line-height: 1.2; text-align: left; } .gas td + td, .gas th + th { text-align: right; } .gas td:nth-child(2) { font: 800 16pt/1.1 "Inter Display"; } .gas th { font: 600 12pt/1.1 "Inter"; color: var(--ink-2); }
+  .gas small { font-size: 12pt; color: var(--ink-2); } .acid { font: 700 15pt/1.25 "Inter"; }
+</style><link rel="stylesheet" href="../src/css/reading.css"><script>document.documentElement.className='js'</script></head>
+<body class="reading" style="--rc: #3B4C61;"><nav class="rbar"><a href="../index.html" id="rback" aria-label="All sheets"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5l-7 7 7 7"></path></svg><span>All</span></a><a class="here" href="#list"><b>3</b><span>Labor &amp; fetal monitoring</span></a><a href="../index.html#find" aria-label="Search all sheets"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"></circle><path d="M15 15l5 5"></path></svg></a><a href="../call.html" aria-label="Who to call"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h3.2l1.6 4.2-2 1.6a12 12 0 0 0 5.9 5.9l1.6-2 4.2 1.6V18a2.5 2.5 0 0 1-2.7 2.5A15.8 15.8 0 0 1 3.5 6.2 2.5 2.5 0 0 1 6 3.5z"></path></svg></a><a id="rposter" href="../src/posters/03-labor-efm.html#poster">Poster</a></nav><main class="sheet" style="--rc: #3B4C61;"><header class="rhead"><p class="rk">Labor &amp; delivery · intrapartum</p><h1><b>3</b>Labor &amp; fetal monitoring</h1><div class="rsub">Present B-V-A-D-T in this order, every time; then say the Category and your plan.<br><b>Induction, oxytocin, stages of labor</b> <a href="26.html" class="xlink"><span class="xref c-lab">26</span></a></div><p class="rsee">See also<a href="01.html">1 Triage</a><a href="02.html">2 Emergencies</a><a href="26.html">26 Induction&nbsp;· labor</a><a href="27.html">27 OB/GYN consult</a><a href="20.html">20 Neuraxial</a></p></header><p class="rall" id="list"><button class="" type="button" id="rall">Open all</button></p><div class="rp c-fet" data-t="Read the strip" data-id="A"><button class="rsum" type="button" aria-controls="s-A" aria-expanded="false"><b>A</b><span><strong>Read the strip</strong><em>Cat I = 110–160, moderate variability, no late / variable decels; Cat III → FM attending + OB/GYN to bedside now</em></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 10l6 6 6-6"></path></svg></button><button class="rshut" type="button" aria-controls="s-A" aria-label="Close A, Read the strip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 14l6-6 6 6"></path></svg></button><div class="rbody" id="s-A"><section class="block c-fet" id="strip"><span id="p-A" aria-hidden="true" style="position: absolute; width: 0px; height: 0px; overflow: hidden;"></span>
+    <div class="band">
+      <div class="lt">A</div>
+      <h2>Read the strip<small><b>First confirm the trace is fetal:</b> compare with maternal pulse / pulse oximetry, especially while pushing. Still unsure → bedside assessment; consider a scalp electrode <a href="28.html#p-A" class="xlink"><span class="xref c-fet">28&nbsp;· A</span></a></small></h2>
+      <div class="src">ACOG CPG 10 (Oct 2025)&nbsp;· NICHD definitions (Macones 2008)</div>
+    </div><nav class="rjump"><a href="#strip-bvadt">B-V-A-D-T</a><a href="#strip-match">Match the pattern</a><a href="#strip-resus">Resuscitation</a></nav>
+    <div class="bv rv-stack" id="strip-bvadt" data-jump="B-V-A-D-T">
+      <div><h3><i>B</i>Baseline</h3><div class="norm">110–160&nbsp;bpm</div><p>Mean fetal heart rate (FHR) over 10&nbsp;min, rounded to 5&nbsp;bpm, excluding accels, decels, marked variability. Needs ≥ 2&nbsp;min of identifiable baseline (else indeterminate). A change ≥ 10&nbsp;min is a new baseline.</p></div>
+      <div><h3><i>V</i>Variability</h3><div class="norm">Moderate 6–25&nbsp;bpm</div><p>Peak-to-trough amplitude of baseline fluctuation. Moderate = marker of fetal well-being (protective).</p></div>
+      <div><h3><i>A</i>Accelerations</h3><div class="norm">≥ 15&nbsp;bpm × ≥ 15&nbsp;s <small>≥ 32&nbsp;wk</small></div><p><b>&lt; 32&nbsp;wk:</b> ≥ 10&nbsp;bpm × ≥ 10&nbsp;s. Onset → peak &lt; 30&nbsp;s. <b>Prolonged</b> ≥ 2 to &lt; 10&nbsp;min.</p><p>Spontaneous or stimulated: protective at the time seen; read with the whole tracing.</p></div>
+      <div><h3><i>D</i>Decelerations</h3><div class="norm">Type&nbsp;· depth&nbsp;· frequency</div><p><b>Recurrent:</b> with ≥ 50% of contractions in any 20‑min window. <b>Intermittent:</b> &lt; 50%.</p><p><b>Gradual:</b> onset to nadir ≥ 30&nbsp;s. <b>Abrupt:</b> &lt; 30&nbsp;s.</p></div>
+      <div><h3><i>T</i>Toco&nbsp;· contractions</h3><div class="norm">≤ 5 / 10&nbsp;min</div><p>Averaged over 30&nbsp;min; also duration, intensity, resting tone (palpate or IUPC). Toco height ≠ strength <a href="28.html#p-D" class="xlink"><span class="xref c-lab">28&nbsp;· D</span></a>&nbsp;· <b>Tachysystole</b> &gt; 5 in 10&nbsp;min: state ± decels; <b>on oxytocin → reduce / stop</b> <a href="26.html#p-E" class="xlink"><span class="xref c-lab">26&nbsp;· E</span></a>&nbsp;· <b>Adequate</b> (IUPC): &gt; 200&nbsp;MVU / 10&nbsp;min (convention) <a href="28.html#p-F" class="xlink"><span class="xref c-lab">28&nbsp;· F</span></a></p></div>
+    </div>
+
+    <div class="mt" data-keep="">
+      <div class="hd h1"><h3 id="strip-match" data-jump="Match the pattern"><i>1</i>Match the pattern</h3><p><span class="rd-skip">Actual paper size: 3&nbsp;cm/min, 30&nbsp;bpm/cm. </span>All drawn with moderate variability; judge yours in step 2.</p></div>
+      <div class="hd h2"><h3><i>2</i>Cross to the variability you see</h3></div>
+      <div class="hd h3"><h3><i>3</i>Do this</h3><p><b>Category I needs all three:</b> baseline 110–160, moderate variability, no late or variable decels.</p><p><b>Two rows fit?</b> Act on the higher Category. Causes <a href="29.html#p-A" class="xlink"><span class="xref c-fet">29&nbsp;· A</span></a></p></div>
+      <div class="vs" style="display:contents"><i hidden=""></i><div class="vh" style="grid-column:3"><b>Moderate</b> <span>6–25&nbsp;bpm</span><img src="../assets/svg/s03-v-moderate.svg" alt="Moderate variability"><small>Protective</small></div><div class="vh"><b>Minimal</b> <span>≤ 5&nbsp;bpm</span><img src="../assets/svg/s03-v-minimal.svg" alt="Minimal variability"><small>Prolonged, unexplained: high-risk</small></div><div class="vh"><b>Absent</b> <span>undetectable</span><img src="../assets/svg/s03-v-absent.svg" alt="Absent variability"><small>High-risk</small></div><div class="vh"><b>Marked</b> <span>&gt; 25&nbsp;bpm</span><img src="../assets/svg/s03-v-marked.svg" alt="Marked variability"><small>&nbsp;</small></div></div>
+      <div class="r" id="m-none"><div class="nm"><b>No decels</b><p>Baseline 110–160. Accels may be present or absent.</p></div><div class="sv"><img src="../assets/svg/s03-none.svg" alt="No decels" data-q="120 150" style="max-width: none; height: auto;"></div><div class="c i"><span class="vl">Moderate</span><b>I</b>Normal</div><div class="c ii"><span class="vl">Minimal</span><b>II</b></div><div class="c hi"><span class="vl">Absent</span><b>II</b>High-risk</div><div class="c ii"><span class="vl">Marked</span><b>II</b></div><div class="do"><i>I</i><span class="t">Routine monitoring</span><i>II</i><span class="t">Bedside review + resuscitate</span><span class="">High-risk: call FM attending; consider delivery</span></div></div>
+      <div class="r" id="m-early"><div class="nm"><b>Early <small>head compression</small></b><p><b>Gradual</b>, symmetric. Nadir <b>coincides with contraction peak</b>: a mirror image.</p></div><div class="sv"><img src="../assets/svg/s03-early.svg" alt="Early" data-q="120 150 UC" style="max-width: none; height: auto;"></div><div class="c i"><span class="vl">Moderate</span><b>I</b>Normal</div><div class="c ii"><span class="vl">Minimal</span><b>II</b></div><div class="c hi own"><span class="vl">Absent</span><b>II</b>High-risk</div><div class="c ii"><span class="vl">Marked</span><b>II</b></div><div class="do"><i>I</i><span class="t">Routine monitoring (benign)</span><i>II</i><span class="t">Bedside review + resuscitate</span><span class="">High-risk: call FM attending; consider delivery</span></div></div>
+      <div class="r" id="m-late"><div class="nm"><b>Late <small>recurrent&nbsp;· uteroplacental</small></b><p><b>Gradual</b>. Onset, nadir, recovery all <b>lag</b> the contraction.</p></div><div class="sv"><img src="../assets/svg/s03-late.svg" alt="Late" data-q="120 150 UC" style="max-width: none; height: auto;"></div><div class="c hi"><span class="vl">Moderate</span><b>II</b>High-risk</div><div class="c hi"><span class="vl">Minimal</span><b>II</b>High-risk</div><div class="c iii"><span class="vl">Absent</span><b>III</b>Abnormal</div><div class="c hi own"><span class="vl">Marked</span><b>II</b>High-risk</div><div class="do"><i>II</i><span class="t">Call FM attending; resuscitate</span><span class="">Consider delivery</span><i class="s3">III</i><span class="t s3">FM attending + OB/GYN to bedside now</span></div></div>
+      <div class="r" id="m-variable"><div class="nm"><b>Variable <small>recurrent&nbsp;· cord</small></b><p><b>Abrupt</b>, ≥ 15&nbsp;bpm, lasting ≥ 15&nbsp;s and &lt; 2&nbsp;min. V, U or W shape; timing varies.</p></div><div class="sv"><img src="../assets/svg/s03-variable.svg" alt="Variable" data-q="90 120 150 UC" style="max-width: none; height: auto;"></div><div class="c hi"><span class="vl">Moderate</span><b>II</b>High-risk</div><div class="c hi"><span class="vl">Minimal</span><b>II</b>High-risk</div><div class="c iii"><span class="vl">Absent</span><b>III</b>Abnormal</div><div class="c hi own"><span class="vl">Marked</span><b>II</b>High-risk</div><div class="do"><i>II</i><span class="t">Call FM attending; resuscitate</span><span class="">Consider delivery; amnioinfusion <a href="29.html#p-C" class="xlink"><span class="xref c-fet">29&nbsp;· C</span></a></span><i class="s3">III</i><span class="t s3">FM attending + OB/GYN to bedside now</span></div></div>
+      <div class="r" id="m-prolonged"><div class="nm"><b>Prolonged</b><p>≥ 15&nbsp;bpm below baseline, <b class="nowrap">≥ 2 to &lt; 10&nbsp;min</b>.</p></div><div class="sv"><img src="../assets/svg/s03-prolonged.svg" alt="Prolonged" data-q="90 120 150 UC" style="max-width: none; height: auto;"></div><div class="c ii"><span class="vl">Moderate</span><b>II</b></div><div class="c ii"><span class="vl">Minimal</span><b>II</b></div><div class="c hi"><span class="vl">Absent</span><b>II</b>High-risk</div><div class="c ii"><span class="vl">Marked</span><b>II</b></div><div class="do"><i>II</i><span class="t">Bedside review + resuscitate</span><span class="">&gt; 1 prolonged decel is high-risk: call FM attending. <b>Sustained fall → bedside now; call FM attending + OB/GYN</b> <a href="29.html#p-A" class="xlink"><span class="xref c-fet">29&nbsp;· A</span></a></span></div></div>
+      <div class="r" id="m-brady"><div class="nm"><b>Bradycardia</b><p>Baseline <b>&lt; 110</b> for ≥ 10&nbsp;min.</p></div><div class="sv"><img src="../assets/svg/s03-brady.svg" alt="Bradycardia" data-q="90 120" style="max-width: none; height: auto;"></div><div class="c ii"><span class="vl">Moderate</span><b>II</b></div><div class="c ii"><span class="vl">Minimal</span><b>II</b></div><div class="c iii"><span class="vl">Absent</span><b>III</b>Abnormal</div><div class="c ii"><span class="vl">Marked</span><b>II</b></div><div class="do"><i>II</i><span class="t">Bedside review + resuscitate</span><i class="s3">III</i><span class="t s3">FM attending + OB/GYN to bedside now</span></div></div>
+      <div class="r" id="m-tachy"><div class="nm"><b>Tachycardia</b><p>Baseline <b>&gt; 160</b> for ≥ 10&nbsp;min.</p></div><div class="sv"><img src="../assets/svg/s03-tachy.svg" alt="Tachycardia" data-q="150 180" style="max-width: none; height: auto;"></div><div class="c ii"><span class="vl">Moderate</span><b>II</b></div><div class="c ii"><span class="vl">Minimal</span><b>II</b></div><div class="c hi"><span class="vl">Absent</span><b>II</b>High-risk</div><div class="c ii"><span class="vl">Marked</span><b>II</b></div><div class="do"><i>II</i><span class="t">Bedside review + resuscitate</span><span class="">New, unexplained is high-risk: call FM attending</span></div></div>
+      <div class="r" id="m-sinusoidal"><div class="nm"><b>Sinusoidal</b><p>Smooth sine wave, <span class="nowrap">3–5/min</span>, ≥ 20&nbsp;min.</p></div><div class="sv"><img src="../assets/svg/s03-sinusoidal.svg" alt="Sinusoidal" data-q="120 150" style="max-width: none; height: auto;"></div><div class="c iii all"><b>III</b> Abnormal, whatever the variability</div><div class="do"><i class="s3">III</i><span class="t s3">FM attending + OB/GYN to bedside now</span><span class="">&gt; 30&nbsp;min → delivery. <b>Act now;</b> don’t wait out the 20 or the 30&nbsp;min. True vs pseudo <a href="29.html#p-E" class="xlink"><span class="xref c-fet">29&nbsp;· E</span></a></span></div></div>
+    </div>
+    <div class="any rv-stack">
+      <div><b>Also II</b><span>No accels after stimulation; variables with slow return, overshoots, shoulders</span></div>
+      <div><b>Any II</b><span>Not improving, or unsure → <b>call FM attending; consider delivery</b> <a href="29.html#p-F" class="xlink"><span class="xref c-fet">29&nbsp;· F</span></a></span></div>
+      <div><b style="color:var(--stop)">Any III</b><span>Resuscitate; prepare for birth; alert anesthesia + neonatal team. <b>Not resolving after resuscitation → expedited delivery</b> <a href="27.html#p-A" class="xlink"><span class="xref c-wf">27&nbsp;· A</span></a></span></div>
+    </div>
+    <div class="conf rv-wrap"><span class="rv-soft"><b>Dashed cells</b> follow from “not I, not III”: program to confirm.</span><span class="rv-soft"><b>Intermittent (&lt; 50%) late or variable decels</b> are not Category I. Next step: <span class="tag local">Local</span> <span class="lfv lun" data-local="efm_intermittent_decel_plan" title="Not set: ask attending">Not set: ask attending</span></span></div>
+  </section><section class="block c-fet cx" id="resus" data-read-with="A">
+      <h3 class="cx-h" id="strip-resus" data-jump="Resuscitation">Intrauterine resuscitation <small>choose by cause; on arrival ask the RN what’s done and when</small></h3>
+      <div class="res rv-stack">
+        <ol class="cx-steps">
+          <li class="st"><span class="n">1</span><div><div class="say">Reposition</div><div class="det">Lateral, either side.</div></div></li>
+          <li class="st"><span class="n">2</span><div><div class="say">Stop / reduce oxytocin</div><div class="det">Remove dinoprostone insert.</div></div></li>
+          <li class="st"><span class="n">3</span><div><div class="say">IV fluid bolus</div><div class="det">500–1,000&nbsp;mL LR; avoid overload.</div></div></li>
+          <li class="st"><span class="n">4</span><div><div class="say">Vaginal exam</div><div class="det">Cord prolapse, rapid descent, imminent delivery.</div></div></li>
+        </ol>
+        <dl class="why">
+          <dt>After epidural</dt><dd><b>Call anesthesia.</b> Low BP → vasopressor; hypertonus → relaxant <a href="29.html#p-B" class="xlink"><span class="xref c-fet">29&nbsp;· B</span></a></dd>
+          <dt>Recurrent variables</dt><dd>Consider amnioinfusion <a href="29.html#p-C" class="xlink"><span class="xref c-fet">29&nbsp;· C</span></a></dd>
+          <dt>Tachysystole</dt><dd>+ Cat III or high-risk Cat II persisting after oxytocin off → uterine relaxant (<b>terbutaline 0.25&nbsp;mg SUBQ</b>) <span class="tag local">Local</span> <a href="26.html#p-E" class="xlink"><span class="xref c-lab">26&nbsp;· E</span></a></dd>
+          <dt>Maternal fever</dt><dd>Give an antipyretic; evaluate for intraamniotic infection <a href="03.html#p-IAI" class="xlink"><span class="xref c-inf">3&nbsp;· B&nbsp;· IAI</span></a></dd>
+          <dt>2nd stage decels</dt><dd>Push every other contraction; consider operative delivery</dd>
+        </dl>
+        <div class="cx-no"><b>No routine maternal O₂.</b> Only for maternal hypoxemia (CPG 10, strong).</div>
+      </div>
+    </section><p class="rerr"><a class="" href="../report.html#03/A">Report an error in 3 · A</a></p></div></div><div class="rp c-lab" data-t="Labor clocks, infection, TOLAC, operative birth" data-id="B"><button class="rsum" type="button" aria-controls="s-B" aria-expanded="false"><b>B</b><span><strong>Labor clocks, infection, TOLAC, operative birth</strong><em>No arrest before 6 cm; ≥ 6 cm + ROM, no change: 4 h adequate or 6 h inadequate contractions + oxytocin → OB/GYN, CS</em></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 10l6 6 6-6"></path></svg></button><button class="rshut" type="button" aria-controls="s-B" aria-label="Close B, Labor clocks, infection, TOLAC, operative birth"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 14l6-6 6 6"></path></svg></button><div class="rbody" id="s-B"><section class="block c-lab mt3" id="labor"><span id="p-B" aria-hidden="true" style="position: absolute; width: 0px; height: 0px; overflow: hidden;"></span>
+    <div class="band">
+      <div class="lt">B</div>
+      <h2>Labor clocks, infection, TOLAC, operative birth</h2>
+      <div class="src">ACOG CPG 8 (2024)&nbsp;· CO 712 + CPU 2024&nbsp;· PB 205&nbsp;· PB 219</div>
+    </div>
+    <div class="clocks rv-stack">
+      <div><div class="big">6&nbsp;cm</div>Active phase starts; no arrest rules before it. <b>Slow but progressing</b> with reassuring status is not a cesarean indication.</div>
+      <div><div class="big">4&nbsp;h <small>or</small> 6&nbsp;h</div><b>Active arrest:</b> ≥ 6&nbsp;cm + ROM, no cervical change after 4&nbsp;h of adequate contractions (&gt; 200&nbsp;MVU), or 6&nbsp;h of inadequate contractions with oxytocin → OB/GYN, CS <a href="27.html#p-B" class="xlink"><span class="xref c-wf">27&nbsp;· B</span></a></div>
+      <div><div class="big">&gt; 3&nbsp;h <small>nullip ·</small> &gt; 2&nbsp;h <small>multip</small></div><b>Pushing prolonged</b> → individualize; OB/GYN early <a href="27.html#p-B" class="xlink"><span class="xref c-wf">27&nbsp;· B</span></a> Assess vacuum / forceps before CS.</div>
+      <div><div class="big">≥ 12–18&nbsp;h <small>after ROM</small></div>Oxytocin this long, if reassuring, before calling an <b>induction failed</b> <a href="26.html#p-G" class="xlink"><span class="xref c-lab">26&nbsp;· G</span></a></div>
+    </div>
+    <div class="b3 rv-stack">
+      <div data-panel="IAI" class="c-inf">
+        <h3 id="p-IAI">Intraamniotic infection (IAI, suspected)</h3>
+        <p><b>T ≥ 39.0&nbsp;°C once; or T 38.0–38.9&nbsp;°C and ≥ 1 of:</b> fetal HR &gt; 160 for 10&nbsp;min; WBC &gt; 15,000 (no steroids); purulent cervical fluid. May diagnose without fever if other signs. <b>Isolated fever, no other source: consider antibiotics.</b> Fetal tachycardia <a href="29.html#p-D" class="xlink"><span class="xref c-fet">29&nbsp;· D</span></a>&nbsp;· Tell newborn team <a href="04.html#p-E" class="xlink"><span class="xref c-inf">4&nbsp;· E</span></a></p>
+        <table class="rv-cards">
+          <tbody><tr><td data-x="0">Standard</td><td data-x="1">Ampicillin <span class="dose">2&nbsp;g q6h</span> + gentamicin <span class="dose rv-soft">load 2&nbsp;mg/kg, then 1.5&nbsp;mg/kg q8h</span> (or <span class="dose">5&nbsp;mg/kg q24h</span>)</td></tr>
+          <tr><td data-x="0">Penicillin allergy, mild</td><td data-x="1">Cefazolin <span class="dose">2&nbsp;g q8h</span> + gentamicin</td></tr>
+          <tr><td data-x="0">Penicillin allergy, severe</td><td data-x="1">(Clindamycin <span class="dose">900&nbsp;mg q8h</span> or vancomycin <span class="dose">1&nbsp;g q12h</span>) + gentamicin. GBS+ with clindamycin resistance or unknown susceptibility → vancomycin.</td></tr>
+          <tr><td data-x="0">Cesarean</td><td data-x="1">+1&nbsp;dose after; add clindamycin <span class="dose">900&nbsp;mg</span> or metronidazole <span class="dose">500&nbsp;mg</span> (≥ 1&nbsp;dose)</td></tr>
+        </tbody></table>
+        <p>All IV; renal-adjust gentamicin, vancomycin. After vaginal birth: no routine continuation. IAI alone rarely indicates CS.</p>
+      </div>
+      <div>
+        <h3>TOLAC</h3>
+        <ul>
+          <li><b>Rupture → OB/GYN, anesthesia, OR now</b> <a href="29.html#p-A" class="xlink"><span class="xref c-fet">29&nbsp;· A</span></a> Commonest sign: abnormal FHR (up to 70%)</li>
+          <li><b>No misoprostol / prostaglandins.</b> Balloon, oxytocin OK (↑ rupture vs spontaneous)</li>
+          <li>Continuous EFM</li>
+          <li>VBAC 60–80%; rupture 0.5–0.9% (1 low-transverse CS)</li>
+        </ul>
+        <div class="qr" style="display: block;"><div class="qt"><b>MFMU VBAC calculator</b> (2021, race-free). Counseling aid; never grounds to deny TOLAC.</div><a class="rcalc" href="https://mfmunetwork.bsc.gwu.edu/web/mfmunetwork/vaginal-birth-after-cesarean-calculator" target="_blank" rel="noopener">Open VBAC calculator</a></div>
+      </div>
+      <div>
+        <h3>Operative vaginal birth <a href="27.html#p-B" class="xlink"><span class="xref c-wf">27&nbsp;· B</span></a></h3>
+        <p><b>Before applying vacuum or forceps:</b></p>
+        <ul>
+          <li>Fully dilated&nbsp;· ROM&nbsp;· <b>head engaged</b></li>
+          <li>Position known&nbsp;· EFW&nbsp;· pelvis adequate</li>
+          <li>Analgesia&nbsp;· bladder empty&nbsp;· consent</li>
+          <li><b>Privileged operator present</b>; supervision agreed; CS backup ready; willing to abandon</li>
+        </ul>
+        <p>Vacuum &lt; 34&nbsp;wk discouraged. <b>No descent with traction → stop</b> and reassess; avoid routine sequential instruments. Stopping rules aloud.</p>
+        <p><span class="tag local">Local</span> Operator / supervisor / backup <span class="lfv lun" data-local="operative_vaginal_roles" title="Not set: ask attending">Not set: ask attending</span></p>
+        <p>Antibiotic: not routine (ACOG); consider with OASIS. ANODE (UK, 89% episiotomy): one dose cut infection <span class="nowrap">19 → 11%</span>.</p>
+      </div>
+    </div>
+  </section><p class="rerr"><a class="" href="../report.html#03/B">Report an error in 3 · B</a></p></div></div><div class="rp c-trm" data-t="Perineal lacerations" data-id="C"><button class="rsum" type="button" aria-controls="s-C" aria-expanded="false"><b>C</b><span><strong>Perineal lacerations</strong><em>Rectal exam before any repair; 3rd / 4th degree → FM attending, one IV antibiotic dose at repair</em></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 10l6 6 6-6"></path></svg></button><button class="rshut" type="button" aria-controls="s-C" aria-label="Close C, Perineal lacerations"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 14l6-6 6 6"></path></svg></button><div class="rbody" id="s-C"><section class="block c-trm" id="lacerations"><span id="p-C" aria-hidden="true" style="position: absolute; width: 0px; height: 0px; overflow: hidden;"></span>
+      <div class="band">
+        <div class="lt">C</div>
+        <h2>Perineal lacerations<small>Grade by the deepest structure torn. Every vaginal birth: rectal exam before any repair.</small></h2>
+        <div class="src" id="lacsrc">ACOG PB 198 (2018)<br>RCOG Green-top 29 (2015)</div>
+      </div>
+      <div class="tears" data-keep="">
+        <ul class="ly" aria-hidden="true"><li style="height:0.237in">Skin / vaginal epithelium</li><li style="height:0.396in">Perineal muscles</li><li style="height:0.435in">External sphincter (EAS)</li><li style="height:0.237in">Internal sphincter (IAS)</li><li style="height:0.197in">Anorectal mucosa</li><li style="height:0.197in">Anal canal</li></ul><div class="g"><div class="tp"><b>1</b><span>Skin / epithelium</span><img src="../assets/svg/lac-1.svg" alt="Grade 1: tear depth"></div><p>Repair if bleeding or anatomy distorted; glue only if hemostatic, else suture.</p></div><div class="g"><div class="tp"><b>2</b><span>+ perineal muscles</span><img src="../assets/svg/lac-2.svg" alt="Grade 2: tear depth"></div><p><b>Continuous</b> preferred over interrupted; <b>polyglactin</b> preferred over chromic.</p></div><div class="g"><div class="tp"><b>3a</b><span>+ &lt; 50% of EAS</span><img src="../assets/svg/lac-3a.svg" alt="Grade 3a: tear depth"></div><p>EAS: <b class="nowrap">end-to-end only</b>. 3‑0 PDS or 2‑0 polyglactin.</p></div><div class="g"><div class="tp"><b>3b</b><span>+ ≥ 50% of EAS</span><img src="../assets/svg/lac-3b.svg" alt="Grade 3b: tear depth"></div><p>Partial: end-to-end. Full-thickness: <b>overlap or end-to-end</b>. 3‑0 PDS or 2‑0 polyglactin.</p></div><div class="g"><div class="tp"><b>3c</b><span>+ EAS and IAS</span><img src="../assets/svg/lac-3c.svg" alt="Grade 3c: tear depth"></div><p>IAS <b>separately</b> (3‑0 PDS), then the EAS.</p></div><div class="g"><div class="tp"><b>4</b><span>+ anorectal mucosa</span><img src="../assets/svg/lac-4.svg" alt="Grade 4: tear depth"></div><p>Mucosa <b>3‑0 polyglactin</b> (not PDS) → IAS → EAS.</p></div>
+      </div>
+      <div class="lh rv-stack">
+        <div>
+          <h3>3rd / 4th degree (OASIS) → FM attending <a href="27.html#p-B" class="xlink"><span class="xref c-wf">27&nbsp;· B</span></a></h3>
+          <ul>
+            <li>Credentialed repairer; <b>trainee only under direct supervision</b>; OB/GYN if FM not credentialed. Good light, analgesia, OR if needed.</li>
+            <li>Unsure of grade → <b>assign the higher</b>.</li>
+            <li><b>One IV antibiotic dose at repair</b> (trial: cefotetan or cefoxitin; wound complications 8% vs 24%).</li>
+          </ul>
+        </div>
+        <ul>
+          <li><b>After repair: rectal exam again</b>; remove any suture through the anorectal mucosa.</li>
+          <li>Stool softener + laxative; caution with suppositories in 4th degree. Early follow-up.</li>
+          <li><b>Buttonhole tear</b> (mucosa torn, sphincter intact): document as buttonhole, not 4th-degree.</li>
+          <li><b>Every repair:</b> count sponges + needles with the RN.</li>
+          <li>Prevention: warm perineal compresses in 2nd stage; restrictive (not routine) episiotomy, mediolateral preferred if needed.</li>
+        </ul>
+      </div>
+    </section><p class="rerr"><a class="" href="../report.html#03/C">Report an error in 3 · C</a></p></div></div><div class="rp c-nb" data-t="Apgar &amp; cord gas" data-id="D"><button class="rsum" type="button" aria-controls="s-D" aria-expanded="false"><b>D</b><span><strong>Apgar &amp; cord gas</strong><em>5-min Apgar &lt; 7 → repeat q5 min to 20 min; ≤ 5 → UA gas; acidemia = UA pH &lt; 7.0 or base deficit ≥ 12</em></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 10l6 6 6-6"></path></svg></button><button class="rshut" type="button" aria-controls="s-D" aria-label="Close D, Apgar &amp; cord gas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 14l6-6 6 6"></path></svg></button><div class="rbody" id="s-D"><section class="block c-nb" id="newborn"><span id="p-D" aria-hidden="true" style="position: absolute; width: 0px; height: 0px; overflow: hidden;"></span>
+      <div class="band">
+        <div class="lt">D</div>
+        <h2>Apgar &amp; cord gas<small>1 and 5&nbsp;min. <b>Never delay resuscitation to score</b> <a href="05.html#p-A" class="xlink"><span class="xref c-nb">5&nbsp;· A</span></a></small></h2>
+        <div class="src" id="apsrc">AAP/ACOG<br>CO 644 (2015)</div>
+      </div>
+      <table class="ap rv-tight">
+        <thead><tr><th>Sign</th><th>0</th><th>1</th><th>2</th></tr></thead>
+        <tbody>
+          <tr><td>Color</td><td>Blue / pale</td><td>Acrocyanotic</td><td>Pink</td></tr>
+          <tr><td>Heart rate</td><td>Absent</td><td>&lt; 100</td><td>≥ 100</td></tr>
+          <tr><td>Reflex irritability</td><td>None</td><td>Grimace</td><td>Cry / active withdrawal</td></tr>
+          <tr><td>Muscle tone</td><td>Limp</td><td>Some flexion</td><td>Active motion</td></tr>
+          <tr><td>Respiration</td><td>Absent</td><td>Weak, irregular</td><td>Good, crying</td></tr>
+        </tbody>
+      </table>
+      <p><b>5‑min:</b> 7–10 reassuring&nbsp;· 4–6 moderately abnormal&nbsp;· 0–3 low. <b>&lt; 7</b> → repeat q5&nbsp;min to 20&nbsp;min. <b>≤ 5</b> → UA gas; send placenta.</p>
+      <div class="cx-h" style="margin-top:4pt">Umbilical cord gas</div>
+      <p class="acid">Significant acidemia: UA pH &lt; 7.0 and/or base deficit ≥ 12&nbsp;mmol/L <small style="font-weight:400">(base excess ≤ −12)</small>. HIE criteria <a href="05.html#p-A" class="xlink"><span class="xref c-nb">5&nbsp;· A</span></a></p>
+      <div class="gas rv-stack">
+        <table>
+          <tbody><tr><th></th><th>Median</th><th>5th–95th</th></tr>
+          <tr><td>UA pH</td><td>7.27</td><td>7.12–7.35</td></tr>
+          <tr><td>UA pCO₂ <small>mmHg</small></td><td>55</td><td>42–74</td></tr>
+          <tr><td>UA base excess <small>mmol/L</small></td><td>−3</td><td>−9.3 to +1.5</td></tr>
+          <tr><td>UV pH</td><td>7.35</td><td>7.23–7.44</td></tr>
+        </tbody></table>
+        <p>Double-clamp a segment; paired UA + UV for abnormal FHR, CS for compromise, severe FGR, fever, multiples. UA: lower pH, higher pCO₂; similar / discordant → check sampling. Clamping <a href="05.html#p-A" class="xlink"><span class="xref c-nb">5&nbsp;· A</span></a></p>
+      </div>
+    </section><p class="rerr"><a class="" href="../report.html#03/D">Report an error in 3 · D</a></p></div></div><div class="rp c-stop" data-t="Cord prolapse" data-id="E"><button class="rsum" type="button" aria-controls="s-E" aria-expanded="false"><b>E</b><span><strong>Cord prolapse</strong><em>OR now: lift presenting part by hand until birth, don’t replace the cord, stop oxytocin, knee–chest</em></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 10l6 6 6-6"></path></svg></button><button class="rshut on" type="button" aria-controls="s-E" aria-label="Close E, Cord prolapse"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 14l6-6 6 6"></path></svg></button><div class="rbody" id="s-E"><section class="block cx c-stop" id="prolapse"><span id="p-E" aria-hidden="true" style="position: absolute; width: 0px; height: 0px; overflow: hidden;"></span>
+      <div class="band"><div class="lt">E</div><h2>Cord prolapse</h2><div class="by">OR now</div></div>
+      <div class="cx-call"><b>Call</b><span>FM attending<span class="lfv lun" data-local="fm_attending_contact" title="Not set: ask charge RN">Not set: ask charge RN</span></span><span>OB/GYN<span class="lfv lun" data-local="obgyn_first_call" title="Not set: ask charge RN">not set</span></span><span>Anesthesia<span class="lfv lun" data-local="anesthesia_contact" title="Not set: ask charge RN">not set</span></span><span>Neonatal team<span class="lfv lun" data-local="neonatal_code" title="Not set: ask charge RN">not set</span></span></div>
+      <ol class="cx-steps">
+        <li class="st"><span class="n">1</span><div><div class="say">Lift the presenting part by hand</div><div class="det">Keep it elevated until birth. <b class="no">Don’t replace the cord.</b></div></div></li>
+        <li class="st"><span class="n">2</span><div><div class="say">Stop oxytocin</div></div></li>
+        <li class="st"><span class="n">3</span><div><div class="say">Knee–chest, or head-down left lateral</div></div></li>
+        <li class="st"><span class="n">4</span><div><div class="say">Fastest safe route to birth</div></div></li>
+      </ol>
+    </section><p class="rerr"><a class="" href="../report.html#03/E">Report an error in 3 · E</a></p></div></div><details class="rsrc"><summary>Sources</summary><div id="foot3"><b>Sources:</b> ACOG CPG 10 Intrapartum FHR Monitoring: Interpretation and Management (Oct 2025); Macones GA et al., NICHD Workshop, Obstet Gynecol 2008; ACOG CPG 8 First &amp; Second Stage Labor Management (2024); ACOG CPG 9 Cervical Ripening in Pregnancy (2025); ACOG CO 712 Intrapartum Management of Intraamniotic Infection (2017) + Clinical Practice Update (2024); ACOG PB 205 VBAC (reaff. 2024); ACOG PB 219 Operative Vaginal Birth (2020); ACOG CO 766 (reaff. 2025); ACOG PB 198 Prevention &amp; Management of Obstetric Lacerations at Vaginal Delivery (2018); RCOG Green-top 29 (2015); AAP/ACOG CO 644 The Apgar Score (2015); ACOG/AAP Neonatal Encephalopathy and Neurologic Outcome, 2nd ed (2014); White et al., cord gas reference values (2010); RCOG Green-top 50 Cord Prolapse (2014); ACOG CO 348 Cord Blood Gas (2006); Nudelman et al., deferred clamping and cord gases, Obstet Gynecol 2020.</div></details></main><nav class="rfoot"><a id="rprev" aria-label="Previous section"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 14l6-6 6 6"></path></svg></a><a class="now" id="rnow" href="#list"><b></b><span>Sections</span></a><a id="rnext" aria-label="Next section"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 10l6 6 6-6"></path></svg></a></nav><script>(function(){
+var qn=function(t){return (t||'').toLowerCase().replace(/[\u00a0\u202f\u2009]/g,' ').replace(/\u00ad/g,'').replace(/[\u2080-\u2089]/g,function(d){return String.fromCharCode(d.charCodeAt(0)-0x2050)}).replace(/\s+/g,' ').replace(/\b\d{1,2}b? · [a-z](?![a-z0-9])/g,'').trim()};
+function qHash(h){h=(h||'').replace(/^#/,'');var i=h.indexOf('~q='),q=[];if(i>=0){try{q=decodeURIComponent(h.slice(i+3)).split(';').filter(Boolean).map(function(w){return w.split('|')})}catch(e){}h=h.slice(0,i)}return{id:h,q:q}}
+function qLine(root,q){
+  if(!root||!q.length)return null;
+  var num=function(f){return /^\d+!?$|^\?/.test(f[0])},some=q.some(function(f){return !num(f)}),R=q.map(function(f){var N=some&&num(f);var L=f.map(function(w,i){w=w.replace(/^\?/,'');var x=/!$/.test(w);if(x)w=w.slice(0,-1);return{r:new RegExp('(^|[^a-z0-9])'+w.replace(/[.*+?^${}()|[\]\\]/g,'\\</body>')+(x?'(?![a-z0-9])':'')),k:N?0.5:i?0.9:1}});L.num=N;return L}),
+  hit=function(t){var n=0,k=0;R.forEach(function(F){var b=0;F.forEach(function(x){if(x.k>b&&x.r.test(t))b=x.k});if(b){if(!F.num)n++;k+=b}});return[n,k]},
+  shown=function(e){return e.getClientRects().length>0},E=[].slice.call(root.querySelectorAll('*')).filter(function(e){return !e.closest('.src,.ph>.num,.band>.lt,summary,script,style')&&(!e.closest('svg')||e.matches('svg'))}),
+  C=[],best=0;
+  E.forEach(function(e,i){var t=qn(e.dataset&&e.dataset.q||(e.querySelector('br,div,p,td,li,span')?e.innerText:0)||e.textContent);if(!t||t.length>420&&!e.matches('img,svg'))return;var h=hit(t);if(!h[0]||!shown(e))return;C.push({e:e,n:h[0],k:h[1],t:t,i:i});if(h[0]>best)best=h[0]});
+  C=C.filter(function(c){return c.n===best});C=C.filter(function(c){return !C.some(function(d){return d!==c&&c.e!==d.e&&c.e.contains(d.e)})});
+  if(!C.length)return null;
+  var row=function(e){var x=e.closest('tr,li,.st,.rv-row,.rv-card>*,dd,dt,p,.m,.fld,h3,h4');return x&&root.contains(x)&&qn(x.textContent).length<600?x:e};
+  // a drug's own line beats a passing mention: bold name, near the start, with a dose
+  C.forEach(function(c){var r=c.row=row(c.e),t=qn(r.innerText||r.textContent),head=+getComputedStyle(c.e).fontWeight>=650;
+    c.s=c.k+(head?1.2:0)+(hit(t.slice(0,16))[0]?1:hit(t.slice(0,40))[0]?0.4:0)+(/\d\s?(mg|mcg|g|units?|ml|mmol|meq|milliunits)\b/.test(t)?1.2:/\d\s?(h|wk|min|d)\b|[<>≥≤]\s?\d/.test(t)?0.4:0)-(c.e.matches('img,svg')?0.3:0)-c.i/1e4});
+  C.sort(function(a,b){return b.s-a.s});return C[0].row}
+function qMark(e){[].forEach.call(document.querySelectorAll('.rhit'),function(x){x.classList.remove('rhit')});if(e)e.classList.add('rhit')}
+
+var P=[].slice.call(document.querySelectorAll('.rp[data-id]')),now=document.getElementById('rnow'),po=document.getElementById('rposter'),pv=document.getElementById('rprev'),nx=document.getElementById('rnext'),b=now.querySelector('b'),s=now.querySelector('span'),all=document.getElementById('rall'),cur=-2,D=document,root=D.documentElement;
+var body=function(p){return p.querySelector('.rbody')},isOpen=function(p){return p.classList.contains('open')};
+function show(p,on){p.classList.toggle('open',on);p.querySelector('.rsum').setAttribute('aria-expanded',on);if(on)body(p).removeAttribute('hidden');else body(p).setAttribute('hidden','until-found');all.textContent=P.every(isOpen)?'Close all':'Open all'}
+var start=!!D.querySelector('main').dataset.open;P.forEach(function(p){show(p,start);
+  p.querySelector('.rsum').addEventListener('click',function(){show(p,true);history.replaceState(null,'','#p-'+p.dataset.id);var t=p.getBoundingClientRect().top;if(t<60)top_(p);p.querySelector('.rshut').focus({preventScroll:true});at()});
+  p.querySelector('.rshut').addEventListener('click',function(){show(p,false);if(location.hash)history.replaceState(null,'',location.pathname);if(p.getBoundingClientRect().top<60)top_(p);p.querySelector('.rsum').focus({preventScroll:true});at()});
+  body(p).addEventListener('beforematch',function(){show(p,true)})});
+root.classList.add('jr');
+all.addEventListener('click',function(){var on=!P.every(isOpen);P.forEach(function(p){show(p,on)});at()});
+addEventListener('beforeprint',function(){P.forEach(function(p){p._o=isOpen(p);show(p,true)})});addEventListener('afterprint',function(){P.forEach(function(p){show(p,p._o)})});
+function pad(){return parseFloat(getComputedStyle(root).scrollPaddingTop)||60}
+function top_(e){scrollBy(0,e.getBoundingClientRect().top-pad())}
+// #p-B opens section B; #p-B~q=words also goes to the line that has them
+function go(h){var x=qHash(h);if(!x.id||x.id==='list'){return false}var e=D.getElementById(x.id);if(!e)return false;var p=e.closest('.rp[data-id]');if(p)show(p,true);var l=p&&qLine(body(p),x.q);qMark(l||(p&&e.closest('.rp')===p&&/^p-/.test(x.id)?p.querySelector('.band,.ph')||null:e));
+  if(l){var r=l.getBoundingClientRect(),a=p.getBoundingClientRect().top;if(r.bottom-a<innerHeight-pad()-70)top_(p);else scrollBy(0,r.top-Math.max(pad()+16,innerHeight*.22))}else top_(p&&/^p-/.test(x.id)&&e.getBoundingClientRect().top-p.getBoundingClientRect().top<90?p:e);at();return true}
+function set(i){if(i===cur)return;cur=i;var p=P[i];po.hash=p?'p-'+p.dataset.id:'poster';b.textContent=p&&/^[A-Z]$/.test(p.dataset.id)?p.dataset.id:'';s.textContent=p?p.dataset.t:'Sections';[[pv,i-1],[nx,i+1]].forEach(function(x){var q=P[x[1]];if(x[1]===-1&&i===0){x[0].href='#list';x[0].removeAttribute('aria-disabled')}else if(q){x[0].href='#p-'+q.dataset.id;x[0].removeAttribute('aria-disabled')}else{x[0].removeAttribute('href');x[0].setAttribute('aria-disabled','true')}})}
+function at(){var i=-1;for(var k=0;k<P.length;k++)if(isOpen(P[k])&&P[k].getBoundingClientRect().top<=140)i=k;if(i>=0&&P[i].getBoundingClientRect().bottom<60)i=-1;set(i)}
+var q=0;addEventListener('scroll',function(){if(!q)q=requestAnimationFrame(function(){q=0;at()})},{passive:true});at();
+[pv,nx].forEach(function(a){a.addEventListener('click',function(e){var h=a.getAttribute('href');if(!h||h==='#list')return;e.preventDefault();if(P[cur])show(P[cur],false);history.replaceState(null,'',h);go(h)})});
+addEventListener('hashchange',function(){go(location.hash)});
+D.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a||a===pv||a===nx)return;var h=a.getAttribute('href');if(h==='#list'){e.preventDefault();history.replaceState(null,'',location.pathname);scrollTo(0,0);return}if(h===location.hash){e.preventDefault();go(h)}});
+// links to another sheet remember the tapped link and its height on screen (pixels alone drift when the font loads); the back control there returns to it.
+// The gestational-age pick on 01 survives that round trip only: opened afresh, 01 starts at All (next patient).
+var S=sessionStorage,here=location.pathname,get=function(k){try{return JSON.parse(S.getItem(k))}catch(e){return null}},put=function(k,v){try{S.setItem(k,JSON.stringify(v))}catch(e){}},st=get('rv-stack')||[],y=get('rv-y'),bk=D.getElementById('rback'),opened=function(){return P.filter(isOpen).map(function(p){return p.dataset.id})},reopen=function(o){P.forEach(function(p){if(o&&o.indexOf(p.dataset.id)>=0)show(p,true)})};
+if(st.length&&st[st.length-1].p===here){st.pop();put('rv-stack',st)}
+var pk=D.querySelectorAll('.gapick input'),g=get('rv-ga');if(pk.length&&!(y&&y.p===here))put('rv-ga',null);
+// a new pick hides rows: the row being read stays where it is on the screen (focusing the hidden radio would scroll away from it)
+var B=[].slice.call(D.querySelectorAll('.rp,.gr,.gl')),T=[],snap=function(){T=B.map(function(e){return e.getClientRects().length?e.getBoundingClientRect().top:null})},hold=function(){var k=-1,d=1e9;B.forEach(function(e,i){if(T[i]!=null&&e.getClientRects().length&&Math.abs(T[i]-130)<d){d=Math.abs(T[i]-130);k=i}});if(k>=0&&scrollY>200)scrollBy(0,B[k].getBoundingClientRect().top-T[k])};
+pk.forEach(function(r){if(g===r.id&&y&&y.p===here)r.checked=true;var l=D.querySelector('label[for='+r.id+']');l.addEventListener('click',function(e){e.preventDefault();if(r.checked)return;snap();r.checked=true;r.focus({preventScroll:true});hold();put('rv-ga',r.id)});r.addEventListener('keydown',snap);r.addEventListener('change',function(){hold();put('rv-ga',r.id)})});
+var moved=0;['touchstart','wheel','keydown'].forEach(function(n){addEventListener(n,function(){moved=1},{once:true,passive:true})});
+var settle=function(f){f();if(D.fonts)D.fonts.ready.then(function(){requestAnimationFrame(function(){if(!moved)f()})})},nav=(performance.getEntriesByType('navigation')[0]||{}).type,was=get('rv-was:'+here);
+if(y&&y.p===here&&!location.hash){reopen(y.o);var L=D.querySelectorAll('main a[href]')[y.i];scrollTo(0,y.y);settle(function(){if(L)scrollBy(0,L.getBoundingClientRect().top-y.t);else scrollTo(0,y.y);at()})}
+else if(nav==='back_forward'&&was){reopen(was.o);settle(function(){scrollTo(0,was.y);at()})}
+else if(location.hash)settle(function(){go(location.hash)});
+put('rv-y',null);addEventListener('pagehide',function(){put('rv-was:'+here,{o:opened(),y:scrollY})});
+var top=st[st.length-1];var hq=null;try{hq=S.getItem('rv-q')}catch(e){}if(hq)bk.href='../index.html'+hq;
+if(top&&top.to===here){bk.querySelector('span').textContent=top.n;bk.setAttribute('aria-label','Back to '+(/^\d/.test(top.n)?'sheet ':'')+top.n);bk.onclick=function(e){e.preventDefault();put('rv-y',{p:top.p,y:top.y,i:top.i,t:top.t,o:top.o});location.href=top.p}}
+D.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('main a[href]');if(!a||a.origin!==location.origin||a.pathname===here||!/\/read\//.test(a.pathname))return;st.push({p:here,to:a.pathname,y:scrollY,o:opened(),i:[].indexOf.call(D.querySelectorAll('main a[href]'),a),t:a.getBoundingClientRect().top,n:D.querySelector('.rbar .here b').textContent});put('rv-stack',st.slice(-20))});
+if('serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('../sw.js').catch(function(){});})();</script></body></html>
